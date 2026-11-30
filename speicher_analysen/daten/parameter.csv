@@ -27,3 +27,10 @@ skhynix_marktkap_usd,577,Mrd USD,2026-11-17,"eigen: Kurs 1.098.000 KRW x 709,85 
 steuerquote_skhynix_q2_2026,0.235,effektiv,Q2 2026,Wiki sk-hynix-q2-2026-oneoff-and-tax (abgeleitet aus Pressemitteilung),eigen aus 1a,,
 lagen_gleichstand_3d,75,Zelllagen fuer Dichte wie heutiges 10-nm-DRAM,2026-11-25,"SK hynix (DE Choi Kang-sik, SNU-Forum) ueber The Elec",1b ueber 2,https://www.thelec.net/news/articleView.html?idxno=15925,"Vortrag eines Ingenieurs, kein Firmenplan"
 lagen_erstes_3d_produkt,100,Zelllagen,2026-11-25,"SK hynix (DE Choi Kang-sik) ueber The Elec",1b ueber 2,https://www.thelec.net/news/articleView.html?idxno=15925,Massenfertigung in 4 bis 5 Jahren angestrebt (~2031)
+kurs_krw_eur,1600,KRW je EUR,2026-11-30,Setzung fuer Euro-Umrechnung,setzung,,"Anbieterseiten nannten am 30.11. 1.490 bis 1.750 ohne Datum; 5 % anderer Kurs = 5 % andere Euro-Betraege"
+capex_anteil_umsatz,0.35,Anteil am Umsatz (gleitender Dreijahresdurchschnitt),2025-10,SK hynix Q3-2025-Call ueber TrendForce,1b ueber 2,https://www.trendforce.com/news/2025/10/29/news-sk-hynix-posts-record-3q-profit-three-highlights-spotlight-hbm4-soaring-capex-and-2026-outlook/,"mittlerer 30-%-Bereich; im Q3-2026-Call: Investitionen steigen 2027 deutlich (Yongin Phase 1)"
+rueckgabe_min_anteil_fcf,0.50,Anteil des freien Cashflows,2026-10-28,SK hynix Q3-2026-Mitteilung ueber Webull,1b ueber 2,https://www.webull.com/news/15822865136734208,Dividende und Rueckkauf zusammen; 2026 rund ein Drittel Dividende
+quellensteuer_korea,0.22,Anteil der Bruttodividende,2026,Korea fuer Auslaender (20 % + 2 % Lokalsteuer),eigen,,aus Wissen; Abrechnung des Brokers pruefen
+quellensteuer_dba_korea,0.15,Anteil der Bruttodividende,2026,DBA Deutschland-Korea Art. 10,eigen,,in Deutschland anrechenbar; Rest nur per Antrag in Korea erstattbar
+abgeltungsteuer_soli,0.26375,Anteil,2026,25 % Abgeltungsteuer + 5.5 % Soli,eigen,,ohne Kirchensteuer und ohne Sparer-Pauschbetrag
+bitwachstum_dram_setzung,0.20,je Jahr,2026-11-30,Setzung,setzung,,typisch 15 bis 25 %; fuer 2027 bis 2031 nicht geprueft
