@@ -1,6 +1,6 @@
 # T2 Der Engpass liegt beim Angebot, nicht bei der Nachfrage
 
-Stand 2026-11-21 · These Mendel · Status: **vorschlag** · Wiki: [no-standard-cycle-without-absorption-check](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/memory_supply/rules/no-standard-cycle-without-absorption-check.md), [demand-is-not-earnings](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/ai_demand_drivers/rules/demand-is-not-earnings.md)
+Stand 2026-11-21, ergänzt 2026-12-02 · These Mendel · Status: **vorschlag** · Wiki: [no-standard-cycle-without-absorption-check](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/memory_supply/rules/no-standard-cycle-without-absorption-check.md), [demand-is-not-earnings](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/ai_demand_drivers/rules/demand-is-not-earnings.md)
 
 ## Aussage
 
@@ -17,8 +17,19 @@ Gelesen wird die schwerer zu widerlegende Fassung: Für KI-Speicher (HBM, Server
 | HBM-Menge 2027 vorab vertraglich gebunden | Fachpresse, Wiki second-source-hbm4-arrives-presold | 2 |
 | TSMC: Nachfrage über Angebot, Lücke weiter groß | TSMC Q3-Call, Wiki tsmc-q3-2026-call-outlook | 1a, bis zum Transkript vorschlag |
 | Q4 2026 Vertragspreise konv. DRAM +10 bis 15 % | [TrendForce](https://www.trendforce.com/presscenter/news/20260930-13258.html) | 2 |
+| Kunden bekommen 2026 nur etwa 50 % der gewünschten DRAM-Menge, 2027 und 2028 enger als 2026 | Micron Japan (Kota Nosaka) im Nikkei, 2026-11-28 | 1b über 2 |
+| Lieferquote DRAM 50 bis 60 %, NAND 60 bis 70 %, Lager unter 10 Tagen, Bau einer Fabrik über 3 Jahre statt 1,5 | KB Securities, Samsung-Bericht 2026-11-02, über X | 2 über 3 |
 
 Rechnung ([ergebnisse/02](../ergebnisse/02_schwelle_standard_dram.txt)): Konventionelles DRAM behält 2027 seine Wafer nur, wenn die Waferzufuhr um mehr als 11,4 % wächst. Mit HBM4-Aufschlag liegt die Schwelle bei 13,9 %. Bei 5 % Wafer-Wachstum verliert konventionelles DRAM 5,8 bis 7,8 % seiner Wafer. Bei den Bits sieht es anders aus: Sie wachsen schon, wenn alle DRAM-Bits um mehr als 4,6 % wachsen. Die Knappheit ist also eine Frage der Wafer, nicht unbedingt der Bits.
+
+## Nachfrage gegen Dichte (Stand 2026-12-02)
+
+These Mendel: Die Nachfrage wächst schneller als die Dichte.
+
+    Wafer-Bedarf ∝ Bits / Dichte × Mischfaktor
+    Mischfaktor = b · r + (1 − b)   (b HBM-Bitanteil, r Wafer je Bit gegen Standard-DRAM)
+
+Mischfaktor nach TrendForce: 0,09 × 2,85 + 0,91 = 1,167 (2026), 0,13 × 2,87 + 0,87 = 1,243 (2027), also +6,6 % Wafer allein durch HBM. Mit den Setzungen Dichte +15 % und Waferkapazität +8 % im Jahr bleibt DRAM knapp, solange die Bitnachfrage um mehr als **16,5 %** im Jahr wächst ((1 + g) / 1,15 × 1,066 = 1,08). Wächst die Waferkapazität um 11,4 % (Schwelle aus Rechnung 02), liegt die Grenze bei etwa **20 %**. Dichte und Waferwachstum sind Setzungen, nicht geprüft.
 
 ## Was dagegen spricht oder gemischt ist
 
@@ -42,6 +53,22 @@ Server-DRAM-Vertragspreise steigen in Q2 2027 noch gegenüber dem Vorquartal: et
 - Herstellerlager in Wochen steigen zwei Quartale in Folge (Berichte und Calls).
 - Micron-Kundenanzahlungen fallen.
 - HBM-Verträge für 2028 schließen unter dem Preis je Bit von 2027.
+
+### Langfristig: drei Bruchindikatoren für SK hynix (Stand 2026-12-02)
+
+Die Kette, an der die These für SK hynix hängt:
+
+    Anwendungen wachsen → Bitnachfrage wächst schneller als Dichte und Fabriken
+    → HBM kannibalisiert Wafer → DRAM bleibt knapp → hohe Margen → hoher freier Cashflow
+    → Dividenden und Rückkäufe (Zusage: mindestens 50 % des freien Cashflows)
+
+| # | Bruchstelle | woran man es sieht | Schwelle |
+|---|---|---|---|
+| 1 | **Angebot ab 2029:** Die heute bestellten Fabriken gehen fast gleichzeitig in Betrieb (Bauzeit über 3 Jahre) | Lieferquoten, Lagertage, Vertragspreise Server-DRAM | Lieferquote über etwa 90 %, Lager wieder mehrere Wochen, Vertragspreise fallen zum Vorquartal |
+| 2 | **Anteil von SK hynix:** Samsung holt bei HBM auf (HBM-Weltanteil laut KB 21 % in Q1, 33 % in Q2, 40 % in Q3 2026) und erhält 2027 den höchsten HBM4-Preis der drei Hersteller | HBM-Anteil von SK hynix, Preis je Bit und operative Marge gegen Samsung | SK hynix' HBM-Anteil sinkt zwei Quartale in Folge, und seine operative Marge liegt unter der von Samsungs Speichersparte |
+| 3 | **3D-DRAM nach 2030:** Die Dichte springt, dieselben Bits brauchen nur noch die Hälfte der Wafer (siehe [T1](t1_treppe_statt_welle.md), Rechnung 11) | Beschluss einer Pilotlinie mit Budget (DART), Bestellungen eigener Stapel- und Ätzmaschinen, erstes Produkt mit Kunde | Serienfertigung von 3D-DRAM angekündigt, während der HBM-Bitanteil nicht mehr wächst |
+
+Kippt keiner der drei Punkte, bleibt SK hynix nach dieser These gut aufgestellt.
 
 ## Nächste Prüfung
 
