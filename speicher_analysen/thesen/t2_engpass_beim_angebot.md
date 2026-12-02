@@ -31,6 +31,26 @@ These Mendel: Die Nachfrage wächst schneller als die Dichte.
 
 Mischfaktor nach TrendForce: 0,09 × 2,85 + 0,91 = 1,167 (2026), 0,13 × 2,87 + 0,87 = 1,243 (2027), also +6,6 % Wafer allein durch HBM. Mit den Setzungen Dichte +15 % und Waferkapazität +8 % im Jahr bleibt DRAM knapp, solange die Bitnachfrage um mehr als **16,5 %** im Jahr wächst ((1 + g) / 1,15 × 1,066 = 1,08). Wächst die Waferkapazität um 11,4 % (Schwelle aus Rechnung 02), liegt die Grenze bei etwa **20 %**. Dichte und Waferwachstum sind Setzungen, nicht geprüft.
 
+## Wer im Gefangenendilemma gewinnt (Stand 2026-12-02)
+
+These Mendel: In den meisten Branchen herrscht beim KI-Einsatz ein Gefangenendilemma, und SK hynix gewinnt es.
+
+|  | Konkurrent setzt KI ein | Konkurrent nicht |
+|---|---|---|
+| **ich setze KI ein** | beide sparen, die Ersparnis geht über den Preis an die Kunden | ich gewinne Marktanteile |
+| **ich nicht** | ich verliere Kunden | alles bleibt, wie es ist |
+
+KI einzusetzen ist für jeden die dominante Strategie. Im Gleichgewicht setzen alle sie ein, und keiner verdient mehr als vorher (Beispiel Hotels: Ersparnis je belegtem Zimmer höchstens rund 2 €, ein Teil davon geht an die Gäste). Das gilt, wenn vier Bedingungen zusammenkommen: viele Anbieter, ähnliche Produkte, für alle verfügbare Technik, kein knapper Rohstoff. Nicht gilt es bei Patenten, Netzwerkeffekten, starken Marken und knappen Vorleistungen.
+
+Die Ersparnis der Kunden-Branchen landet beim Engpass. Wer gezwungen ist, KI einzusetzen, kauft Rechenleistung und damit Speicher. SK hynix verdient an jedem Teilnehmer, unabhängig davon, wer in den einzelnen Branchen gewinnt.
+
+    SK hynix gewinnt das Dilemma der anderen, solange
+      Speicher knapp ist                        (Bruchindikator 1)
+      ∧ der eigene Anteil hält                  (Bruchindikator 2)
+      ∧ die drei Hersteller beim Ausbau Maß halten   (Bruchindikator 4)
+
+In der eigenen Branche steckt SK hynix selbst in einem Gefangenendilemma, bei der Kapazität: Baut einer aus, müssen die anderen mitziehen, sonst verlieren sie Anteile. Bauen alle gleichzeitig aus, entsteht Überangebot. So entstanden frühere Speicherzyklen. Mit drei Herstellern ist es leichter zu beherrschen als bei vielen Anbietern, weil jeder die Investitionen der anderen sieht. Gebrochen wurde die Disziplin in früheren Zyklen trotzdem.
+
 ## Was dagegen spricht oder gemischt ist
 
 - Die Q4-Zuwächse sind kleiner als in den Vorquartalen.
@@ -67,8 +87,9 @@ Die Kette, an der die These für SK hynix hängt:
 | 1 | **Angebot ab 2029:** Die heute bestellten Fabriken gehen fast gleichzeitig in Betrieb (Bauzeit über 3 Jahre) | Lieferquoten, Lagertage, Vertragspreise Server-DRAM | Lieferquote über etwa 90 %, Lager wieder mehrere Wochen, Vertragspreise fallen zum Vorquartal |
 | 2 | **Anteil von SK hynix:** Samsung holt bei HBM auf (HBM-Weltanteil laut KB 21 % in Q1, 33 % in Q2, 40 % in Q3 2026) und erhält 2027 den höchsten HBM4-Preis der drei Hersteller | HBM-Anteil von SK hynix, Preis je Bit und operative Marge gegen Samsung | SK hynix' HBM-Anteil sinkt zwei Quartale in Folge, und seine operative Marge liegt unter der von Samsungs Speichersparte |
 | 3 | **3D-DRAM nach 2030:** Die Dichte springt, dieselben Bits brauchen nur noch die Hälfte der Wafer (siehe [T1](t1_treppe_statt_welle.md), Rechnung 11) | Beschluss einer Pilotlinie mit Budget (DART), Bestellungen eigener Stapel- und Ätzmaschinen, erstes Produkt mit Kunde | Serienfertigung von 3D-DRAM angekündigt, während der HBM-Bitanteil nicht mehr wächst |
+| 4 | **Kapazitätsdilemma der drei Hersteller:** SK hynix, Samsung und Micron bauen gleichzeitig stark aus, keiner will Anteile verlieren | Investitionspläne zum Jahresanfang (Calls im Januar und Februar), angekündigte DRAM-Waferkapazität je Hersteller | Die geplante DRAM-Waferkapazität der drei wächst in einem Jahr zusammen um mehr als 11,4 % (Schwelle aus Rechnung 02), oder ein Hersteller kündigt einen Ausbau weit über der Bitnachfrage an |
 
-Kippt keiner der drei Punkte, bleibt SK hynix nach dieser These gut aufgestellt.
+Kippt keiner der vier Punkte, bleibt SK hynix nach dieser These gut aufgestellt.
 
 ## Nächste Prüfung
 
