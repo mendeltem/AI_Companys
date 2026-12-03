@@ -7,6 +7,7 @@
 #   speicher_analysen/daten/ausbau_firmen.csv        Ausbau-Kennzahlen je Firma aus den Quartalsberichten
 #   speicher_analysen/daten/ausbau_standorte.csv     grosse KI-Rechenzentren mit Strom und Netz
 #   speicher_analysen/daten/ausbau_kraftwerke.csv    Kraftwerke, die fuer Rechenzentren gebaut oder reaktiviert werden
+#   speicher_analysen/daten/ausbau_fabs.csv          Chip-Fabs, Packaging und Speicherwerke im Bau oder Ausbau
 #   speicher_analysen/daten/ausbau_telekom.csv       Seekabel und Glasfaserstrecken
 #   nvidia-oekosystem.html (Block "daten")           letzte Quartalszahlen je Firma
 #   beobachtung.json                                 Termine der Beobachtungsliste
@@ -237,6 +238,18 @@ for z in lies_csv("ausbau_kraftwerke.csv"):
                "mw": gw * 1000 if gw else None, "wert": None, "ziel": gw * 1000 if gw else None, "einheit": "MW",
                "notiz": z["anmerkung"], "ort": ", ".join(x for x in (z["ort"], z["region"]) if x),
                "stand": z["stand"], "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]}, 15)
+
+# Fabs und Speicherwerke: Spalte schicht sagt, auf welche Ebene der Kugel der Punkt gehoert
+for z in lies_csv("ausbau_fabs.csv"):
+    if z["schicht"] not in ("fabs", "speicher") or zahl(z["lat"]) is None or zahl(z["lon"]) is None:
+        continue
+    einfuegen({"schicht": z["schicht"], "name": z["name"], "lat": zahl(z["lat"]), "lon": zahl(z["lon"]),
+               "land": z["land"], "art": z["art"], "status": STATUS.get(z["status"].strip().lower(), "pl"),
+               "betreiber": z["betreiber"], "kunde": z["kunde"], "jahr": z["inbetrieb"], "mw": None,
+               "wert": zahl(z["kapazitaet"]), "ziel": None, "einheit": z["einheit"],
+               "investition": zahl(z["investition_mrd_usd"]), "notiz": z["anmerkung"],
+               "ort": ", ".join(x for x in (z["ort"], z["region"]) if x), "stand": z["stand"],
+               "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]}, 10)
 
 for o in quellen["nachfrage"]["orte"]:
     punkte.append({"schicht": "nachfrage", "name": o["name"], "name_en": o.get("name_en"), "ort": o["ort"],

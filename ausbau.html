@@ -223,7 +223,7 @@ const UI = {
   schliessen:{de:"schließen", en:"close"}, landepunkt:{de:"Landepunkt", en:"Landing"}, status:{de:"Status", en:"Status"},
   betreiber:{de:"Betreiber", en:"Operator"}, fertig:{de:"Fertig", en:"Ready"}, laenge:{de:"Länge", en:"Length"},
   kapazitaet:{de:"Kapazität", en:"Capacity"}, heute:{de:"heute", en:"today"}, ziel:{de:"Ziel", en:"target"},
-  kunde:{de:"Kunde", en:"Customer"}, groesse:{de:"Größe", en:"Size"}, strom:{de:"Strom", en:"Power"}, netz:{de:"Netz", en:"Grid"},
+  kunde:{de:"Kunde", en:"Customer"}, groesse:{de:"Größe", en:"Size"}, investition:{de:"Investition", en:"Investment"}, strom:{de:"Strom", en:"Power"}, netz:{de:"Netz", en:"Grid"},
   jahr:{de:"Jahr", en:"Year"}, stand:{de:"Stand", en:"as of"}, quelle:{de:"Quelle", en:"Source"},
   ggvj:{de:"% gg. Vorjahr", en:"% YoY"}, standorte:{de:"Standorte", en:"sites"}, im_ausbau:{de:"im Ausbau oder Bau", en:"expanding or under construction"},
   firma:{de:"Firma", en:"Company"}, quartal:{de:"Quartal", en:"Quarter"}, umsatz:{de:"Umsatz", en:"Revenue"}, vorjahr:{de:"gg. Vorjahr", en:"YoY"},
@@ -437,6 +437,7 @@ function tipHtml(g){
     <div class="tip-a">${esc(X(s, "name"))}${p.art ? " · " + esc(X(p, "art")) : ""}${p.ort ? " · " + esc(X(p, "ort")) : p.land ? " · " + esc(X(p, "land")) : ""}</div>
     ${p.schicht !== "nachfrage" ? zeile(T("status"), `<span style="color:${STATUS_FARBE[p.status] || "#fff"}">${esc(ST(p.status))}</span>`) : ""}
     ${zeile(T("betreiber"), esc(X(p, "betreiber")))}${zeile(T("kunde"), esc(X(p, "kunde")))}${zeile(T("groesse"), groesse)}
+    ${zeile(T("investition"), p.investition ? nf(p.investition, p.investition >= 10 ? 0 : 1) + (L === "en" ? " bn USD" : " Mrd USD") : "")}
     ${zeile(T("strom"), esc(X(p, "kraftwerk")))}${zeile(T("netz"), esc(p.netz ? String(p.netz).toUpperCase() : ""))}${zeile(T("jahr"), esc(p.jahr))}
     ${p.notiz ? `<p>${esc(X(p, "notiz"))}</p>` : ""}<p class="tip-k">${quelleHtml(p)}${p.stand ? ` · ${T("stand")} ` + esc(datum(p.stand)) : ""}</p>`;
 }
