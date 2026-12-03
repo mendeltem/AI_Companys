@@ -24,6 +24,10 @@ RECHENZENTREN
   2030        usa     Rechenzentrumsleistung Prognose                         118.0 GW       (BNEF, 2)  -> 13.6 EB HBM
   2026        china   Rechenzentrumsprojekte                                   79.0 Mrd USD  (Fachpresse, 3)
 
+BAU
+  2026-09     usa     Anteil Rechenzentren an allen Bauausgaben                 4.4 %        (FourWeekMBA aus Census, 3)
+  2026-09     usa     Bauausgaben Rechenzentren (Jahresrate saisonbereinigt)     96.5 Mrd USD  (US Census ueber TheStreet und KPMG, 1a ueber 2)
+
 KAPITAL
   2025        welt    Investitionen grosse Cloudanbieter                      470.0 Mrd USD  (S&P Global ueber Motley Fool, 2)
   2026        welt    Investitionen grosse Cloudanbieter                      785.0 Mrd USD  (Moodys ueber DatacenterDynamics, 2)
