@@ -74,6 +74,9 @@ main{min-width:0;padding:28px clamp(16px,3vw,44px) 80px}
 /* Inhalt */
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
 .kopfzeile{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kopf-rechts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.heim{font:600 12px/1 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;color:var(--ink-2);text-decoration:none;border:1px solid var(--hairline-strong);border-radius:6px;padding:9px 10px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}
+.heim:hover{color:var(--ink);border-color:var(--ink-2)}
 .sprachen{display:inline-flex;border:1px solid var(--hairline-strong);border-radius:6px;overflow:hidden;flex:0 0 auto}
 .sprachen button{font:600 12px/1 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;background:var(--surface);color:var(--ink-2);border:0;padding:7px 10px;min-height:32px;cursor:pointer}
 .sprachen button+button{border-left:1px solid var(--hairline-strong)}
@@ -177,7 +180,8 @@ tr.ort:hover td{background:var(--surface-sunk)}
   </aside>
   <main id="inhalt">
     <div class="kopfzeile"><div class="eyebrow" data-t="eyebrow">KI-Ausbau · alle Sektoren</div>
-      <div class="sprachen" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" lang="de">DE</button><button type="button" data-l="en" lang="en">EN</button></div></div>
+      <div class="kopf-rechts"><a class="heim" href="https://mendeltem.github.io/home/" data-t="startseite">← Startseite</a>
+      <div class="sprachen" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" lang="de">DE</button><button type="button" data-l="en" lang="en">EN</button></div></div></div>
     <h1 data-t="h1">Wo gebaut wird und was die Zahlen sagen</h1>
     <p class="lead" data-t="lead">Die Kette des KI-Ausbaus von der Cloud-Nachfrage bis zum Kraftwerk. Jeder Abschnitt dreht die Kugel auf seine Baustellen: Rechenzentren, Kraftwerke, Fabs, Speicherwerke und Leitungen.</p>
     <p class="stand" id="stand"></p>
@@ -257,7 +261,7 @@ const UI = {
         en:`<b>How to read it.</b> The globe shows only sites that are ramping up, expanding, under construction or announced; switch off "buildout only" to see existing sites too. Filled markers are running or being built, hollow ones are announced. Size follows capacity in MW. Counts from different sources measure different things (announced, in development, under construction, connected); only rows from the same source are comparable over time.
     <br><br><b>Sources.</b> Sites: {atlas} (as of {qd}) and own research with a link for each site. Demand: {board}. Company figures: {haupt}. Tier 1a = filing or official statistics, 1b = agency analysis, 2 = news agency or industry service, 3 = trade press or blog.
     <br><br>Data in the repository: <span class="mono">speicher_analysen/daten/</span>, rebuilt with <span class="mono">werkzeuge/ausbau_quellen.py</span> and <span class="mono">werkzeuge/ausbau_seite.py</span>. English texts for our own data: <span class="mono">ausbau_englisch.csv</span>.`},
-  oekosystem:{de:"KI-Ökosystem", en:"AI ecosystem"},
+  oekosystem:{de:"KI-Ökosystem", en:"AI ecosystem"}, startseite:{de:"← Startseite", en:"← Home"},
   alle_zeigen:{de:"alle {n} zeigen", en:"show all {n}"}, weniger:{de:"weniger zeigen", en:"show fewer"}
 };
 let L = (() => {
