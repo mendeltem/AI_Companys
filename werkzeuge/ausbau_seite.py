@@ -297,8 +297,11 @@ for f in firmen.values():
         uebersetze(k, ["kennzahl", "einheit", "anmerkung", "quelle"])
 for p in punkte:
     uebersetze(p, ["art", "notiz", "einheit", "kraftwerk", "land"])
+    if p["quelle"] not in ("Supply Atlas 3D", "AI Use Cases Board"):
+        # eigene Recherche: Namen, Betreiber und Orte enthalten teils deutsche Woerter
+        uebersetze(p, ["name", "betreiber", "ort", "kunde", "quelle"])
 for l in linien:
-    uebersetze(l, ["art", "notiz", "quelle"])
+    uebersetze(l, ["art", "notiz", "quelle", "betreiber"])
 for t in termine:
     uebersetze(t, ["was"])
 if fehlt:
