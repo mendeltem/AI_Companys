@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import berichte as b                                            # noqa: E402
 import wert as W                                                # noqa: E402
 import aktionaere as A                                          # noqa: E402
+import beobachtung as BO                                        # noqa: E402
 
 MARKE = "/* wertung: eingetragen */"
 
@@ -866,6 +867,9 @@ def eintragen(pruefen=False):
     # Texte nach dem Neuschreiben des Textblocks noch drinstehen.
     s, schritte_a = A.eintragen_in(s)
     schritte += schritte_a
+    # Reiter Beobachtung (beobachtung.json), aus demselben Grund am Ende.
+    s, schritte_bo = BO.eintragen_in(s)
+    schritte += schritte_bo
 
     print("Innerer Wert fuer %d von %d Firmen, %d ohne Zahl."
           % (mit, len(daten), len(daten) - mit))

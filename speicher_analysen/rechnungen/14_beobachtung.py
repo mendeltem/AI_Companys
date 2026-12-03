@@ -7,6 +7,7 @@
 # nachziehen und neu laufen lassen. Die Ausgabe haengt vom heutigen Datum ab.
 
 import csv
+import json
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -35,9 +36,15 @@ if not vorbei:
     print("  keine")
 print()
 
+print("STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)")
+for st in ["gekippt", "achtung", "ok", "offen"]:
+    nummern = [z["nr"] for z in zeilen if z["status"] == st]
+    print(f"  {st:<8} {len(nummern):>2}  {' '.join(nummern)}")
+print()
+
 print("ZUERST ANSEHEN (prio 1)")
 for z in [z for z in zeilen if z["prio"] == "1"]:
-    print(f"  [{z['nr']:>2}] {z['kennzahl']}")
+    print(f"  [{z['nr']:>2}] {z['kennzahl']}  ({z['status']})")
     print(f"       zeigt:   {z['zeigt']}")
     print(f"       kippt:   {z['schwelle']} [{z['schwelle_art']}]")
     if z["letzter_wert"]:
@@ -69,3 +76,9 @@ print("Nachfrage = erstes Glied der Kette (fliesst das Geld zurueck?); T2-B1 bis
 print("in T2 (Angebot ab 2029, Anteil gegen Samsung, 3D-DRAM, Kapazitaetsdilemma); T2-kurz = kurzfristige")
 print("Bruchindikatoren in T2; A2 = Dividende aus dem freien Cashflow (Rechnung 12).")
 print("Eine einzelne Schwelle bricht die These nicht; zaehlt, ob mehrere Zahlen derselben Gruppe gleichzeitig kippen.")
+
+# Fuer den Reiter "Beobachtung" auf nvidia-oekosystem.html; werkzeuge/beobachtung.py traegt ihn auf.
+json.dump({"_stand": heute.isoformat(), "zeilen": zeilen},
+          open(P.parent / "beobachtung.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print()
+print("-> beobachtung.json im Repository (Reiter Beobachtung auf der Seite)")
