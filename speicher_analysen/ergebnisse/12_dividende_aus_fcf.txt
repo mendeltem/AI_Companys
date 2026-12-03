@@ -1,0 +1,38 @@
+Basis: Quartal bis 2026-09-30, Umsatz 77.5 Mrd USD, operative Marge 79.7%, Jahresrate 310 Mrd USD
+Steuerquote 21.6% (Q3 2026), Investitionen 35% des Dreijahresumsatzes
+Aktien umlaufend 705.2 Mio (Stand 2026-11-05), Kurs 1,111,000 KRW (2026-11-27)
+Umrechnung 1350 KRW/USD, 1600 KRW/EUR
+Netto nach Steuern: Fall A 66.6% (22 % Korea, ohne Erstattung), Fall B 73.6% (15 % Korea)
+
+A weiter wie jetzt, +20 Mrd USD je Quartal: Marge 80%
+  Umsatz 1,790, Investitionen 514 (29% des Umsatzes), Gewinn 1,123, freier Cashflow 609 Mrd USD
+  noetiges Wachstum +42% je Jahr; bei 20% Bitwachstum davon Preis und Mischung +18% je Jahr
+   25% des FCF:   291,375 KRW je Aktie =  182.1 EUR; 1 Stueck brutto      182 EUR, netto A      121, B      134; Rendite auf heutigen Kurs 26.2%
+   50% des FCF:   582,749 KRW je Aktie =  364.2 EUR; 1 Stueck brutto      364 EUR, netto A      243, B      268; Rendite auf heutigen Kurs 52.5%
+  100% des FCF: 1,165,498 KRW je Aktie =  728.4 EUR; 1 Stueck brutto      728 EUR, netto A      485, B      536; Rendite auf heutigen Kurs 104.9%
+
+B +15 % je Jahr: Marge 70%
+  Umsatz 623, Investitionen 191 (31% des Umsatzes), Gewinn 342, freier Cashflow 151 Mrd USD
+  noetiges Wachstum +15% je Jahr; bei 20% Bitwachstum davon Preis und Mischung -4% je Jahr
+   25% des FCF:    72,439 KRW je Aktie =   45.3 EUR; 1 Stueck brutto       45 EUR, netto A       30, B       33; Rendite auf heutigen Kurs  6.5%
+   50% des FCF:   144,877 KRW je Aktie =   90.5 EUR; 1 Stueck brutto       91 EUR, netto A       60, B       67; Rendite auf heutigen Kurs 13.0%
+  100% des FCF:   289,754 KRW je Aktie =  181.1 EUR; 1 Stueck brutto      181 EUR, netto A      121, B      133; Rendite auf heutigen Kurs 26.1%
+
+C Umsatz bleibt, Marge sinkt: Marge 50%
+  Umsatz 310, Investitionen 108 (35% des Umsatzes), Gewinn 122, freier Cashflow 13 Mrd USD
+  noetiges Wachstum +0% je Jahr; bei 20% Bitwachstum davon Preis und Mischung -17% je Jahr
+   25% des FCF:     6,263 KRW je Aktie =    3.9 EUR; 1 Stueck brutto        4 EUR, netto A        3, B        3; Rendite auf heutigen Kurs  0.6%
+   50% des FCF:    12,526 KRW je Aktie =    7.8 EUR; 1 Stueck brutto        8 EUR, netto A        5, B        6; Rendite auf heutigen Kurs  1.1%
+  100% des FCF:    25,051 KRW je Aktie =   15.7 EUR; 1 Stueck brutto       16 EUR, netto A       10, B       12; Rendite auf heutigen Kurs  2.3%
+
+heute (Q3 x 4): Marge 80%
+  Umsatz 310, Investitionen 108 (35% des Umsatzes), Gewinn 194, freier Cashflow 85 Mrd USD
+  noetiges Wachstum +0% je Jahr; bei 20% Bitwachstum davon Preis und Mischung -17% je Jahr
+   25% des FCF:    40,780 KRW je Aktie =   25.5 EUR; 1 Stueck brutto       25 EUR, netto A       17, B       19; Rendite auf heutigen Kurs  3.7%
+   50% des FCF:    81,561 KRW je Aktie =   51.0 EUR; 1 Stueck brutto       51 EUR, netto A       34, B       38; Rendite auf heutigen Kurs  7.3%
+  100% des FCF:   163,121 KRW je Aktie =  102.0 EUR; 1 Stueck brutto      102 EUR, netto A       68, B       75; Rendite auf heutigen Kurs 14.7%
+
+Schwelle: Bei gleichbleibendem Umsatz bleibt freier Cashflow erst ab einer operativen Marge von 44.6%.
+Zusage SK hynix: mindestens 50% des freien Cashflows als Dividende und Rueckkauf zusammen.
+Lesart: Die Marge entscheidet mehr als der Umsatz. Szenario A verlangt, dass der ganze Kuchen fuenf Jahre lang
+so schnell waechst wie SK hynix. Rueckkaeufe senken die Aktienzahl und heben spaetere Betraege je Aktie, das fehlt hier.
