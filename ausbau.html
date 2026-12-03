@@ -67,6 +67,8 @@ main{min-width:0;padding:28px clamp(16px,3vw,44px) 80px}
 .tip .tip-a{color:#9fb3cc;font-size:12px;margin-bottom:6px}
 .tip .tip-z{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
 .tip-k{color:#9fb3cc;font-size:11.5px}
+.tip-auch{margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12);font-size:12px}
+.tip-auch .tip-k{display:block;margin-bottom:2px}
 .tip p{margin:6px 0 0;font-size:12.5px;color:#cdd9ea}
 .tip a{color:#7fd6ff}
 .tip .zu{position:absolute;right:6px;top:2px;background:none;border:0;color:#9fb3cc;font-size:18px;cursor:pointer;padding:2px 6px}
@@ -223,7 +225,7 @@ const UI = {
   schliessen:{de:"schließen", en:"close"}, landepunkt:{de:"Landepunkt", en:"Landing"}, status:{de:"Status", en:"Status"},
   betreiber:{de:"Betreiber", en:"Operator"}, fertig:{de:"Fertig", en:"Ready"}, laenge:{de:"Länge", en:"Length"},
   kapazitaet:{de:"Kapazität", en:"Capacity"}, heute:{de:"heute", en:"today"}, ziel:{de:"Ziel", en:"target"},
-  kunde:{de:"Kunde", en:"Customer"}, groesse:{de:"Größe", en:"Size"}, investition:{de:"Investition", en:"Investment"}, strom:{de:"Strom", en:"Power"}, netz:{de:"Netz", en:"Grid"},
+  kunde:{de:"Kunde", en:"Customer"}, groesse:{de:"Größe", en:"Size"}, investition:{de:"Investition", en:"Investment"}, auch_hier:{de:"Ebenfalls hier", en:"Also here"}, strom:{de:"Strom", en:"Power"}, netz:{de:"Netz", en:"Grid"},
   jahr:{de:"Jahr", en:"Year"}, stand:{de:"Stand", en:"as of"}, quelle:{de:"Quelle", en:"Source"},
   ggvj:{de:"% gg. Vorjahr", en:"% YoY"}, standorte:{de:"Standorte", en:"sites"}, im_ausbau:{de:"im Ausbau oder Bau", en:"expanding or under construction"},
   firma:{de:"Firma", en:"Company"}, quartal:{de:"Quartal", en:"Quarter"}, umsatz:{de:"Umsatz", en:"Revenue"}, vorjahr:{de:"gg. Vorjahr", en:"YoY"},
@@ -439,7 +441,14 @@ function tipHtml(g){
     ${zeile(T("betreiber"), esc(X(p, "betreiber")))}${zeile(T("kunde"), esc(X(p, "kunde")))}${zeile(T("groesse"), groesse)}
     ${zeile(T("investition"), p.investition ? nf(p.investition, p.investition >= 10 ? 0 : 1) + (L === "en" ? " bn USD" : " Mrd USD") : "")}
     ${zeile(T("strom"), esc(X(p, "kraftwerk")))}${zeile(T("netz"), esc(p.netz ? String(p.netz).toUpperCase() : ""))}${zeile(T("jahr"), esc(p.jahr))}
-    ${p.notiz ? `<p>${esc(X(p, "notiz"))}</p>` : ""}<p class="tip-k">${quelleHtml(p)}${p.stand ? ` · ${T("stand")} ` + esc(datum(p.stand)) : ""}</p>`;
+    ${p.notiz ? `<p>${esc(X(p, "notiz"))}</p>` : ""}<p class="tip-k">${quelleHtml(p)}${p.stand ? ` · ${T("stand")} ` + esc(datum(p.stand)) : ""}</p>${auchHier(g)}`;
+}
+function auchHier(g){
+  // Ausbaustufen und Nachbarn, die auf der Kugel genau uebereinander liegen
+  const nah = gezeichnet.filter(h => h.p && h !== g && h.p !== g.p && h.p.schicht !== "nachfrage" && Math.hypot(h.x - g.x, h.y - g.y) < 3);
+  if (!nah.length) return "";
+  return `<div class="tip-auch"><span class="tip-k">${T("auch_hier")}</span>${nah.slice(0, 6).map(h =>
+    `<div>${esc(X(h.p, "name"))} <span style="color:${STATUS_FARBE[h.p.status] || "#fff"}">${esc(ST(h.p.status))}</span></div>`).join("")}${nah.length > 6 ? `<div>+${nah.length - 6}</div>` : ""}</div>`;
 }
 function zeigeTip(g, x, y){
   tip.innerHTML = tipHtml(g); tip.style.display = "block";
@@ -603,13 +612,15 @@ function firmenHtml(sek){
   return `<h3>${T("quartalszahlen")}</h3><div class="tabelle"><table>${kopf}${reihen}</table></div>
     <p class="hinweis">${T("firmen_hinweis", {haupt:`<a href="${esc(hauptLink())}">${T("hauptseite")}</a>`})}</p>`;
 }
+function waferWert(p){ return p.einheit === "Tsd. Wafer/Monat" ? p.wert || 0 : 0; }
 function orteHtml(schichten, titel, n){
   const liste = (D.punkte || []).filter(p => schichten.includes(p.schicht) && AUSBAU.has(p.status))
-    .sort((a, b) => (b.mw || b.wert || 0) - (a.mw || a.wert || 0)).slice(0, n || 14);
+    .sort((a, b) => (b.mw || 0) - (a.mw || 0) || (b.investition || 0) - (a.investition || 0) || waferWert(b) - waferWert(a)).slice(0, n || 14);
   if (!liste.length) return "";
   const idx = p => D.punkte.indexOf(p);
   return `<h3>${esc(titel)}</h3><div class="tabelle"><table><tr><th>${T("standort")}</th><th>${T("status")}</th><th>${T("groesse")}</th><th>${T("strom_netz")}</th><th>${T("quelle")}</th></tr>${liste.map(p => {
-    const g = p.mw ? (p.mw >= 1000 ? nf(p.mw / 1000, 1) + " GW" : nf(p.mw, 0) + " MW") : p.wert ? nf(p.wert, 0) + " " + esc(X(p, "einheit") || "") : "";
+    const g = (p.mw ? (p.mw >= 1000 ? nf(p.mw / 1000, 1) + " GW" : nf(p.mw, 0) + " MW") : p.wert ? nf(p.wert, 0) + " " + esc(X(p, "einheit") || "") : "")
+      + (p.investition ? `<span class="klein">${nf(p.investition, p.investition >= 10 ? 0 : 1)} ${L === "en" ? "bn USD" : "Mrd USD"}</span>` : "");
     return `<tr class="ort" data-i="${idx(p)}"><td><b>${esc(X(p, "name"))}</b><span class="klein">${esc([X(p, "betreiber"), X(p, "ort") || X(p, "land")].filter(Boolean).join(" · "))}</span></td>
       <td><span class="st" style="border-color:${STATUS_FARBE[p.status]};background:${p.status === "pl" ? "transparent" : STATUS_FARBE[p.status]}"></span>${esc(ST(p.status))}</td>
       <td class="num">${g}</td><td><span class="klein" style="color:inherit">${esc([X(p, "kraftwerk") || X(p, "art"), p.netz ? String(p.netz).toUpperCase() : ""].filter(Boolean).join(" · "))}</span></td>

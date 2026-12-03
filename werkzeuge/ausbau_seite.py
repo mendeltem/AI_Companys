@@ -239,7 +239,8 @@ for z in lies_csv("ausbau_kraftwerke.csv"):
                "notiz": z["anmerkung"], "ort": ", ".join(x for x in (z["ort"], z["region"]) if x),
                "stand": z["stand"], "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]}, 15)
 
-# Fabs und Speicherwerke: Spalte schicht sagt, auf welche Ebene der Kugel der Punkt gehoert
+# Fabs und Speicherwerke: Spalte schicht sagt, auf welche Ebene der Kugel der Punkt gehoert.
+# Radius 0: nichts ersetzen, denn neue Zeilen sind meist neue Ausbaustufen auf einem Campus, der im Atlas als Ganzes steht.
 for z in lies_csv("ausbau_fabs.csv"):
     if z["schicht"] not in ("fabs", "speicher") or zahl(z["lat"]) is None or zahl(z["lon"]) is None:
         continue
@@ -249,7 +250,7 @@ for z in lies_csv("ausbau_fabs.csv"):
                "wert": zahl(z["kapazitaet"]), "ziel": None, "einheit": z["einheit"],
                "investition": zahl(z["investition_mrd_usd"]), "notiz": z["anmerkung"],
                "ort": ", ".join(x for x in (z["ort"], z["region"]) if x), "stand": z["stand"],
-               "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]}, 10)
+               "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]}, 0)
 
 for o in quellen["nachfrage"]["orte"]:
     punkte.append({"schicht": "nachfrage", "name": o["name"], "name_en": o.get("name_en"), "ort": o["ort"],
