@@ -164,6 +164,28 @@ Filing-Quelle steht in jeder Quartalszeile.
 
 ---
 
+## Dritte Seite: KI-Ausbau mit Weltkugel
+
+`ausbau.html` zeigt den KI-Ausbau nach Sektoren in einer Kette: Cloud-Nachfrage,
+Kapital, Chips, Fabs, Speicher, Server und Netzwerk, Rechenzentren, Energie
+(Strom, Gas, Öl, Kernkraft, Netz) und Telekommunikation. Links steht immer eine
+Weltkugel mit den Baustellen: Rechenzentren, Kraftwerke, Fabs, Speicherwerke,
+Seekabel und, zuschaltbar, die Einsatzorte der Anwendungen. Beim Scrollen dreht
+sie sich auf den jeweiligen Sektor; jede Tabellenzeile fliegt zu ihrem Standort.
+Die Seite ist zweisprachig (Schalter DE/EN oben rechts, oder `ausbau.html#en`).
+
+**➜ [Zur Ausbau-Seite](https://mendeltem.github.io/AI_Companys/ausbau.html)**
+
+Quellen: Standorte aus dem [Supply Atlas 3D](https://mendeltem.github.io/Supply_Atlas3D/)
+plus eigene Recherche, Nachfrage aus dem [AI Use Cases Board](https://mendeltem.github.io/ai_use_cases_overview/),
+Quartalszahlen von der Hauptseite. Daten in `speicher_analysen/daten/`
+(`rechenzentren_ausbau.csv`, `ausbau_*.csv`), neu bauen mit
+
+    python werkzeuge/ausbau_quellen.py
+    python werkzeuge/ausbau_seite.py
+
+---
+
 ## Zweiter Bericht: KI-Chips 2026
 
 `ki-chips-2026.html` — Lagebericht zu KI-Beschleunigern, Technik und
@@ -280,6 +302,19 @@ require the measure management actually steers per segment, which is operating
 profit.
 
 Not investment advice. Figures may contain extraction errors.
+
+### AI buildout page
+
+`ausbau.html` shows the AI buildout by sector as one chain (cloud demand, capex,
+chips, fabs, memory, servers and networking, data centres, energy, telecoms),
+next to a globe that always shows where things are being built: data centres,
+power plants, fabs, memory plants and subsea cables. Scrolling turns the globe
+to the sector in view. The page is bilingual: use the DE/EN switch at the top
+right, or open `ausbau.html#en`. English texts for the project's own data live in
+`speicher_analysen/daten/ausbau_englisch.csv`; the generator appends any new
+German text there with an empty English column.
+
+**➜ [Open the buildout page](https://mendeltem.github.io/AI_Companys/ausbau.html)**
 
 ### AI chips report
 

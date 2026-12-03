@@ -22,7 +22,10 @@ print(f"Umrechnung: {kw} kW je GPU gesamt, {gb:.0f} GB HBM je GPU (Rubin)")
 print(f"  1 GW = {gpus_je_gw:,.0f} GPUs = {pb_je_gw:,.0f} PB HBM")
 print()
 
-for seite in ["strom", "kraftwerke", "rechenzentren", "bau", "kapital", "server"]:
+# Bekannte Seiten zuerst, neue (gas, oel, kernkraft, netz, standorte, telekom) danach in Dateireihenfolge
+seiten = ["strom", "kraftwerke", "rechenzentren", "bau", "kapital", "server"]
+seiten += [s for s in dict.fromkeys(z["seite"] for z in zeilen) if s not in seiten]
+for seite in seiten:
     print(seite.upper())
     for z in sorted([z for z in zeilen if z["seite"] == seite], key=lambda z: (z["kennzahl"], z["region"], z["stand"])):
         zeile = f"  {z['stand']:<11} {z['region']:<7} {z['kennzahl']:<52} {float(z['wert']):>8,.1f} {z['einheit']:<8} ({z['quelle']}, {z['tier']})"
