@@ -91,6 +91,8 @@ Die Kette, an der die These für SK hynix hängt:
 
 Kippt keiner der vier Punkte, bleibt SK hynix nach dieser These gut aufgestellt.
 
+Laufend verfolgt (Stand 2026-12-03): [daten/beobachtungsliste.csv](../daten/beobachtungsliste.csv) mit Termin, Quelle und Schwelle je Zahl, Übersicht mit [Rechnung 14](../ergebnisse/14_beobachtung.txt). Dort steht auch das erste Glied der Kette, die Nachfrage: ob KI-Umsätze mit dem Capex der Hyperscaler Schritt halten.
+
 ## Nächste Prüfung
 
 1. Lagerreichweite in Wochen je Hersteller aus den Q3-Berichten und Calls ablegen (SK hynix, Samsung, Micron FQ1 FY27 im Dez 2026).

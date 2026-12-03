@@ -22,6 +22,7 @@ Arbeitsordner zu Mendels fünf Thesen über HBM, DRAM und die Treppe der Waferka
 | [P5](pruefungen/p5_skhynix_q3_gegen_bericht.md) | SK hynix Q3 gegen Bericht | gegen den Quartalsbericht bei DART geprüft (16.11.2026): Umsatz, operatives Ergebnis, Netto, EPS stimmen | erledigt |
 | [A2](ergebnisse/12_dividende_aus_fcf.txt) | Wie viel Dividende ist 2031 aus dem freien Cashflow möglich? | Je Aktie bei 50 % des FCF: A (+20 Mrd USD je Quartal, Marge 80 %) 364 €, B (+15 % im Jahr, Marge 70 %) 91 €, heutiges Niveau 51 €, C (Marge 50 %) 8 €; freier Cashflow erst ab 44,6 % Marge; A verlangt +42 % Wachstum im Jahr, davon +18 % über Preis und Mischung | Szenario, eigen aus 1a/1b |
 | [A3](ergebnisse/13_rechenzentren_hbm.txt) | Wie schnell wird ausgebaut (Strom, Kraftwerke, Rechenzentren, Kapital, Server)? | USA: Rechenzentren im Bau 44 → 80 GW von Q1 zu Q2 2026 (Wood Mackenzie); GE-Vernova-Gasturbinen 83 → 116 GW in einem Halbjahr, Lieferung ab 2031; 1 GW ≈ 400.000 GPUs ≈ 115 PB HBM | Beobachtungsliste, 1b/2 |
+| [A4](ergebnisse/14_beobachtung.txt) | Welche Zahlen zeigen früh, ob die Kette bis zur Dividende hält? | 41 Zahlen in sechs Gruppen (Vorlauf, Gleichlauf, Quartal, Speicher je Rechenleistung, binäre und graduelle Risiken), je mit Termin, Quelle, Schwelle und Bezug zu T2 und A2; zuerst ansehen: Capex-Ausblick der Hyperscaler, KI-Umsatz gegen Capex, Koreas Speicherexporte nach Taiwan, GPU-Mietpreise; 22 der Schwellen sind eigene Setzungen | Beobachtungsliste, 1a/2 |
 | [A1](ergebnisse/10_aktionaere_seite.txt) | Wem gehört SK hynix, wer kam neu? | Kleinaktionäre 0,59 Mio (Dez 2023) → 3,46 Mio (Jun 2026); Privatanleger kauften Dez 2025 bis Jun 2026 netto 19,4 Mio Aktien zu Ø 1.410 USD, Ausländer verkauften netto 33,1 Mio; Kurs 20.11.: 815 USD. Als Barplot auf der [SK-hynix-Seite](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/SKHYNIX) | Daten 1a (DART) und 2 (Naver/KRX) |
 
 ## Wo die Rechnung von der Übergabe abweicht
@@ -50,7 +51,8 @@ Kurz:
         skhynix_dart_aktionaere.csv   Aktienzahl, eigene Aktien, SK Square, NPS, Kleinaktionäre aus 13 DART-Berichten (1a)
         skhynix_naver_handel.csv      täglicher Ausländeranteil und Nettokäufe je Gruppe, Sep 2023 bis Nov 2026 (Naver/KRX, 2)
         rechenzentren_ausbau.csv      Beobachtungsliste Ausbau: Strom, Kraftwerke, Rechenzentren, Kapital, Server, je Zeile mit Stand, Quelle, Tier
-      rechnungen/               00 bis 13, linear, ohne main(), jede Zeile druckbar
+        beobachtungsliste.csv         Zahlen mit Vorlauf und Bruchschwellen: nächster Termin, Quelle, Tier, Schwelle, Herkunft der Schwelle, Bezug zu T2 und A2, letzter Wert
+      rechnungen/               00 bis 14, linear, ohne main(), jede Zeile druckbar
       ergebnisse/               Ausgabe jedes Skripts als .txt, mit eingecheckt
 
 | Skript | rechnet |
@@ -69,6 +71,7 @@ Kurz:
 | 11_3d_dram_wafer | 3D-DRAM nach 2030: HBM-Waferanteil gegen Wafer für dieselben Bits bei 100, 200, 300 Lagen |
 | 12_dividende_aus_fcf | SK hynix 2031 in vier Szenarien: Gewinn, Investitionen (35 % des Dreijahresumsatzes), freier Cashflow, Dividende je Aktie bei 25, 50, 100 % des FCF, brutto und netto für Anleger in Deutschland; Szenarien und eigene Stückzahl oben im Skript änderbar |
 | 13_rechenzentren_hbm | zeigt die Beobachtungsliste `rechenzentren_ausbau.csv` je Seite, rechnet GW Rechenzentrum in GPUs und HBM um und zeigt den Verlauf gleicher Kennzahlen aus derselben Quelle. Neue Berichte als Zeile anhängen und neu laufen lassen |
+| 14_beobachtung | zeigt die Termine der nächsten 45 Tage, verpasste Termine, die vier Zahlen mit Priorität 1 und alle Zahlen je Gruppe mit Schwelle und letztem Wert; zählt, wie viele Schwellen aus These oder eigener Setzung stammen. Neue Werte und Termine in `beobachtungsliste.csv` eintragen und neu laufen lassen |
 
 ## Rechnen
 

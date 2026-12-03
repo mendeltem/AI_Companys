@@ -1,0 +1,160 @@
+Stand 2026-12-03, 41 Zahlen
+
+TERMINE IN DEN NAECHSTEN 45 TAGEN
+  2026-12-10 nach Regel  [15] TSMC Monatsumsatz
+  2026-12-10 nach Regel  [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn
+  2026-12-10 geschaetzt  [23] Broadcom KI-Umsatz (Google TPU und weitere ASICs)
+  2026-12-11 nach Regel  [13] Koreas Halbleiterexporte gegen Vorjahr
+  2026-12-15 geschaetzt  [14] Koreas Speicherexporte nach Taiwan (HS 854232; Naeherung fuer HBM)
+  2026-12-16 geschaetzt  [12] Micron-Kundenanzahlungen
+  2026-12-16 geschaetzt  [21] Micron Quartalszahlen (erster Bericht zum Quartal)
+  2026-12-31 geschaetzt  [18] DRAM-Vertragspreis Server zum Vorquartal
+  2027-01-07 geschaetzt  [22] Samsung Vorabzahlen
+
+TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
+  keine
+
+ZUERST ANSEHEN (prio 1)
+  [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe fuer das naechste Jahr)
+       zeigt:   ob der Ausbau weitergeht
+       kippt:   Summe des Ausblicks wird zum Vorquartal gesenkt [setzung]
+       zuletzt: 785 Mrd USD fuer 2026 und 1000 Mrd USD Prognose fuer 2027 (Moodys; siehe rechenzentren_ausbau.csv) (ohne Datum)
+  [ 5] KI-Umsatz OpenAI und Anthropic gegen Capex der Hyperscaler
+       zeigt:   ob die Kunden der Kunden zahlen; hier kann die Kette von der Nachfrage her brechen
+       kippt:   Umsatz der beiden waechst im Jahr langsamer als der Capex der fuenf Hyperscaler (2026 auf 2027 +27 %) [setzung]
+       zuletzt: OpenAI knapp 70 Mrd USD Laufrate (Ende Sep; Axios); Anthropic Q3 Umsatz 16.96 Mrd USD (S-1/A) (2026-09)
+  [14] Koreas Speicherexporte nach Taiwan (HS 854232; Naeherung fuer HBM)
+       zeigt:   HBM geht zum Packaging zu TSMC nach Taiwan; die Exporte dorthin zeigen den HBM-Fluss (enthaelt auch andere Speicher)
+       kippt:   gegen Vorjahr zwei Monate in Folge negativ [setzung]
+  [17] Mietpreis je GPU-Stunde (neueste Generation B200; dazu H100)
+       zeigt:   fruehestes Zeichen fuer zu viel Rechenleistung; alte GPUs verlieren ohnehin an Wert
+       kippt:   B200-Miete faellt in einem Quartal um mehr als 15 % [setzung]
+       zuletzt: B200 6.94 USD/h (+23.5 % seit Anfang Sep; Silicon Data); H100 2.97 USD/h (5.11.) (2026-11-19)
+
+VORLAUF
+  [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe fuer das naechste Jahr)  (quartalsweise (Calls Ende Jan bis Anfang Feb); Calls und 10-Q; Tier 1a)
+       kippt: Summe des Ausblicks wird zum Vorquartal gesenkt [setzung]  bezug: Nachfrage
+       zuletzt: 785 Mrd USD fuer 2026 und 1000 Mrd USD Prognose fuer 2027 (Moodys; siehe rechenzentren_ausbau.csv) (ohne Datum)
+  [ 2] Capex gegen operativen Cashflow der fuenf Hyperscaler  (quartalsweise; 10-Q; Tier 1a)
+       kippt: Capex ueber dem operativen Cashflow bei mindestens drei der fuenf [setzung]  bezug: Nachfrage
+  [ 3] Cloud-Wachstum Azure Google Cloud AWS gegen Vorjahr  (quartalsweise; Calls; Tier 1a)
+       kippt: Wachstum sinkt bei allen drei zwei Quartale in Folge [setzung]  bezug: Nachfrage
+  [ 4] Auftragsbestand (RPO) Microsoft Alphabet Amazon Oracle  (quartalsweise; 10-Q; Tier 1a)
+       kippt: RPO faellt zum Vorquartal [setzung]  bezug: Nachfrage
+  [ 5] KI-Umsatz OpenAI und Anthropic gegen Capex der Hyperscaler  (unregelmaessig (Meldungen; Anthropic S-1); Axios; Anthropic S-1/A bei der SEC; Tier 2 / 1a)
+       kippt: Umsatz der beiden waechst im Jahr langsamer als der Capex der fuenf Hyperscaler (2026 auf 2027 +27 %) [setzung]  bezug: Nachfrage
+       zuletzt: OpenAI knapp 70 Mrd USD Laufrate (Ende Sep; Axios); Anthropic Q3 Umsatz 16.96 Mrd USD (S-1/A) (2026-09)
+  [ 6] Verarbeitete Token je Monat gegen Preis je Token  (unregelmaessig; Alphabet-Calls; OpenRouter; Tier 1b / 2)
+       kippt: Ausgaben fuer Token (Menge mal Preis) sinken zum Vorquartal [setzung]  bezug: Nachfrage
+  [ 7] ASML Auftragseingang und Speicheranteil  (quartalsweise; ASML-Bericht; Tier 1a)
+       kippt: Speicheranteil der Auftraege steigt zwei Quartale in Folge stark; mit den Capex-Plaenen zusammen lesen [hinweis]  bezug: T2-B4
+  [ 8] Hanmi TC-Bonder-Auftraege (Maschinen zum Stapeln von HBM)  (unregelmaessig; DART Meldungen ueber Einzelauftraege; Tier 1a)
+       kippt: keine feste Schwelle; Auftraege von Samsung und Micron gegen SK hynix vergleichen [hinweis]  bezug: T2-B2 T2-B4
+  [ 9] Capex-Plaene und DRAM-Waferkapazitaet SK hynix Samsung Micron  (jaehrlich (Calls Jan und Feb); Calls; Tier 1a)
+       kippt: geplante DRAM-Waferkapazitaet der drei waechst in einem Jahr um mehr als 11.4 % [these]  bezug: T2-B4
+  [10] CXMT DRAM-Kapazitaet und Fortschritt bei DDR5 und HBM  (unregelmaessig; TrendForce; Boersenprospekt; Tier 2)
+       kippt: HBM3E bei CXMT in Serie oder DRAM-Weltanteil nach Bits ueber 15 % [setzung]  bezug: T2-B1
+  [11] 3D-DRAM: Pilotlinie mit Budget und erstes Produkt mit Kunde  (unregelmaessig; DART; Calls; Tier 1a)
+       kippt: Serienfertigung angekuendigt waehrend der HBM-Bitanteil nicht mehr waechst [these]  bezug: T2-B3
+  [12] Micron-Kundenanzahlungen  (quartalsweise; Micron 10-Q; Tier 1a)
+       kippt: fallen zum Vorquartal [these]  bezug: T2-kurz
+       zuletzt: 12.9 Mrd USD (laut T2) (ohne Datum)
+
+GLEICHLAUF
+  [13] Koreas Halbleiterexporte gegen Vorjahr  (alle 10 Tage (Zoll am 11. und 21.; MOTIE am 1. fuer den Monat); Korea Customs Service; MOTIE; Tier 1a)
+       kippt: Monatswert gegen Vorjahr zwei Monate in Folge negativ [setzung]  bezug: T2-kurz
+       zuletzt: 1. bis 10. Nov: 16.6 Mrd USD (+331 %; Korea Times) (2026-11-11)
+  [14] Koreas Speicherexporte nach Taiwan (HS 854232; Naeherung fuer HBM)  (monatlich (um den 15.); KITA K-stat; Korea Customs Service; Tier 1a)
+       kippt: gegen Vorjahr zwei Monate in Folge negativ [setzung]  bezug: T2-kurz T2-B2
+  [15] TSMC Monatsumsatz  (monatlich (bis zum 10.); TSMC; Tier 1a)
+       kippt: Dreimonatsschnitt gegen Vorjahr unter +15 % [setzung]  bezug: T2-kurz
+  [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn  (monatlich (bis zum 10.); MOPS der TWSE; Tier 1a)
+       kippt: Summe gegen Vorjahr zwei Monate in Folge negativ [setzung]  bezug: Nachfrage
+  [17] Mietpreis je GPU-Stunde (neueste Generation B200; dazu H100)  (woechentlich; Silicon Data; Ornn; Tier 2)
+       kippt: B200-Miete faellt in einem Quartal um mehr als 15 % [setzung]  bezug: Nachfrage
+       zuletzt: B200 6.94 USD/h (+23.5 % seit Anfang Sep; Silicon Data); H100 2.97 USD/h (5.11.) (2026-11-19)
+  [18] DRAM-Vertragspreis Server zum Vorquartal  (monatlich (Ende des Monats); TrendForce; Tier 2)
+       kippt: faellt zum Vorquartal [these]  bezug: T2-kurz T2-B1
+       zuletzt: Q4 2026 konv. DRAM +10 bis 15 % (Prognose) (2026-09-30)
+  [19] DRAM-Spotpreis DDR5 16Gb gegen Vertragspreis  (taeglich; DRAMeXchange; Tier 2)
+       kippt: Spot liegt unter dem Vertragspreis [setzung]  bezug: T2-kurz
+       zuletzt: 60.27 USD (2026-11-13)
+  [20] Lieferquote DRAM (Anteil der bestellten Menge den Kunden bekommen)  (unregelmaessig; KB Securities; Micron Japan im Nikkei; Tier 2)
+       kippt: Lieferquote ueber etwa 90 % und Lager wieder mehrere Wochen [these]  bezug: T2-B1
+       zuletzt: 50 bis 60 % (KB); etwa 50 % (Micron Japan) (2026-11)
+
+QUARTAL
+  [21] Micron Quartalszahlen (erster Bericht zum Quartal)  (quartalsweise; Micron; Tier 1a)
+       kippt: Ausblick Bruttomarge sinkt zum Vorquartal [setzung]  bezug: T2-kurz
+  [22] Samsung Vorabzahlen  (quartalsweise; Samsung IR; Tier 1a)
+       kippt: operatives Ergebnis gesamt sinkt zum Vorquartal [setzung]  bezug: T2-kurz
+  [23] Broadcom KI-Umsatz (Google TPU und weitere ASICs)  (quartalsweise; Broadcom; Tier 1a)
+       kippt: sinkt zum Vorquartal [setzung]  bezug: Nachfrage
+  [24] Nvidia Liefer- und Kapazitaetsverpflichtungen und Vorauszahlungen  (quartalsweise; Nvidia 10-Q; Tier 1a)
+       kippt: fallen zum Vorquartal [setzung]  bezug: T2-kurz
+  [25] Nvidia Lagerbestand in Tagen  (quartalsweise; Nvidia 10-Q; Tier 1a)
+       kippt: steigt zwei Quartale in Folge [setzung]  bezug: Nachfrage
+  [26] SK hynix HBM-Anteil am DRAM-Umsatz und operative Marge gegen Samsung Speicher  (quartalsweise; SK hynix Bericht und Call; Tier 1a)
+       kippt: HBM-Anteil sinkt zwei Quartale in Folge und die Marge liegt unter Samsungs Speichersparte [these]  bezug: T2-B2
+  [27] SK hynix Lagerwochen  (quartalsweise; SK hynix Call; Tier 1a)
+       kippt: steigen zwei Quartale in Folge [these]  bezug: T2-kurz T2-B1
+  [28] SK hynix freier Cashflow und Rueckgabe an Aktionaere  (quartalsweise; SK hynix Bericht; Tier 1a)
+       kippt: Rueckgabe unter 50 % des freien Cashflows (Zusage) [these]  bezug: A2
+       zuletzt: freier Cashflow etwa 115 Bio KRW im Jahr (Q3 2026 hochgerechnet) (2026-10)
+  [29] SK hynix Capex gegen 35 % des Dreijahresumsatzes  (quartalsweise; SK hynix Bericht; Tier 1a)
+       kippt: Capex ueber 35 % des Dreijahresschnitts [these]  bezug: A2 T2-B4
+  [30] SK hynix Rueckkauf (Programm 2 ueber 20 Bio KRW)  (taeglich; DART; Tier 1a)
+       kippt: Programm endet ohne Anschluss bis zur Q4-Bilanz [hinweis]  bezug: A2
+       zuletzt: etwa 7.7 Mio Aktien fuer etwa 9.3 Bio KRW (2026-11-30)
+
+SPEICHER_JE_RECHENLEISTUNG
+  [31] HBM je Beschleuniger in GB  (je Generation; Nvidia AMD Google (GTC und andere); Tier 1a)
+       kippt: neue Generation mit weniger GB je Paket als die vorige [setzung]  bezug: T1 T4
+       zuletzt: Rubin 288 GB; Rubin Ultra 1 TB (angekuendigt) (ohne Datum)
+  [32] CPU-DRAM je GPU im Rack (SOCAMM bei Vera)  (je Generation; Nvidia; Tier 1a)
+       kippt: Kippwerte aus T5 [these]  bezug: T5
+  [33] Kontextlaenge und KV-Cache je Anfrage gegen Kompression und FP4  (unregelmaessig; Modellkarten; Papers; Tier 1a / 2)
+       kippt: keine feste Schwelle [hinweis]  bezug: T5
+  [34] Anteil der Inferenz auf SRAM-Chips und GDDR7 (Rubin CPX; Cerebras; Groq)  (unregelmaessig; Meldungen; Tier 2)
+       kippt: HBM je GW Rechenzentrum sinkt (Rechnung 13 mit neuen Werten) [setzung]  bezug: T4
+
+BINAER
+  [35] Taiwan: Blockade oder Konflikt  (laufend; Nachrichten; Tier -)
+       kippt: Ereignis [ereignis]  bezug: alle
+  [36] US-Exportregeln und Zoelle auf Halbleiter (Section 232; HBM nach China)  (unregelmaessig; BIS; Federal Register; Tier 1a)
+       kippt: neue Regel trifft HBM oder Lieferungen aus Korea [ereignis]  bezug: Nachfrage
+  [37] Zahlungsausfall eines grossen Abnehmers (Zusagen von OpenAI; Kredit einer Neocloud)  (unregelmaessig; Meldungen; Ratings; Tier 2)
+       kippt: Ereignis [ereignis]  bezug: Nachfrage
+  [38] Korea: Pflicht zur Einziehung eigener Aktien und Dividendensteuer  (unregelmaessig; Gesetzgebung; FSC; Tier 1a)
+       kippt: Gesetz beschlossen oder gekippt [ereignis]  bezug: A2
+  [39] MSCI-Einstufung Korea  (jaehrlich (Juni); MSCI; Tier 1a)
+       kippt: Korea kommt auf die Beobachtungsliste fuer Industrielaender oder wird hochgestuft [ereignis]  bezug: Kurs
+
+GRADUELL
+  [40] Wechselkurs KRW je EUR  (taeglich; EZB-Referenzkurs; Tier 1a)
+       kippt: ueber 1800 KRW je EUR (Dividende in Euro 11 % unter der Rechnung mit 1600) [setzung]  bezug: A2
+       zuletzt: 1600 (parameter.csv) (ohne Datum)
+  [41] Zinsaufschlag auf Schulden fuer Rechenzentren (Anleihen von Neoclouds und Hyperscalern)  (laufend; Marktdaten; Tier 2)
+       kippt: steigt in einem Quartal um mehr als 1 Prozentpunkt [setzung]  bezug: Nachfrage
+
+SCHWELLEN NACH HERKUNFT
+  these     10
+  setzung   22
+  hinweis    4
+  ereignis   5
+
+BEZUG
+  Nachfrage  13 Zahlen
+  T2-kurz    10 Zahlen
+  T2-B1       4 Zahlen
+  T2-B2       3 Zahlen
+  T2-B3       1 Zahlen
+  T2-B4       4 Zahlen
+  A2          5 Zahlen
+
+Lesart: these = Schwelle aus T2, einer Rechnung oder einer Firmenzusage; setzung = eigene Schwelle, nicht
+geprueft; hinweis = keine feste Schwelle; ereignis = binaeres Risiko, getrennt von den graduellen.
+Nachfrage = erstes Glied der Kette (fliesst das Geld zurueck?); T2-B1 bis B4 = langfristige Bruchindikatoren
+in T2 (Angebot ab 2029, Anteil gegen Samsung, 3D-DRAM, Kapazitaetsdilemma); T2-kurz = kurzfristige
+Bruchindikatoren in T2; A2 = Dividende aus dem freien Cashflow (Rechnung 12).
+Eine einzelne Schwelle bricht die These nicht; zaehlt, ob mehrere Zahlen derselben Gruppe gleichzeitig kippen.
