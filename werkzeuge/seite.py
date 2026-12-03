@@ -594,13 +594,14 @@ VERBUND_CSS = """
 .verbund a:hover{border-color:var(--akzent,#A81E62)}
 """
 
-# Auf der Uebersicht: neben der Bruecken-Karte zum Use-Case-Board auch der
-# Globus und das Wiki. Steht zwischen Marken und wird bei jedem Lauf ersetzt.
+# Auf der Uebersicht: neben der Bruecken-Karte zum Use-Case-Board auch die
+# Ausbau-Seite (ausbau.html, in der Sprache der Seite), der Globus und das Wiki. Steht zwischen Marken und wird bei jedem Lauf ersetzt.
 SCHWESTER_ANKER = """      <span class="g">${T('br_g')}</span>
     </a>
 """
 SCHWESTER_AUF, SCHWESTER_ZU = "    <!-- schwester -->\n", "    <!-- ende schwester -->\n"
 SCHWESTER = """    <p class="vb-schwester">
+      <a href="ausbau.html#${L==='de'?'de':'en'}">&#127959; ${T('vb_s_ausbau')}</a>
       <a href="https://mendeltem.github.io/Supply_Atlas3D/" target="_blank" rel="noopener">&#127757; ${T('vb_s_atlas')}</a>
       <a href="https://github.com/mendeltem/blackbeard_wikki" target="_blank" rel="noopener">&#128218; ${T('vb_s_wiki')}</a>
     </p>
@@ -618,6 +619,7 @@ VB_TEXTE = {
     "vb_wiki": {"de": "Hintergrund im Wiki:", "en": "Background in the wiki:", "mn": "Вики:"},
     "vb_s_atlas": {"de": "Standorte auf dem Globus (Supply Atlas)", "en": "Sites on the globe (Supply Atlas)", "mn": "Бөмбөрцөг дээрх байршил (Supply Atlas)"},
     "vb_s_wiki": {"de": "Hintergrund-Wiki (Mechanismen, Befunde)", "en": "Background wiki (mechanisms, findings)", "mn": "Суурь вики"},
+    "vb_s_ausbau": {"de": "KI-Ausbau nach Sektoren (mit Weltkugel)", "en": "AI buildout by sector (with globe)", "mn": "AI бүтээн байгуулалт салбараар"},
 }
 
 
