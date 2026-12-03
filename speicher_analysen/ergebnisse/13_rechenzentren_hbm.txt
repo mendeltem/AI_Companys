@@ -1,0 +1,42 @@
+Umrechnung: 2.5 kW je GPU gesamt, 288 GB HBM je GPU (Rubin)
+  1 GW = 400,000 GPUs = 115 PB HBM
+
+STROM
+  2026        welt    Anteil Kohle und Gas am Strom fuer Rechenzentren         60.0 %        (IEA, 1b)
+  2030        welt    Stromverbrauch Rechenzentren Prognose                 1,000.0 TWh      (IEA World Energy Outlook 2026 (19.11.2026), 1b)
+  2025        welt    Stromverbrauch Rechenzentren Wachstum gegen Vorjahr      17.0 %        (IEA, 1b)
+
+KRAFTWERKE
+  2025-12-31  welt    GE Vernova Gasturbinen Auftraege und Reservierungen      83.0 GW       (GE Vernova ueber Industrial Info, 2)
+  2026-06-30  welt    GE Vernova Gasturbinen Auftraege und Reservierungen     116.0 GW       (GE Vernova ueber Industrial Info, 2)
+  2026-06-30  usa     Gaskraftwerke im Bau                                     52.0 GW       (Global Energy Monitor ueber Fast Company, 2)
+  2026        welt    Mitsubishi Heavy grosse Gasturbinen Auftraege            33.0 GW       (Oilprice und EUCI, 3)
+  2026-06-30  welt    Siemens Energy Gasturbinen feste Auftraege               69.0 GW       (Siemens Energy ueber S&P Global, 2)
+
+RECHENZENTREN
+  2026-06-30  usa     Rechenzentren angekuendigt (Pipeline)                   430.0 GW       (Wood Mackenzie ueber Public Power, 2)  -> 49.5 EB HBM
+  2026        usa     Rechenzentren geplanter Netzanschluss im Jahr            12.0 GW       (Sightline ueber Bloomberg, 2)  -> 1.4 EB HBM
+  2025-12-31  usa     Rechenzentren im Bau                                     15.9 GW       (BNEF, 2)  -> 1.8 EB HBM
+  2026-03-31  usa     Rechenzentren im Bau                                     44.0 GW       (Wood Mackenzie ueber Public Power, 2)  -> 5.1 EB HBM
+  2026-06-30  usa     Rechenzentren im Bau                                     80.0 GW       (Wood Mackenzie ueber Public Power, 2)  -> 9.2 EB HBM
+  2025-12-31  welt    Rechenzentren im Bau                                     23.1 GW       (BNEF, 2)  -> 2.7 EB HBM
+  2026-2030   welt    Rechenzentren neu hinzu                                 100.0 GW       (JLL, 2)  -> 11.5 EB HBM
+  2030        usa     Rechenzentrumsleistung Prognose                         118.0 GW       (BNEF, 2)  -> 13.6 EB HBM
+  2026        china   Rechenzentrumsprojekte                                   79.0 Mrd USD  (Fachpresse, 3)
+
+KAPITAL
+  2025        welt    Investitionen grosse Cloudanbieter                      470.0 Mrd USD  (S&P Global ueber Motley Fool, 2)
+  2026        welt    Investitionen grosse Cloudanbieter                      785.0 Mrd USD  (Moodys ueber DatacenterDynamics, 2)
+  2027        welt    Investitionen grosse Cloudanbieter Prognose           1,000.0 Mrd USD  (Moodys ueber DatacenterDynamics, 2)
+
+SERVER
+  2026-07-31  welt    Dell Auftragsbestand KI-Server                           95.0 Mrd USD  (Dell Q2 GJ2027 ueber Nasdaq/Zacks, 2)
+  2026-07-31  welt    HPE Auftragsbestand KI                                    7.6 Mrd USD  (HPE Q3 GJ2026 ueber Motley Fool, 2)
+
+VERLAUF (gleiche Kennzahl, Region und Quelle)
+  GE Vernova Gasturbinen Auftraege und Reservierungen (welt, GE): 2025-12-31 83.0 -> 2026-06-30 116.0 GW, +40%
+  Rechenzentren im Bau (usa, Wood): 2026-03-31 44.0 -> 2026-06-30 80.0 GW, +82%
+
+Lesart: Zaehlungen unterscheiden sich stark je nach Definition (angekuendigt, in Entwicklung, im Bau, am Netz).
+Nur Zeilen derselben Quelle sind ueber die Zeit vergleichbar. Die HBM-Umrechnung ist eine Obergrenze,
+weil nicht jedes GW Rechenzentrum mit Rubin-GPUs gefuellt wird.
