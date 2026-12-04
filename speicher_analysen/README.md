@@ -23,6 +23,7 @@ Arbeitsordner zu Mendels fünf Thesen über HBM, DRAM und die Treppe der Waferka
 | [A2](ergebnisse/12_dividende_aus_fcf.txt) | Wie viel Dividende ist 2031 aus dem freien Cashflow möglich? | Je Aktie bei 50 % des FCF: A (+20 Mrd USD je Quartal, Marge 80 %) 364 €, B (+15 % im Jahr, Marge 70 %) 91 €, heutiges Niveau 51 €, C (Marge 50 %) 8 €; freier Cashflow erst ab 44,6 % Marge; A verlangt +42 % Wachstum im Jahr, davon +18 % über Preis und Mischung | Szenario, eigen aus 1a/1b |
 | [A3](ergebnisse/13_rechenzentren_hbm.txt) | Wie schnell wird ausgebaut (Strom, Kraftwerke, Rechenzentren, Kapital, Server)? | USA: Rechenzentren im Bau 44 → 80 GW von Q1 zu Q2 2026 (Wood Mackenzie); GE-Vernova-Gasturbinen 83 → 116 GW in einem Halbjahr, Lieferung ab 2031; 1 GW ≈ 400.000 GPUs ≈ 115 PB HBM | Beobachtungsliste, 1b/2 |
 | [A4](ergebnisse/14_beobachtung.txt) | Welche Zahlen zeigen früh, ob die Kette bis zur Dividende hält? | 41 Zahlen in sechs Gruppen (Vorlauf, Gleichlauf, Quartal, Speicher je Rechenleistung, binäre und graduelle Risiken), je mit Termin, Quelle, Schwelle und Bezug zu T2 und A2; zuerst ansehen: Capex-Ausblick der Hyperscaler, KI-Umsatz gegen Capex, Koreas Speicherexporte nach Taiwan, GPU-Mietpreise; 22 der Schwellen sind eigene Setzungen; auf der Seite als Reiter [Beobachtung](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/beobachtung) mit Status je Zahl | Beobachtungsliste, 1a/2 |
+| [A5](ergebnisse/16_ergebnis_modelle.txt) | Wie gut lässt sich das SK-hynix-Quartal vor dem Bericht vorhersagen (operatives Ergebnis, netto, FCF)? | Test 2024 Q1 bis 2026 Q3, je Quartal ein Schritt voraus, nur Daten vor dem Berichtstag. OP: A Micron-Brücke 9,9 %, B Samsung-Vorabzahl 17,5 %, C gleicher Zuwachs 13,9 %, Mittel 10,0 %, FnGuide-Konsens 8,3 % mittlerer Fehler; Q3 2026: Mittel 76,1 gegen Ist 83,3. Seit Q3 2025 Grenzmarge rund 0,9, Kosten fast fest. Netto hängt neben dem OP am Kioxia-Kurs (ohne ihn dreifacher Fehler); FCF am Umlaufvermögen und am Steuerkalender. Q4 2026 nach Stand 4.12.: OP etwa 102, netto etwa 69 (Kioxia -14), FCF etwa 78. Exporte, TrendForce und Call-Daten lückenhaft (gesperrte Seiten, Suchbudget) | eigen aus 1a/2 |
 | [A1](ergebnisse/10_aktionaere_seite.txt) | Wem gehört SK hynix, wer kam neu? | Kleinaktionäre 0,59 Mio (Dez 2023) → 3,46 Mio (Jun 2026); Privatanleger kauften Dez 2025 bis Jun 2026 netto 19,4 Mio Aktien zu Ø 1.410 USD, Ausländer verkauften netto 33,1 Mio; Kurs 20.11.: 815 USD. Als Barplot auf der [SK-hynix-Seite](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/SKHYNIX) | Daten 1a (DART) und 2 (Naver/KRX) |
 
 ## Wo die Rechnung von der Übergabe abweicht
@@ -52,7 +53,9 @@ Kurz:
         skhynix_naver_handel.csv      täglicher Ausländeranteil und Nettokäufe je Gruppe, Sep 2023 bis Nov 2026 (Naver/KRX, 2)
         rechenzentren_ausbau.csv      Beobachtungsliste Ausbau: Strom, Kraftwerke, Rechenzentren, Kapital, Server, je Zeile mit Stand, Quelle, Tier
         beobachtungsliste.csv         Zahlen mit Vorlauf und Bruchschwellen: nächster Termin, Quelle, Tier, Schwelle, Herkunft der Schwelle, Bezug zu T2 und A2, letzter Wert
-      rechnungen/               00 bis 14, linear, ohne main(), jede Zeile druckbar
+        op_modell/                    Eingaben für 16: SK-hynix-Finanzen je Quartal (DART), Micron-Ausblick (SEC), Samsung-Vorabzahlen, Konsens, Kurse (Yahoo),
+                                      Nanya, dazu lückenhafte Reihen (Exporte Korea, TrendForce, Call-Angaben, Spotpreise); je Datei Notizen zu Quelle und Lücken
+      rechnungen/               00 bis 16, linear, ohne main(), jede Zeile druckbar
       ergebnisse/               Ausgabe jedes Skripts als .txt, mit eingecheckt
 
 | Skript | rechnet |
@@ -72,6 +75,8 @@ Kurz:
 | 12_dividende_aus_fcf | SK hynix 2031 in vier Szenarien: Gewinn, Investitionen (35 % des Dreijahresumsatzes), freier Cashflow, Dividende je Aktie bei 25, 50, 100 % des FCF, brutto und netto für Anleger in Deutschland; Szenarien und eigene Stückzahl oben im Skript änderbar |
 | 13_rechenzentren_hbm | zeigt die Beobachtungsliste `rechenzentren_ausbau.csv` je Seite, rechnet GW Rechenzentrum in GPUs und HBM um und zeigt den Verlauf gleicher Kennzahlen aus derselben Quelle. Neue Berichte als Zeile anhängen und neu laufen lassen |
 | 14_beobachtung | zeigt die Termine der nächsten 45 Tage, verpasste Termine, die vier Zahlen mit Priorität 1 und alle Zahlen je Gruppe mit Schwelle und letztem Wert; zählt, wie viele Schwellen aus These oder eigener Setzung stammen. Neue Werte, Termine und Status (ok, achtung, gekippt, offen) in `beobachtungsliste.csv` eintragen und neu laufen lassen; schreibt `beobachtung.json` im Repository, das `werkzeuge/beobachtung.py` als Reiter „Beobachtung“ auf die Seite setzt |
+| 15_kurse_holen | holt Wechselkurse (KRW, JPY, TWD je USD) und Kurse von Kioxia und SK hynix aus Yahoo (braucht Netz) nach `daten/op_modell/kurse_quartal.csv`, Quartalsmittel und Quartalsende |
+| 16_ergebnis_modelle | Rückwärtsrechnung des OP-Zuwachses (USD-Umsatz, Wechselkurs, Kosten); drei Modelle für das operative Ergebnis (Micron-Brücke, Samsung-Vorabzahl, gleicher Zuwachs) gegen Konsens und naive Vorhersage; Nettoergebnis mit Kioxia-, Währungs- und Restbaustein; FCF über Forderungen, Steuerkalender und Investitionen; Vorhersage Q4 2026. Nach neuen Zahlen 15 und 16 neu laufen lassen |
 
 ## Rechnen
 
