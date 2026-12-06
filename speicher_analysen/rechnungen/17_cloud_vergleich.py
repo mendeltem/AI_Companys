@@ -54,11 +54,13 @@ for (firma, einheit), qs in sorted(seg.items()):
         continue
     print(f"   {firma} / {einheit}")
     for q, v in werte:
+        if v is None:                      # Einheit in diesem Quartal nicht gemeldet
+            continue
         z = qs[q]
         vj = zahl(qs[vorjahr(q)]["umsatz_segment"]) if vorjahr(q) in qs else None
         wachs = f"{100 * (v / vj - 1):+6.1f} %" if v and vj else "       "
         gemeldet = f"({z['wachstum_segment_pct']} %)" if z["wachstum_segment_pct"] else ""
-        op = zahl(z["op_segment"])
+        op = zahl(z["op_segment"]) if firma != "Oracle" else None   # Oracle: Segmentmarge enthaelt Lizenzen, keine Cloud-Marge
         marge = f"Marge {100 * op / v:5.1f} %" if op is not None and v else ""
         print(f"     {q}  {v * usd[firma] if v else 0:8.2f}  {wachs}  {gemeldet:12s} {marge}")
     print()
@@ -73,7 +75,7 @@ for (firma, einheit), qs in seg.items():
     q = mit[-1]
     v = zahl(qs[q]["umsatz_segment"]) * usd[firma]
     vj = zahl(qs[vorjahr(q)]["umsatz_segment"]) * usd[firma] if vorjahr(q) in qs and zahl(qs[vorjahr(q)]["umsatz_segment"]) else None
-    op = zahl(qs[q]["op_segment"])
+    op = zahl(qs[q]["op_segment"]) if firma != "Oracle" else None
     op = op * usd[firma] if op is not None else None
     vier = [zahl(qs[x]["umsatz_segment"]) for x in quartale_bis(q, 4) if x in qs]
     ttm = sum(vier) * usd[firma] if len(vier) == 4 and all(vier) else None
