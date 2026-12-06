@@ -7,6 +7,7 @@
 #   speicher_analysen/daten/ausbau_firmen.csv        Ausbau-Kennzahlen je Firma aus den Quartalsberichten
 #   speicher_analysen/daten/ausbau_standorte.csv     grosse KI-Rechenzentren mit Strom und Netz
 #   speicher_analysen/daten/ausbau_kraftwerke.csv    Kraftwerke, die fuer Rechenzentren gebaut oder reaktiviert werden
+#   speicher_analysen/daten/ausbau_fabs.csv          Chip-Fabs, Packaging und Speicherwerke im Bau oder Ausbau
 #   speicher_analysen/daten/ausbau_telekom.csv       Seekabel und Glasfaserstrecken
 #   nvidia-oekosystem.html (Block "daten")           letzte Quartalszahlen je Firma
 #   beobachtung.json                                 Termine der Beobachtungsliste
@@ -203,14 +204,45 @@ for s in quellen["standorte"]:
                    "notiz_en": s.get("notiz_en"), "quelle": s["quelle"], "tier": "", "link": s["link"]})
 
 
-def einfuegen(neu, radius):
-    # Liegt ein Atlas-Punkt derselben Schicht nahe, wird er durch den recherchierten ersetzt (Notiz bleibt).
+# Recherchierte Standorte, die denselben Campus wie ein Atlas-Punkt beschreiben: recherchierter Name -> Atlas-Name.
+# Nur diese ersetzen den Atlas-Punkt (Notiz bleibt, wenn die eigene fehlt); alle anderen kommen als eigener Punkt dazu.
+# Frueher wurde nach Abstand ersetzt; das hat Singapur durch den Johor-Cluster verdraengt und Colossus 1 und 2 vertauscht.
+GLEICH = {
+    "xAI Colossus 1": "Colossus 1",
+    "xAI Colossus 2": "Colossus 2",
+    "Amazon Project Rainier": "New Carlisle (Project Rainier)",
+    "Microsoft Fairwater Atlanta": "Fairwater Atlanta",
+    "Microsoft Fairwater Wisconsin": "Fairwater Mount Pleasant",
+    "Meta Prometheus": "Prometheus",
+    "Meta Hyperion": "Hyperion",
+    "Stargate Abilene": "Stargate Abilene",
+    "Crusoe Abilene Erweiterung (Microsoft)": "Crusoe Abilene (Microsoft)",
+    "Stargate Shackelford County (Frontier)": "Stargate Shackelford",
+    "Stargate Saline Township": "Stargate Saline Township",
+    "Stargate Port Washington (Lighthouse)": "Stargate Port Washington",
+    "Stargate Milam County": "Stargate Milam County",
+    "Stargate Lordstown": "Stargate Lordstown",
+    "Homer City Energy Campus": "Homer City",
+    "Nord-Virginia Cluster": "Ashburn Data Center Alley",
+    "Johor Cluster": "Johor",
+    "Stargate UAE": "Stargate UAE",
+    "Humain Rechenzentren": "Humain Riyadh",
+    "Reliance Jamnagar": "Jamnagar AI",
+    "Nscale Narvik (ehem. Stargate Norway)": "Stargate Norwegen",
+    "Envision Galaxy Ulanqab": "Ulanqab",
+}
+ersetzt = set()
+
+
+def einfuegen(neu):
+    alt = GLEICH.get(neu["name"])
     for i, p in enumerate(punkte):
-        if p["schicht"] == neu["schicht"] and p["quelle"] == "Supply Atlas 3D" and km((p["lat"], p["lon"]), (neu["lat"], neu["lon"])) < radius:
+        if alt and p["schicht"] == neu["schicht"] and p["quelle"] == "Supply Atlas 3D" and p["name"] == alt:
             if not neu["notiz"]:
                 neu["notiz"], neu["notiz_en"] = p["notiz"], p.get("notiz_en")
             neu["atlas"] = p["name"]
             punkte[i] = neu
+            ersetzt.add(neu["name"])
             return
     punkte.append(neu)
 
@@ -225,7 +257,7 @@ for z in lies_csv("ausbau_standorte.csv"):
                "jahr": None, "mw": ziel * 1000 if ziel else None, "wert": betrieb * 1000 if betrieb else None,
                "ziel": ziel * 1000 if ziel else None, "einheit": "MW", "notiz": z["anmerkung"],
                "ort": ", ".join(x for x in (z["ort"], z["region"]) if x), "stand": z["stand"],
-               "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]}, 30)
+               "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]})
 
 for z in lies_csv("ausbau_kraftwerke.csv"):
     if not zahl(z["lat"]) or not zahl(z["lon"]):
@@ -236,7 +268,23 @@ for z in lies_csv("ausbau_kraftwerke.csv"):
                "betreiber": z["betreiber"], "kunde": z["abnehmer"], "netz": z["netz"], "jahr": z["inbetrieb"],
                "mw": gw * 1000 if gw else None, "wert": None, "ziel": gw * 1000 if gw else None, "einheit": "MW",
                "notiz": z["anmerkung"], "ort": ", ".join(x for x in (z["ort"], z["region"]) if x),
-               "stand": z["stand"], "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]}, 15)
+               "stand": z["stand"], "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]})
+
+# Fabs und Speicherwerke: Spalte schicht sagt, auf welche Ebene der Kugel der Punkt gehoert.
+# Neue Zeilen sind meist neue Ausbaustufen auf einem Campus, der im Atlas als Ganzes steht; sie kommen dazu.
+for z in lies_csv("ausbau_fabs.csv"):
+    if z["schicht"] not in ("fabs", "speicher") or zahl(z["lat"]) is None or zahl(z["lon"]) is None:
+        continue
+    einfuegen({"schicht": z["schicht"], "name": z["name"], "lat": zahl(z["lat"]), "lon": zahl(z["lon"]),
+               "land": z["land"], "art": z["art"], "status": STATUS.get(z["status"].strip().lower(), "pl"),
+               "betreiber": z["betreiber"], "kunde": z["kunde"], "jahr": z["inbetrieb"], "mw": None,
+               "wert": zahl(z["kapazitaet"]), "ziel": None, "einheit": z["einheit"],
+               "investition": zahl(z["investition_mrd_usd"]), "notiz": z["anmerkung"],
+               "ort": ", ".join(x for x in (z["ort"], z["region"]) if x), "stand": z["stand"],
+               "quelle": z["quelle"], "tier": z["tier"], "link": z["link"]})
+
+for name in sorted(set(GLEICH) - ersetzt):
+    print("Hinweis: kein Atlas-Punkt ersetzt für", name, "->", GLEICH[name])
 
 for o in quellen["nachfrage"]["orte"]:
     punkte.append({"schicht": "nachfrage", "name": o["name"], "name_en": o.get("name_en"), "ort": o["ort"],
