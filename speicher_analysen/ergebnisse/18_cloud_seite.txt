@@ -1,0 +1,30 @@
+geschrieben: /home/user/AI_Companys/cloud.json
+Kopf: {'capex_q': 259.6, 'capex_vj': 126, 'capex_q_alt': 65.5, 'cloud4_q': 121.5, 'cloud4_vj': 56, 'capex_je_umsatz': 1.62, 'quartal': '2026Q3', 'anzahl_capex': 8, 'verkaeufer_capex_q': 196.5}
+Wachstum aws [19.0, 19.0, 17.0, 17.0, 20.0, 24.0, 28.0, 37.0, 39.0]
+Wachstum azure [33.0, 31.0, 33.0, 39.0, 40.0, 39.0, 40.0, 43.0, 48.0]
+Wachstum gcloud [35.0, 30.0, 28.0, 32.0, 34.0, 48.0, 63.0, 82.0, 103.0]
+Wachstum oci [45.0, 52.0, 49.0, 52.0, 55.0, 68.0, 84.0, 93.0, 121.0]
+Wachstum alibaba [7.0, 13.0, 18.0, 26.0, 34.0, 36.0, 38.0, 45.0, 53.0]
+Umsatz   aws [27.452, 28.786, 29.267, 30.873, 33.006, 35.579, 37.587, 42.232, 45.984]
+Umsatz   mscloud [38.9, 40.9, 42.4, 46.7, 49.1, 51.5, 54.5, 59.3, 63.9]
+Umsatz   gcloud [11.353, 11.955, 12.26, 13.624, 15.157, 17.664, 20.028, 24.768, 30.709]
+Umsatz   orcl [5.623, 5.937, 6.21, 6.737, 7.186, 7.977, 8.914, 9.913, 11.607]
+Umsatz   alibaba [4.446, 4.766, 4.524, 5.015, 5.98, 6.499, 6.25, 7.273, 9.155]
+Capex    Amazon [22.62, 27.834, 25.019, 32.183, 35.095, 39.522, 44.203, 54.208, 77.259]
+Capex    Microsoft [14.923, 15.804, 16.745, 17.079, 19.394, 29.876, 30.876, 35.802, 39.367]
+Capex    Alphabet [13.061, 14.276, 17.197, 22.446, 23.953, 27.851, 35.674, 44.924, 51.355]
+Capex    Oracle [2.303, 3.97, 5.862, 9.08, 8.502, 12.033, 18.635, 16.493, 28.499]
+Capex    Alibaba [2.549, 4.71, 3.603, 5.8, 4.719, 3.81, 3.992, 10.159, 7.577]
+Capex    CoreWeave [1.215, 3.498, 1.407, 2.453, 3.279, 4.06, 7.695, 6.422, 9.441]
+Capex    Meta [8.258, 14.425, 12.941, 16.538, 18.829, 21.383, 18.997, 30.116, 33.942]
+Capex    Nebius + IREN [0.555, 0.606, 0.988, 0.869, 1.236, 2.775, 3.828, 7.635, 12.124]
+Tab1     {'firma': 'Amazon', 'slot': 1, 'name': {'de': 'AWS', 'en': 'AWS'}, 'periodenende': '2026-09-30', 'umsatz': 45.98, 'wachstum': 39.0, 'ergebnis': 17.77, 'marge': 38.7, 'art': 'op', 'link': 'https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm'}
+Tab1     {'firma': 'Microsoft', 'slot': 2, 'name': {'de': 'Azure', 'en': 'Azure'}, 'periodenende': '2026-09-30', 'umsatz': 33.16, 'wachstum': 48.0, 'ergebnis': None, 'marge': None, 'art': 'keins', 'link': 'https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm'}
+Tab1     {'firma': 'Microsoft', 'slot': 2, 'name': {'de': 'Microsoft Agents and Infra (Segment mit Microsoft 365)', 'en': 'Microsoft Agents and Infra (segment incl. Microsoft 365)'}, 'periodenende': '2026-09-30', 'umsatz': 76.8, 'wachstum': 25.0, 'ergebnis': 40.56, 'marge': 52.8, 'art': 'op', 'link': 'https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm'}
+Tab1     {'firma': 'Alphabet', 'slot': 3, 'name': {'de': 'Google Cloud', 'en': 'Google Cloud'}, 'periodenende': '2026-09-30', 'umsatz': 30.71, 'wachstum': 103.0, 'ergebnis': 11.12, 'marge': 36.2, 'art': 'op', 'link': 'https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm'}
+Tab1     {'firma': 'Oracle', 'slot': 4, 'name': {'de': 'Oracle OCI', 'en': 'Oracle OCI'}, 'periodenende': '2026-08-31', 'umsatz': 7.39, 'wachstum': 121.0, 'ergebnis': None, 'marge': None, 'art': 'keins', 'link': 'https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm'}
+Tab1     {'firma': 'Oracle', 'slot': 4, 'name': {'de': 'Oracle Cloud (IaaS + SaaS)', 'en': 'Oracle Cloud (IaaS + SaaS)'}, 'periodenende': '2026-08-31', 'umsatz': 11.61, 'wachstum': 62.0, 'ergebnis': None, 'marge': None, 'art': 'lizenz', 'link': 'https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm'}
+Tab1     {'firma': 'Alibaba', 'slot': 5, 'name': {'de': 'Alibaba AI Cloud and Compute', 'en': 'Alibaba AI Cloud and Compute'}, 'periodenende': '2026-09-30', 'umsatz': 9.16, 'wachstum': 53.0, 'ergebnis': 1.33, 'marge': 14.5, 'art': 'ebita', 'link': 'https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm'}
+Tab2     {'firma': 'CoreWeave', 'periodenende': '2026-09-30', 'cloud_umsatz': 3.661, 'cloud_wachstum': 168.2, 'umsatz': 3.661, 'op': 0.207, 'netto': -0.709, 'capex': 9.441, 'capex_je_umsatz': 2.6, 'auftrag': 132.5, 'schulden': 46.873, 'link': 'https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm'}
+Tab2     {'firma': 'Nebius', 'periodenende': '2026-09-30', 'cloud_umsatz': 0.974, 'cloud_wachstum': 642.8, 'umsatz': 0.981, 'op': 0.05, 'netto': -0.038, 'capex': 7.3, 'capex_je_umsatz': 7.4, 'auftrag': 38.7, 'schulden': 14.191, 'link': 'https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm'}
+Tab2     {'firma': 'IREN', 'periodenende': '2026-09-30', 'cloud_umsatz': 0.2, 'cloud_wachstum': 2622.2, 'umsatz': 0.228, 'op': -0.186, 'netto': -0.263, 'capex': 4.824, 'capex_je_umsatz': 21.2, 'auftrag': 20.3, 'schulden': 9.897, 'link': 'https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm'}

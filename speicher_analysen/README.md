@@ -24,6 +24,7 @@ Arbeitsordner zu Mendels fünf Thesen über HBM, DRAM und die Treppe der Waferka
 | [A3](ergebnisse/13_rechenzentren_hbm.txt) | Wie schnell wird ausgebaut (Strom, Kraftwerke, Rechenzentren, Kapital, Server)? | USA: Rechenzentren im Bau 44 → 80 GW von Q1 zu Q2 2026 (Wood Mackenzie); GE-Vernova-Gasturbinen 83 → 116 GW in einem Halbjahr, Lieferung ab 2031; 1 GW ≈ 400.000 GPUs ≈ 115 PB HBM | Beobachtungsliste, 1b/2 |
 | [A4](ergebnisse/14_beobachtung.txt) | Welche Zahlen zeigen früh, ob die Kette bis zur Dividende hält? | 41 Zahlen in sechs Gruppen (Vorlauf, Gleichlauf, Quartal, Speicher je Rechenleistung, binäre und graduelle Risiken), je mit Termin, Quelle, Schwelle und Bezug zu T2 und A2; zuerst ansehen: Capex-Ausblick der Hyperscaler, KI-Umsatz gegen Capex, Koreas Speicherexporte nach Taiwan, GPU-Mietpreise; 22 der Schwellen sind eigene Setzungen; auf der Seite als Reiter [Beobachtung](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/beobachtung) mit Status je Zahl | Beobachtungsliste, 1a/2 |
 | [A5](ergebnisse/16_ergebnis_modelle.txt) | Wie gut lässt sich das SK-hynix-Quartal vor dem Bericht vorhersagen (operatives Ergebnis, netto, FCF)? | Test 2024 Q1 bis 2026 Q3, je Quartal ein Schritt voraus, nur Daten vor dem Berichtstag. OP: A Micron-Brücke 9,9 %, B Samsung-Vorabzahl 17,5 %, C gleicher Zuwachs 13,9 %, Mittel 10,0 %, FnGuide-Konsens 8,3 % mittlerer Fehler; Q3 2026: Mittel 76,1 gegen Ist 83,3. Seit Q3 2025 Grenzmarge rund 0,9, Kosten fast fest. Netto hängt neben dem OP am Kioxia-Kurs (ohne ihn dreifacher Fehler); FCF am Umlaufvermögen und am Steuerkalender. Q4 2026 nach Stand 4.12.: OP etwa 102, netto etwa 69 (Kioxia -14), FCF etwa 78. Exporte, TrendForce und Call-Daten lückenhaft (gesperrte Seiten, Suchbudget) | eigen aus 1a/2 |
+| [A6](ergebnisse/17_cloud_vergleich.txt) | Wie stark wachsen die Cloud-Anbieter, was verdienen sie, wie viel investieren sie? | Q3 2026 zum Vorjahr: AWS +39 %, Azure +48 %, Google Cloud +103 % (mit TPU-Verkäufen), Oracle OCI +121 %, Alibaba +53 %; AWS, Azure, Google Cloud und Oracle Cloud zusammen 121,5 Mrd USD (+56 %). Marge AWS 39 %, Google Cloud 36 %. Investitionen von acht Firmen 259,6 Mrd USD im Quartal (+126 %), 1,62 USD je Dollar Cloud-Umsatz bei den vier Verkäufern. Neoclouds wachsen am schnellsten (CoreWeave +168 %) und verdienen netto noch nichts. Reiter „Cloud“ auf der Seite | eigen aus 1a |
 | [A1](ergebnisse/10_aktionaere_seite.txt) | Wem gehört SK hynix, wer kam neu? | Kleinaktionäre 0,59 Mio (Dez 2023) → 3,46 Mio (Jun 2026); Privatanleger kauften Dez 2025 bis Jun 2026 netto 19,4 Mio Aktien zu Ø 1.410 USD, Ausländer verkauften netto 33,1 Mio; Kurs 20.11.: 815 USD. Als Barplot auf der [SK-hynix-Seite](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/SKHYNIX) | Daten 1a (DART) und 2 (Naver/KRX) |
 
 ## Wo die Rechnung von der Übergabe abweicht
@@ -53,9 +54,10 @@ Kurz:
         skhynix_naver_handel.csv      täglicher Ausländeranteil und Nettokäufe je Gruppe, Sep 2023 bis Nov 2026 (Naver/KRX, 2)
         rechenzentren_ausbau.csv      Beobachtungsliste Ausbau: Strom, Kraftwerke, Rechenzentren, Kapital, Server, je Zeile mit Stand, Quelle, Tier
         beobachtungsliste.csv         Zahlen mit Vorlauf und Bruchschwellen: nächster Termin, Quelle, Tier, Schwelle, Herkunft der Schwelle, Bezug zu T2 und A2, letzter Wert
+        cloud/                        Eingaben für 17 und 18: Quartale der Cloud-Firmen und Neoclouds (SEC, 1a), Notizen zu Definitionswechseln
         op_modell/                    Eingaben für 16: SK-hynix-Finanzen je Quartal (DART), Micron-Ausblick (SEC), Samsung-Vorabzahlen, Konsens, Kurse (Yahoo),
                                       Nanya, dazu lückenhafte Reihen (Exporte Korea, TrendForce, Call-Angaben, Spotpreise); je Datei Notizen zu Quelle und Lücken
-      rechnungen/               00 bis 16, linear, ohne main(), jede Zeile druckbar
+      rechnungen/               00 bis 18, linear, ohne main(), jede Zeile druckbar
       ergebnisse/               Ausgabe jedes Skripts als .txt, mit eingecheckt
 
 | Skript | rechnet |
@@ -77,6 +79,8 @@ Kurz:
 | 14_beobachtung | zeigt die Termine der nächsten 45 Tage, verpasste Termine, die vier Zahlen mit Priorität 1 und alle Zahlen je Gruppe mit Schwelle und letztem Wert; zählt, wie viele Schwellen aus These oder eigener Setzung stammen. Neue Werte, Termine und Status (ok, achtung, gekippt, offen) in `beobachtungsliste.csv` eintragen und neu laufen lassen; schreibt `beobachtung.json` im Repository, das `werkzeuge/beobachtung.py` als Reiter „Beobachtung“ auf die Seite setzt |
 | 15_kurse_holen | holt Wechselkurse (KRW, JPY, TWD je USD) und Kurse von Kioxia und SK hynix aus Yahoo (braucht Netz) nach `daten/op_modell/kurse_quartal.csv`, Quartalsmittel und Quartalsende |
 | 16_ergebnis_modelle | Rückwärtsrechnung des OP-Zuwachses (USD-Umsatz, Wechselkurs, Kosten); drei Modelle für das operative Ergebnis (Micron-Brücke, Samsung-Vorabzahl, gleicher Zuwachs) gegen Konsens und naive Vorhersage; Nettoergebnis mit Kioxia-, Währungs- und Restbaustein; FCF über Forderungen, Steuerkalender und Investitionen; Vorhersage Q4 2026. Nach neuen Zahlen 15 und 16 neu laufen lassen |
+| 17_cloud_vergleich | Cloud-Umsatz, Wachstum, Segmentergebnis je Quartal; Konzern-Capex gegen operativen Cashflow; Summe der Investitionen je Quartal. Alibaba mit 6,66 CNY je USD |
+| 18_cloud_seite | schreibt `cloud.json` im Repository für den Reiter „Cloud“ (Wachstum, Umsatz, Investitionen, Gewinntabellen); `werkzeuge/cloud.py` trägt ihn auf die Seite |
 
 ## Rechnen
 
