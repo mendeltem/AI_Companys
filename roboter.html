@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Was Roboter heute können: 91 Arbeitsnischen als 3D-Stufenpyramide, unten enge Aufgaben, oben allgemeine Arbeit, eingefärbt nach Reife.">
+<title>Was Roboter können</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<style>
+:root{
+  --ground:#EDEEF0; --surface:#FFFFFF; --surface-sunk:#E4E6EA;
+  --ink:#15181D; --ink-2:#3B424E; --muted:#5F6876;
+  --hairline:#D5D9DF; --hairline-strong:#B9BFC9;
+  --copper:#A8501F; --teal:#1F5E63; --teal-soft:#D5E3E3;
+  --shadow:0 1px 0 rgba(21,24,29,.04), 0 8px 24px -18px rgba(21,24,29,.45);
+  /* Reife: eine Farbe, hell = wenig, dunkel = viel */
+  --r4:#1F5E63; --r3:#3F8A8E; --r2:#86B9BB; --r1:#D3E2E2;
+  --rt4:#FFFFFF; --rt3:#FFFFFF; --rt2:#15181D; --rt1:#3B424E;
+  --buehne:#E4E6EA; --buehne-2:#D8DCE2; --kante:#5F6876; --wahl:#A8501F;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1115; --surface:#171A20; --surface-sunk:#1E222A;
+    --ink:#E9EBEF; --ink-2:#C2C8D2; --muted:#98A0AD;
+    --hairline:#2A2F38; --hairline-strong:#3A414C;
+    --copper:#DE8B57; --teal:#66B8BC; --teal-soft:#122B2D;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.8);
+    --r4:#8FD6D2; --r3:#4F9EA1; --r2:#2D6269; --r1:#22343B;
+    --rt4:#0E1115; --rt3:#0E1115; --rt2:#E9EBEF; --rt1:#C2C8D2;
+    --buehne:#0B0E13; --buehne-2:#131821; --kante:#05070A; --wahl:#DE8B57;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1115; --surface:#171A20; --surface-sunk:#1E222A;
+  --ink:#E9EBEF; --ink-2:#C2C8D2; --muted:#98A0AD;
+  --hairline:#2A2F38; --hairline-strong:#3A414C;
+  --copper:#DE8B57; --teal:#66B8BC; --teal-soft:#122B2D;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.8);
+  --r4:#8FD6D2; --r3:#4F9EA1; --r2:#2D6269; --r1:#22343B;
+  --rt4:#0E1115; --rt3:#0E1115; --rt2:#E9EBEF; --rt1:#C2C8D2;
+  --buehne:#0B0E13; --buehne-2:#131821; --kante:#05070A; --wahl:#DE8B57;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.5}
+h1,h2,h3,th,button,.chip,.kachel-w,.kachel-t{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.mono,.eyebrow,.bsp,.tipp-k,.z-l,.z-n,.z-in{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+a{color:var(--teal)}
+a:hover{color:var(--copper)}
+
+/* Rahmen: Pyramide links fest, Inhalt rechts. Auf dem Telefon steht die Pyramide oben. */
+.rahmen{display:grid;grid-template-columns:minmax(420px,56%) 1fr;min-height:100vh}
+.buehne{position:sticky;top:0;height:100vh;background:var(--buehne);overflow:hidden}
+.buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.buehne canvas.zeigt{cursor:pointer}
+main{min-width:0;padding:28px clamp(16px,3vw,44px) 80px}
+
+.glas{background:var(--surface);background:color-mix(in srgb,var(--surface) 86%,transparent);border:1px solid var(--hairline-strong);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.oben{position:absolute;left:12px;right:12px;top:10px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:12px;font-weight:600;color:var(--ink-2);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:30px;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip-l{font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 6px}
+.bedien{position:absolute;left:14px;top:52px;z-index:2;font-size:12px;color:var(--muted);font-family:Archivo,sans-serif;max-width:60%;pointer-events:none}
+.legende{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:10px}
+.legende button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font:500 12.5px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink);padding:3px 4px;border-radius:6px}
+.legende button:hover{background:var(--surface-sunk)}
+.legende button:focus-visible{outline:2px solid var(--copper)}
+.legende button.aus{opacity:.4}
+.legende-t{font:600 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 2px 4px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;flex:0 0 auto;border:1px solid var(--hairline-strong)}
+.sw.s4{background:var(--r4)} .sw.s3{background:var(--r3)} .sw.s2{background:var(--r2)} .sw.s1{background:var(--r1)}
+.pips{display:inline-flex;gap:2px;flex:0 0 auto}
+.pips i{width:5px;height:11px;border-radius:1px;border:1px solid var(--ink-2)}
+.pips i.an{background:var(--ink-2)}
+.steuer{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.steuer button{width:38px;height:38px;border-radius:8px;font-size:18px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.steuer button:focus-visible,.chip:focus-visible,.karte button:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.tipp{position:absolute;z-index:5;display:none;max-width:260px;padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.35;color:var(--ink);pointer-events:none;box-shadow:var(--shadow)}
+.tipp b{font-family:Archivo,sans-serif;display:block}
+.tipp-k{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
+.ersatz{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--ink-2);font-size:15px}
+.buehne.ohne3d .ersatz{display:flex}
+.buehne.ohne3d .steuer,.buehne.ohne3d .bedien,.buehne.mit-karte .bedien,.buehne.bewegt .bedien{display:none}
+
+.karte{position:absolute;right:12px;top:52px;z-index:4;width:340px;max-height:calc(100% - 120px);overflow:auto;border-radius:12px;padding:14px 16px 12px;box-shadow:var(--shadow);color:var(--ink)}
+.karte[hidden]{display:none}
+.karte .zu{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
+.karte-e{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding-right:26px}
+.karte h3{font-size:20px;line-height:1.15;margin:4px 0 8px}
+.reife{display:flex;align-items:center;gap:8px;font:600 13px/1.2 Archivo,sans-serif}
+.reife small{display:block;font:400 12.5px/1.35 "Source Serif 4",Georgia,serif;color:var(--muted);margin-top:2px}
+.karte p{margin:10px 0 8px;font-size:15px;color:var(--ink-2)}
+.karte-b{font-size:13px;color:var(--ink-2)}
+.karte-b .bsp{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.karte-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.karte-nav button{font-size:12.5px;font-weight:600;background:var(--surface);color:var(--ink-2);border:1px solid var(--hairline-strong);border-radius:6px;padding:7px 10px;min-height:34px;cursor:pointer}
+.karte-nav span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+
+/* Inhalt */
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+.kopfzeile{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kopf-rechts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.heim{font:600 12px/1 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;color:var(--ink-2);text-decoration:none;border:1px solid var(--hairline-strong);border-radius:6px;padding:9px 10px;min-height:32px;display:inline-flex;align-items:center;background:var(--surface)}
+.heim:hover{color:var(--ink);border-color:var(--ink-2)}
+.sprachen{display:inline-flex;border:1px solid var(--hairline-strong);border-radius:6px;overflow:hidden;flex:0 0 auto}
+.sprachen button{font:600 12px/1 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;background:var(--surface);color:var(--ink-2);border:0;padding:7px 10px;min-height:32px;cursor:pointer}
+.sprachen button+button{border-left:1px solid var(--hairline-strong)}
+.sprachen button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:6px 0 10px;letter-spacing:-.01em}
+.lead{font-size:17px;color:var(--ink-2);max-width:62ch;margin:0 0 8px}
+.stand{font-size:13px;color:var(--muted);margin:0}
+
+.kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 4px}
+.kachel{all:unset;box-sizing:border-box;background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:10px 12px;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px}
+.kachel:hover{border-color:var(--hairline-strong)}
+.kachel:focus-visible{outline:2px solid var(--copper)}
+.kachel[aria-pressed="true"]{outline:2px solid var(--copper);outline-offset:-1px}
+.kachel-t{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink-2)}
+.kachel-w{font-size:24px;font-weight:700;line-height:1.1}
+.kachel-w small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.kachel-l{font-size:12px;color:var(--muted);line-height:1.3}
+
+section.teil{padding-top:30px;margin-top:16px;border-top:1px solid var(--hairline)}
+section.teil h2{font-size:23px;margin:2px 0 6px;letter-spacing:-.005em}
+.befund{color:var(--ink-2);margin:0 0 12px;max-width:66ch}
+.hinweis{font-size:13px;color:var(--muted);margin:8px 0 0}
+.leg-zeile{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 12.5px/1.3 Archivo,sans-serif;color:var(--ink-2);margin:0 0 8px}
+.leg-zeile span{display:inline-flex;align-items:center;gap:6px}
+#pyr2d{position:relative}
+#pyr2d svg{display:block;overflow:visible}
+#pyr2d .zeile{cursor:pointer}
+#pyr2d .zeile:hover .z-l{fill:var(--ink)}
+.z-l{font-size:12px;fill:var(--muted);dominant-baseline:central}
+.z-n{font-size:12px;fill:var(--ink-2);dominant-baseline:central}
+.z-in{font-size:11.5px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.seg.s4{fill:var(--r4)} .seg.s3{fill:var(--r3)} .seg.s2{fill:var(--r2)} .seg.s1{fill:var(--r1);stroke:var(--hairline-strong);stroke-width:1}
+.t4{fill:var(--rt4)} .t3{fill:var(--rt3)} .t2{fill:var(--rt2)} .t1{fill:var(--rt1)}
+details.tab{margin-top:12px}
+details.tab summary{cursor:pointer;font:600 13px/1.3 Archivo,sans-serif;color:var(--ink-2)}
+.tabelle{overflow-x:auto;border:1px solid var(--hairline);border-radius:10px;background:var(--surface);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--hairline);vertical-align:top}
+th{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;background:var(--surface-sunk)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.tipp2{position:absolute;z-index:5;display:none;padding:6px 9px;border-radius:8px;font-size:12.5px;color:var(--ink);pointer-events:none;box-shadow:var(--shadow);white-space:nowrap}
+
+.ebenen{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ebenen li{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:9px 12px}
+.ebenen .nr{font:700 20px/1 Archivo,sans-serif;color:var(--copper);padding-top:2px}
+.ebenen b{font-family:Archivo,sans-serif;font-size:14.5px}
+.ebenen li div>span{display:block;font-size:14px;color:var(--ink-2);line-height:1.4}
+.stufen{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:0}
+.stufen div{background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:9px 12px}
+.stufen b{display:flex;align-items:center;gap:8px;font-family:Archivo,sans-serif;font-size:14.5px}
+.stufen div>span{display:block;font-size:14px;color:var(--ink-2);margin-top:3px;line-height:1.4}
+h3.unter{font-size:15px;margin:18px 0 8px}
+.notiz{font-size:14.5px;color:var(--ink-2);background:var(--surface);border-left:3px solid var(--copper);padding:9px 12px;border-radius:0 8px 8px 0;margin:14px 0 0}
+
+.filterzeile{font-size:13px;color:var(--ink-2);margin:0 0 8px;min-height:1em}
+.filterzeile button{font:600 12px/1 Archivo,sans-serif;margin-left:6px;background:var(--surface);color:var(--ink-2);border:1px solid var(--hairline-strong);border-radius:6px;padding:5px 8px;cursor:pointer}
+h3.gruppe{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 6px;font-weight:500}
+ul.nischen{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.nische{all:unset;box-sizing:border-box;display:grid;grid-template-columns:16px 1fr auto;gap:2px 10px;width:100%;background:var(--surface);border:1px solid var(--hairline);border-radius:8px;padding:8px 10px;cursor:pointer}
+.nische:hover{border-color:var(--hairline-strong)}
+.nische:focus-visible{outline:2px solid var(--copper)}
+.nische.an{outline:2px solid var(--copper);outline-offset:-1px}
+.nische .sw{margin-top:3px}
+.nische b{font-family:Archivo,sans-serif;font-size:14.5px;line-height:1.3}
+.nische .st{display:flex;align-items:center;gap:6px;font:500 12px/1.2 Archivo,sans-serif;color:var(--ink-2);white-space:nowrap}
+.nische .txt{grid-column:2/4;font-size:13.5px;color:var(--ink-2);line-height:1.4}
+.nische .bsp{grid-column:2/4;font-size:11.5px;color:var(--muted)}
+.fuss{margin-top:40px;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--hairline);padding-top:16px}
+.fuss p{margin:0 0 10px;max-width:72ch}
+.fuss h2{font-size:18px;margin:0 0 8px}
+
+@media (max-width:999px){
+  .rahmen{display:block}
+  .buehne{position:relative;height:66vh;min-height:380px}
+  .buehne.ohne3d{height:auto;min-height:160px}
+  main{padding:18px 16px 60px}
+  .oben{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;left:8px;right:8px;top:8px}
+  .oben::-webkit-scrollbar{display:none}
+  .chip{font-size:11.5px;padding:4px 9px}
+  .bedien{top:48px;left:10px;font-size:11.5px;max-width:80%}
+  .legende{left:8px;bottom:8px;padding:6px 8px}
+  .legende button{font-size:11.5px}
+  .steuer{right:8px;bottom:8px}
+  .karte{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52%}
+  .buehne.mit-karte .legende,.buehne.mit-karte .steuer{display:none}
+  .karte{padding:12px 14px 10px}
+  .karte h3{font-size:18px;margin:2px 0 6px}
+  .karte .reife small{display:none}
+  .karte p{margin:8px 0 6px;font-size:14.5px}
+  .karte-nav{margin-top:8px}
+  .kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section.teil h2{font-size:20px}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<div class="rahmen">
+  <section class="buehne" id="buehne" aria-label="3D-Stufenpyramide der Arbeitsnischen">
+    <canvas id="szene" tabindex="-1" aria-hidden="true"></canvas>
+    <div class="oben" id="oben"></div>
+    <div class="bedien" id="bedien"></div>
+    <div class="legende glas" id="legende"></div>
+    <div class="steuer" id="steuer">
+      <button type="button" class="glas" id="z-rein">+</button>
+      <button type="button" class="glas" id="z-raus">&#8722;</button>
+      <button type="button" class="glas" id="z-ganz">&#8962;</button>
+    </div>
+    <div class="tipp glas" id="tipp"></div>
+    <aside class="karte glas" id="karte" hidden aria-live="polite"></aside>
+    <div class="ersatz" id="ersatz"></div>
+  </section>
+
+  <main>
+    <header>
+      <div class="kopfzeile"><div class="eyebrow" data-t="eyebrow">Robotik · 91 Arbeitsnischen</div>
+        <div class="kopf-rechts"><a class="heim" href="https://mendeltem.github.io/home/" data-t="startseite">&#8592; Startseite</a>
+        <div class="sprachen" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" lang="de">DE</button><button type="button" data-l="en" lang="en">EN</button></div></div></div>
+      <h1 data-t="h1">Was Roboter heute können</h1>
+      <p class="lead" data-t="lead"></p>
+      <p class="stand" id="stand"></p>
+    </header>
+
+    <div class="kacheln" id="kacheln"></div>
+
+    <section class="teil">
+      <h2 data-t="zahlen_h">Die Pyramide in Zahlen</h2>
+      <p class="befund" id="befund"></p>
+      <div class="leg-zeile" id="leg2"></div>
+      <div id="pyr2d"></div>
+      <div class="tipp2 glas" id="tipp2"></div>
+      <p class="hinweis" data-t="diagramm_hinweis"></p>
+      <details class="tab"><summary data-t="als_tabelle">Als Tabelle</summary><div class="tabelle" id="matrix"></div></details>
+    </section>
+
+    <section class="teil">
+      <h2 data-t="bedeutung_h">Was Höhe und Farbe bedeuten</h2>
+      <h3 class="unter" data-t="hoehe_h"></h3>
+      <ol class="ebenen" id="ebenen"></ol>
+      <h3 class="unter" data-t="farbe_h"></h3>
+      <div class="stufen" id="stufen"></div>
+      <p class="notiz" data-t="humanoide"></p>
+    </section>
+
+    <section class="teil">
+      <h2 data-t="liste_h">Alle Nischen</h2>
+      <p class="hinweis" data-t="liste_hinweis" style="margin:0 0 6px"></p>
+      <p class="filterzeile" id="filterzeile"></p>
+      <div id="liste"></div>
+    </section>
+
+    <footer class="fuss">
+      <h2 data-t="methode_h">Methode und Quellen</h2>
+      <p data-t="methode_1"></p>
+      <p data-t="methode_2"></p>
+      <p data-t-html="methode_3"></p>
+      <p data-t-html="daten"></p>
+      <p data-t-html="weiter"></p>
+    </footer>
+  </main>
+</div>
+
+<script id="roboter-daten" type="application/json">{"stand":"2026-12-07","nischen":[{"id":"e1_01","e":1,"s":4,"de":"Punktschweißen","en":"Spot welding","bsp":"KUKA, FANUC, ABB, Yaskawa","tde":"Karosseriebau in Autowerken, seit Jahrzehnten automatisiert.","ten":"Car body shops, automated for decades."},{"id":"e1_02","e":1,"s":4,"de":"Bahnschweißen","en":"Arc welding","bsp":"Yaskawa Motoman, FANUC ARC Mate, Cloos","tde":"Schweißnähte an Rahmen und Stahlteilen in festen Zellen.","ten":"Weld seams on frames and steel parts in fixed cells."},{"id":"e1_03","e":1,"s":4,"de":"Lackieren","en":"Painting","bsp":"Dürr, ABB, FANUC","tde":"Lackierstraßen für Autos und Haushaltsgeräte.","ten":"Paint lines for cars and appliances."},{"id":"e1_04","e":1,"s":4,"de":"Kleben und Dosieren","en":"Gluing and dispensing","bsp":"Atlas Copco, ABB, FANUC","tde":"Klebe- und Dichtraupen entlang eines festen Pfads.","ten":"Adhesive and sealant beads along a fixed path."},{"id":"e1_05","e":1,"s":4,"de":"Palettieren","en":"Palletizing","bsp":"FANUC M-410, KUKA, Okura","tde":"Gleiche Kartons oder Säcke nach Muster stapeln.","ten":"Stacking identical cases or bags in a set pattern."},{"id":"e1_06","e":1,"s":4,"de":"Maschinen beschicken","en":"Machine tending","bsp":"Universal Robots, FANUC CRX, Halter","tde":"Rohteile in CNC-Maschinen einlegen und Fertigteile entnehmen.","ten":"Loading blanks into CNC machines and taking out finished parts."},{"id":"e1_07","e":1,"s":4,"de":"Spritzguss-Entnahme","en":"Molding take-out","bsp":"Wittmann, Yushin, Sepro","tde":"Kunststoffteile aus der Form nehmen und ablegen.","ten":"Removing plastic parts from the mold and setting them down."},{"id":"e1_08","e":1,"s":4,"de":"Pressen und Schmieden","en":"Press and forge handling","bsp":"Schuler, Güdel, KUKA","tde":"Bleche und heiße Rohlinge zwischen Pressen umsetzen.","ten":"Moving sheets and hot blanks between presses."},{"id":"e1_09","e":1,"s":4,"de":"Leiterplatten bestücken","en":"PCB assembly","bsp":"ASMPT SIPLACE, Fuji, Panasonic","tde":"Bauteile auf Platinen setzen, zehntausende pro Stunde.","ten":"Placing components on boards, tens of thousands per hour."},{"id":"e1_10","e":1,"s":4,"de":"Wafer-Handling","en":"Wafer handling","bsp":"Brooks, Kawasaki, Rorze, Yaskawa","tde":"Wafer im Reinraum zwischen Anlagen bewegen.","ten":"Moving wafers between tools in the cleanroom."},{"id":"e1_11","e":1,"s":4,"de":"Delta-Picker","en":"Delta picking","bsp":"ABB FlexPicker, FANUC M-1iA, Schubert","tde":"Kekse, Pralinen und Blister schnell in Verpackungen setzen.","ten":"Placing biscuits, chocolates and blisters into packs at high speed."},{"id":"e1_12","e":1,"s":4,"de":"Schrauben und Montage","en":"Screwing and assembly","bsp":"Universal Robots, Epson, FANUC","tde":"Einfache Montageschritte mit festen Teilen und Positionen.","ten":"Simple assembly steps with fixed parts and positions."},{"id":"e1_13","e":1,"s":4,"de":"Schleifen und Polieren","en":"Grinding and polishing","bsp":"FerRobotics, ABB, KUKA","tde":"Oberflächen mit geregelter Andruckkraft bearbeiten.","ten":"Finishing surfaces with controlled contact force."},{"id":"e1_14","e":1,"s":4,"de":"Laser- und Wasserstrahlschnitt","en":"Laser and waterjet cutting","bsp":"Trumpf, KUKA, Flow","tde":"Geformte Teile nach Programm beschneiden.","ten":"Trimming formed parts to a program."},{"id":"e1_15","e":1,"s":4,"de":"Entgraten","en":"Deburring","bsp":"ABB, FANUC, Schunk","tde":"Kanten von Guss- und Frästeilen glätten.","ten":"Smoothing edges of cast and machined parts."},{"id":"e1_16","e":1,"s":4,"de":"Sichtprüfung","en":"Visual inspection","bsp":"Cognex, Keyence, Zeiss","tde":"Kameras prüfen Teile am Band auf Fehler.","ten":"Cameras check parts on the line for defects."},{"id":"e1_17","e":1,"s":4,"de":"Bohren und Nieten im Flugzeugbau","en":"Aircraft drilling and riveting","bsp":"Broetje, Electroimpact, KUKA","tde":"Tausende Löcher und Niete an Rumpf und Flügel.","ten":"Thousands of holes and rivets on fuselage and wings."},{"id":"e1_18","e":1,"s":4,"de":"Blech biegen","en":"Sheet metal bending","bsp":"Trumpf, Amada, Salvagnini","tde":"Abkantpressen mit Roboter, auch ohne Bediener.","ten":"Press brakes loaded by robots, also unattended."},{"id":"e1_19","e":1,"s":4,"de":"Betonfertigteile schalen","en":"Precast formwork","bsp":"Vollert, Progress Group, Weckenmann","tde":"Schalungen für Wände und Decken im Werk setzen.","ten":"Placing formwork for walls and slabs in the plant."},{"id":"e1_20","e":1,"s":4,"de":"Laborautomaten","en":"Lab automation","bsp":"Hamilton, Tecan, Roche cobas","tde":"Pipettieren und Probenlauf im Labor.","ten":"Pipetting and sample handling in labs."},{"id":"e1_21","e":1,"s":4,"de":"Apothekenautomat","en":"Pharmacy dispensing","bsp":"BD Rowa, Swisslog, Omnicell","tde":"Medikamente lagern und auf Abruf ausgeben.","ten":"Storing medicines and dispensing them on demand."},{"id":"e1_22","e":1,"s":4,"de":"Hochregallager","en":"High-bay warehouse","bsp":"Dematic, SSI Schäfer, Daifuku","tde":"Paletten in Hochregalen ein- und auslagern.","ten":"Storing and retrieving pallets in high-bay racks."},{"id":"e1_23","e":1,"s":4,"de":"Behälterspeicher","en":"Cube storage","bsp":"AutoStore, Ocado, Exotec","tde":"Roboter holen Behälter aus einem dichten Speicher.","ten":"Robots fetch bins from dense storage."},{"id":"e1_24","e":1,"s":4,"de":"Ware zum Packer fahren","en":"Goods-to-person","bsp":"Amazon Robotics, Geek+, Hai Robotics","tde":"Fahrzeuge bringen Regale oder Behälter zum Menschen. Amazon meldete 2025 über eine Million Roboter.","ten":"Vehicles bring shelves or bins to a person. Amazon reported over one million robots in 2025."},{"id":"e1_25","e":1,"s":4,"de":"Paketsortierung","en":"Parcel sorting","bsp":"Geek+, Libiao, Tompkins","tde":"Kleine Fahrzeuge werfen Pakete in Zielschächte.","ten":"Small vehicles drop parcels into destination chutes."},{"id":"e1_26","e":1,"s":4,"de":"Saugroboter","en":"Robot vacuums","bsp":"Roborock, Ecovacs, iRobot, Dreame","tde":"Böden saugen und wischen in der Wohnung.","ten":"Vacuuming and mopping floors at home."},{"id":"e1_27","e":1,"s":4,"de":"Rasenmähroboter","en":"Robot mowers","bsp":"Husqvarna, Segway Navimow, Worx","tde":"Rasen innerhalb fester Grenzen mähen.","ten":"Mowing lawns inside set boundaries."},{"id":"e1_28","e":1,"s":4,"de":"Poolroboter","en":"Pool cleaners","bsp":"Maytronics, Aiper","tde":"Boden und Wände im Becken reinigen.","ten":"Cleaning pool floors and walls."},{"id":"e1_29","e":1,"s":4,"de":"Fensterputzroboter","en":"Window cleaners","bsp":"Ecovacs Winbot, Hobot","tde":"Glasflächen abfahren und wischen.","ten":"Driving over glass panes and wiping them."},{"id":"e1_30","e":1,"s":4,"de":"Melkroboter","en":"Milking robots","bsp":"Lely, DeLaval, GEA","tde":"Kühe kommen selbst zum Melken, der Arm setzt die Becher an.","ten":"Cows walk in on their own; the arm attaches the cups."},{"id":"e1_31","e":1,"s":4,"de":"Füttern und Entmisten","en":"Feeding and manure","bsp":"Lely Juno, Lely Discovery","tde":"Futter nachschieben und Stallgänge reinigen.","ten":"Pushing feed and cleaning barn alleys."},{"id":"e1_32","e":1,"s":4,"de":"Solarpark reinigen","en":"Solar panel cleaning","bsp":"Ecoppia, Airtouch","tde":"Wasserlose Reinigung entlang der Modulreihen.","ten":"Waterless cleaning along panel rows."},{"id":"e1_33","e":1,"s":4,"de":"Akkutausch am E-Auto","en":"EV battery swap","bsp":"NIO Power Swap, CATL Choco-Swap","tde":"Leeren Akku in wenigen Minuten gegen vollen tauschen.","ten":"Swapping an empty pack for a full one in minutes."},{"id":"e1_34","e":1,"s":4,"de":"Kanalinspektion","en":"Sewer inspection","bsp":"IBAK, Envirosight","tde":"Fahrwagen mit Kamera, meist ferngesteuert.","ten":"Camera crawlers, mostly remote-controlled."},{"id":"e1_35","e":1,"s":3,"de":"Frittieren und Braten","en":"Frying station","bsp":"Miso Robotics Flippy","tde":"Pommes und Burger in Schnellrestaurants, an wenigen Standorten.","ten":"Fries and burgers in fast-food kitchens, at a few sites."},{"id":"e1_36","e":1,"s":3,"de":"Kaffee-Kiosk","en":"Coffee kiosk","bsp":"Artly, Cafe X","tde":"Ein Arm bereitet Getränke in einem Kiosk zu.","ten":"An arm makes drinks inside a kiosk."},{"id":"e2_01","e":2,"s":4,"de":"Einzelteile greifen","en":"Piece picking","bsp":"Ocado, Amazon Sparrow, Berkshire Grey, Nomagic","tde":"Einzelne Artikel aus Behältern greifen; im Regelbetrieb bei einzelnen Händlern, ein Teil des Sortiments geht noch nicht.","ten":"Picking single items from totes; in routine use at some retailers, part of the range still fails."},{"id":"e2_02","e":2,"s":4,"de":"Pakete vereinzeln","en":"Parcel induction","bsp":"Amazon Robin, Plus One, Berkshire Grey","tde":"Gemischte Pakete greifen und aufs Band legen.","ten":"Grabbing mixed parcels and placing them on a conveyor."},{"id":"e2_03","e":2,"s":4,"de":"Gemischte Paletten abräumen","en":"Mixed depalletizing","bsp":"Mujin, Honeywell, Boston Dynamics","tde":"Kartons unterschiedlicher Größe von Paletten nehmen.","ten":"Taking cases of different sizes off pallets."},{"id":"e2_04","e":2,"s":3,"de":"Lkw entladen","en":"Truck unloading","bsp":"Boston Dynamics Stretch, Pickle, Dexterity","tde":"Kartons aus Containern und Aufliegern holen.","ten":"Pulling cases out of containers and trailers."},{"id":"e2_05","e":2,"s":4,"de":"Lager-AMR","en":"Warehouse AMRs","bsp":"Locus Robotics, Geek+, Zebra, MiR","tde":"Fahrzeuge finden den Weg selbst und begleiten Kommissionierer.","ten":"Vehicles find their own way and assist pickers."},{"id":"e2_06","e":2,"s":4,"de":"Fahrerlose Stapler","en":"Autonomous forklifts","bsp":"Seegrid, Balyo, Vecna, Third Wave","tde":"Paletten im Lager ohne Fahrer bewegen.","ten":"Moving pallets without a driver."},{"id":"e2_07","e":2,"s":4,"de":"Klinik-Transport","en":"Hospital delivery","bsp":"Aethon TUG, Swisslog, Diligent Moxi","tde":"Medikamente, Wäsche und Proben über Flure und Aufzüge.","ten":"Medicines, linen and samples through corridors and lifts."},{"id":"e2_08","e":2,"s":4,"de":"Bodenreinigung Gewerbe","en":"Commercial floor cleaning","bsp":"Brain Corp, Avidbots, Gausium","tde":"Scheuersaugmaschinen fahren selbst in Märkten und Flughäfen.","ten":"Scrubbers drive themselves in stores and airports."},{"id":"e2_09","e":2,"s":4,"de":"Servieren","en":"Restaurant serving","bsp":"Pudu, Keenon, Bear Robotics","tde":"Teller vom Tresen zum Tisch fahren.","ten":"Carrying plates from counter to table."},{"id":"e2_10","e":2,"s":4,"de":"Hotel-Zustellung","en":"Hotel delivery","bsp":"Keenon, Relay, Yunji","tde":"Bestellungen bis vor die Zimmertür bringen.","ten":"Bringing orders to the room door."},{"id":"e2_11","e":2,"s":3,"de":"Regale scannen","en":"Shelf scanning","bsp":"Simbe Tally, Brain Corp","tde":"Lücken und falsche Preisschilder im Laden erfassen.","ten":"Spotting gaps and wrong price tags in stores."},{"id":"e2_12","e":2,"s":3,"de":"Autonome Traktoren","en":"Autonomous tractors","bsp":"John Deere, Monarch, AgXeed","tde":"Bodenbearbeitung ohne Fahrer auf kartierten Feldern.","ten":"Tillage without a driver on mapped fields."},{"id":"e2_13","e":2,"s":4,"de":"Sprühdrohnen","en":"Crop spraying drones","bsp":"DJI Agras, XAG","tde":"Pflanzenschutz aus der Luft, vor allem in China.","ten":"Spraying crops from the air, mostly in China."},{"id":"e2_14","e":2,"s":3,"de":"Unkraut jäten","en":"Weeding","bsp":"Carbon Robotics, Naïo, FarmWise","tde":"Kamera erkennt Unkraut, Laser oder Hacke entfernt es.","ten":"Cameras spot weeds; lasers or hoes remove them."},{"id":"e2_15","e":2,"s":4,"de":"Muldenkipper im Bergbau","en":"Mine haul trucks","bsp":"Caterpillar, Komatsu","tde":"Fahrerlose Lkw in Tagebauen, zusammen über tausend.","ten":"Driverless trucks in open-pit mines, over a thousand combined."},{"id":"e2_16","e":2,"s":4,"de":"Containerterminal","en":"Container terminal","bsp":"ZPMC, Konecranes, Kalmar","tde":"Kräne und Fahrzeuge ohne Fahrer, etwa in Rotterdam und Qingdao.","ten":"Driverless cranes and vehicles, for example in Rotterdam and Qingdao."},{"id":"e2_17","e":2,"s":4,"de":"Recycling sortieren","en":"Recycling sorting","bsp":"AMP, ZenRobotics, Max-AI","tde":"Wertstoffe vom Band picken.","ten":"Picking recyclables off the belt."},{"id":"e2_18","e":2,"s":3,"de":"Fleisch zerlegen","en":"Meat processing","bsp":"Marel, Scott Automation, Frontmatec","tde":"Teilweise automatisiert, vor allem bei Lamm und Geflügel.","ten":"Partly automated, mainly lamb and poultry."},{"id":"e2_19","e":2,"s":4,"de":"Rundgang mit Laufroboter","en":"Legged inspection rounds","bsp":"Boston Dynamics Spot, ANYbotics","tde":"Messrundgänge in Raffinerien und Umspannwerken.","ten":"Inspection rounds in refineries and substations."},{"id":"e2_20","e":2,"s":4,"de":"Gelenk-OP nach Plan","en":"Plan-guided joint surgery","bsp":"Stryker Mako, Zimmer ROSA, Smith+Nephew CORI","tde":"Der Roboter hält das Werkzeug in den geplanten Grenzen.","ten":"The robot keeps the tool within planned limits."},{"id":"e2_21","e":2,"s":4,"de":"Ferngesteuerte Chirurgie","en":"Surgeon-controlled surgery","bsp":"Intuitive da Vinci","tde":"Der Arzt steuert jeden Schritt; der Roboter entscheidet nichts.","ten":"The surgeon controls every move; the robot decides nothing."},{"id":"e2_22","e":2,"s":4,"de":"Griff in die Kiste","en":"Bin picking","bsp":"FANUC, Photoneo, Mech-Mind","tde":"Ungeordnete Teile mit 3D-Kamera greifen.","ten":"Grabbing jumbled parts with a 3D camera."},{"id":"e2_23","e":2,"s":3,"de":"Wäsche sortieren","en":"Laundry sorting","bsp":"Inwatec","tde":"Schmutzwäsche in Großwäschereien vereinzeln.","ten":"Separating soiled linen in industrial laundries."},{"id":"e2_24","e":2,"s":2,"de":"Autonome Labore","en":"Self-driving labs","bsp":"Emerald Cloud Lab, A-Lab (Berkeley)","tde":"Versuche planen, ausführen und auswerten ohne Laborant: erste Dienste, meist Forschung.","ten":"Planning, running and analysing experiments without a technician: first services, mostly research."},{"id":"e2_25","e":2,"s":3,"de":"Inventur per Drohne","en":"Inventory drones","bsp":"Gather AI, Verity, Corvus","tde":"Drohnen zählen Paletten im Hochregal.","ten":"Drones count pallets in high racks."},{"id":"e3_01","e":3,"s":4,"de":"Robotaxi","en":"Robotaxi","bsp":"Waymo, Baidu Apollo Go, Pony.ai","tde":"Bezahlte Fahrten ohne Fahrer in einzelnen Städten.","ten":"Paid driverless rides in selected cities."},{"id":"e3_02","e":3,"s":3,"de":"Lkw auf der Autobahn","en":"Highway trucking","bsp":"Aurora, Kodiak, Pony.ai","tde":"Erste Fahrten ohne Fahrer auf festen Strecken.","ten":"First driverless runs on fixed lanes."},{"id":"e3_03","e":3,"s":4,"de":"Zustellung auf Gehwegen","en":"Sidewalk delivery","bsp":"Starship, Serve Robotics, Coco","tde":"Essen und Pakete auf Campus und in Stadtvierteln.","ten":"Food and parcels on campuses and in neighbourhoods."},{"id":"e3_04","e":3,"s":4,"de":"Lieferdrohnen","en":"Delivery drones","bsp":"Zipline, Wing, Meituan","tde":"Medikamente und Pakete aus der Luft, regional.","ten":"Medicines and parcels by air, regionally."},{"id":"e3_05","e":3,"s":3,"de":"Obsternte","en":"Fruit picking","bsp":"Tevel, Advanced Farm, Dogtooth","tde":"Äpfel und Erdbeeren, noch langsamer und teurer als Erntehelfer.","ten":"Apples and strawberries, still slower and costlier than human pickers."},{"id":"e3_06","e":3,"s":3,"de":"Gewächshausernte","en":"Greenhouse harvesting","bsp":"Four Growers, Ridder","tde":"Tomaten und Paprika zwischen Blättern greifen.","ten":"Picking tomatoes and peppers among leaves."},{"id":"e3_07","e":3,"s":3,"de":"Mauern","en":"Bricklaying","bsp":"FBR Hadrian X, Construction Robotics","tde":"Steine nach Plan setzen; Menschen machen den Rest.","ten":"Laying blocks to plan; people do the rest."},{"id":"e3_08","e":3,"s":3,"de":"Bewehrung binden","en":"Rebar tying","bsp":"Advanced Construction Robotics TyBot","tde":"Kreuzungen von Bewehrungsstäben auf Brückendecks binden.","ten":"Tying rebar intersections on bridge decks."},{"id":"e3_09","e":3,"s":3,"de":"Baustelle anzeichnen","en":"Layout marking","bsp":"Dusty Robotics, HP SitePrint","tde":"Grundriss auf den Rohbauboden drucken.","ten":"Printing floor plans onto the slab."},{"id":"e3_10","e":3,"s":3,"de":"Deckenbohren","en":"Ceiling drilling","bsp":"Hilti Jaibot","tde":"Löcher für Installationen nach BIM-Plan bohren.","ten":"Drilling holes for installations from the BIM plan."},{"id":"e3_11","e":3,"s":3,"de":"Fassaden reinigen","en":"Facade cleaning","bsp":"Skyline Robotics Ozmo","tde":"Fenster an Hochhäusern putzen.","ten":"Washing high-rise windows."},{"id":"e3_12","e":3,"s":3,"de":"Kühlregale auffüllen","en":"Cooler restocking","bsp":"Telexistence","tde":"Getränke hinter dem Kühlregal nachfüllen, in japanischen Läden.","ten":"Restocking drinks behind store coolers in Japan."},{"id":"e3_13","e":3,"s":3,"de":"Wachrundgänge","en":"Security patrol","bsp":"Knightscope, Cobalt","tde":"Gelände abfahren und Auffälliges melden.","ten":"Patrolling sites and reporting anything unusual."},{"id":"e3_14","e":3,"s":4,"de":"Drohnen-Inspektion","en":"Drone inspection","bsp":"Skydio, DJI, Percepto","tde":"Stromleitungen, Brücken und Windräder prüfen.","ten":"Inspecting power lines, bridges and wind turbines."},{"id":"e3_15","e":3,"s":4,"de":"Unterwasser-Inspektion","en":"Subsea inspection","bsp":"Oceaneering, Saab Seaeye, Eelume","tde":"Pipelines und Fundamente prüfen, meist ferngesteuert.","ten":"Inspecting pipelines and foundations, mostly remote-controlled."},{"id":"e3_16","e":3,"s":2,"de":"Suche in Trümmern","en":"Search and rescue","bsp":"DARPA SubT, ETH Zürich","tde":"Verschüttete in eingestürzten Gebäuden finden.","ten":"Finding people in collapsed buildings."},{"id":"e4_01","e":4,"s":2,"de":"Wäsche falten","en":"Laundry folding","bsp":"Physical Intelligence, Figure, 1X","tde":"Gemischte Kleidung falten gelingt in Demos, langsam.","ten":"Folding mixed clothing works in demos, slowly."},{"id":"e4_02","e":4,"s":2,"de":"Kabelbäume","en":"Cable harnesses","bsp":"Fraunhofer IPA, Siemens","tde":"Biegsame Kabel verlegen und stecken; heute fast nur Handarbeit.","ten":"Routing and plugging flexible cables; today almost all manual."},{"id":"e4_03","e":4,"s":2,"de":"Kleidung nähen","en":"Garment sewing","bsp":"SoftWear Automation, Siemens","tde":"Ganze Kleidungsstücke nähen; automatisiert sind nur Einzelschritte.","ten":"Sewing whole garments; only single steps are automated."},{"id":"e4_04","e":4,"s":2,"de":"Kochen nach Rezept","en":"Cooking from recipes","bsp":"Moley, Mobile ALOHA (Stanford)","tde":"Ganze Gerichte in einer fremden Küche: bisher nur Demos.","ten":"Whole dishes in an unfamiliar kitchen: demos only so far."},{"id":"e4_05","e":4,"s":3,"de":"Essen portionieren","en":"Food assembly","bsp":"Chef Robotics","tde":"Zutaten in Schalen portionieren, in Großküchen.","ten":"Portioning ingredients into trays in industrial kitchens."},{"id":"e4_06","e":4,"s":2,"de":"Patienten umlagern","en":"Patient transfer","bsp":"RIKEN Robear, AIREC","tde":"Menschen heben und umbetten: Forschung in Japan.","ten":"Lifting and repositioning people: research in Japan."},{"id":"e4_07","e":4,"s":3,"de":"Essenshilfe","en":"Feeding assistance","bsp":"Obi","tde":"Reicht Menschen mit Lähmungen das Essen, wenige Geräte im Einsatz.","ten":"Spoon-feeds people with paralysis; few units in use."},{"id":"e4_08","e":4,"s":3,"de":"Massage","en":"Massage","bsp":"Aescape","tde":"Massage auf einer Liege mit Körperscan, in einigen Studios.","ten":"Massage on a table with a body scan, in a few studios."},{"id":"e4_09","e":4,"s":2,"de":"Autonome OP-Schritte","en":"Autonomous surgical steps","bsp":"STAR (Johns Hopkins), SRT-H","tde":"Nähen und Gallenblase entfernen ohne Steuerung, bisher an Tieren und Präparaten.","ten":"Suturing and gallbladder removal without control, so far on animals and specimens."},{"id":"e5_01","e":5,"s":2,"de":"Haushaltshilfe","en":"Household helper","bsp":"1X NEO, Figure, Physical Intelligence","tde":"Aufräumen, Spülmaschine, Wäsche in fremden Wohnungen; erste Geräte arbeiten teils ferngesteuert.","ten":"Tidying, dishwasher, laundry in unfamiliar homes; first units work partly by teleoperation."},{"id":"e5_02","e":5,"s":2,"de":"Fabrikarbeiter","en":"Factory worker","bsp":"Figure, Agility Digit, Apptronik, UBTech, Unitree","tde":"Humanoide machen heute je eine Aufgabe, etwa Behälter umsetzen; der Wechsel zwischen vielen Aufgaben fehlt.","ten":"Humanoids do one task today, such as moving totes; switching between many tasks is missing."},{"id":"e5_03","e":5,"s":1,"de":"Pflegekraft","en":"Care worker","bsp":"","tde":"Waschen, Anziehen, Mobilisieren, Gespräch: kein Roboter kann das als Ganzes.","ten":"Washing, dressing, mobilising, talking: no robot does this as a whole."},{"id":"e5_04","e":5,"s":1,"de":"Handwerker","en":"Tradesperson","bsp":"","tde":"Elektriker oder Installateur im Bestand: jede Baustelle ist anders.","ten":"Electrician or plumber in existing buildings: every site is different."},{"id":"e6_01","e":6,"s":1,"de":"Allgemeiner Arbeiter","en":"General-purpose worker","bsp":"","tde":"Jede körperliche Arbeit, die ein Mensch lernen kann, in jeder Umgebung.","ten":"Any physical work a person can learn, in any environment."}]}</script>
+
+<script type="module">
+const D = JSON.parse(document.getElementById('roboter-daten').textContent);
+const N = D.nischen || [];
+const NACH_ID = new Map(N.map(n => [n.id, n]));
+const STUFEN = [4, 3, 2, 1];
+const GROESSE = {1: 6, 2: 5, 3: 4, 4: 3, 5: 2, 6: 1};
+
+const TX = {
+  de: {
+    titel: 'Was Roboter können',
+    eyebrow: 'Robotik · 91 Arbeitsnischen',
+    startseite: '← Startseite',
+    h1: 'Was Roboter heute können',
+    lead: 'Jeder Block ist eine Nische von Arbeit. Unten liegen enge Aufgaben in festen Umgebungen, darüber Aufgaben mit wechselnden Dingen und offenen Orten, oben ganze Berufe und an der Spitze allgemeine Arbeit. Die Farbe zeigt, wie weit Roboter dort heute sind.',
+    stand: 'Stand {d} · eigene Einstufung, Methode unten',
+    buehne_aria: '3D-Stufenpyramide der Arbeitsnischen',
+    ganz: 'Ganze Pyramide', ebene: 'Ebene',
+    bedien_maus: 'Ziehen dreht, Mausrad zoomt, Klick auf einen Block zeigt Details.',
+    bedien_touch: 'Ein Finger dreht, zwei Finger zoomen, Tippen zeigt Details.',
+    z_rein: 'Hineinzoomen', z_raus: 'Herauszoomen', z_ganz: 'Ganze Pyramide zeigen',
+    reife: 'Reife',
+    s4: 'Regelbetrieb', s3: 'Pilot', s2: 'Forschung', s1: 'Noch nicht',
+    s4_d: 'Bezahlt und im Alltag im Einsatz, nicht nur im Test.',
+    s3_d: 'Bezahlte Einsätze an wenigen Orten oder in kleinen Stückzahlen.',
+    s2_d: 'Demos und Labor, keine bezahlten Einsätze.',
+    s1_d: 'Keine überzeugende Vorführung.',
+    e1: 'Feste Einzelaufgabe, feste Umgebung', e1_d: 'Eine Aufgabe in einer Zelle, am Band oder als Gerät. Teile und Wege sind bekannt.',
+    e2: 'Wechselnde Dinge, geordnete Umgebung', e2_d: 'Lager, Klinikflur, Feld in Reihen: der Ort ist geordnet, die Objekte wechseln.',
+    e3: 'Offene Umgebung, klare Aufgabe', e3_d: 'Straße, Baustelle, Laden: Menschen und Wetter sind unberechenbar, die Aufgabe ist eng.',
+    e4: 'Feinmotorik und Menschen', e4_d: 'Weiche oder biegsame Dinge, viel Gefühl in den Händen, direkter Kontakt mit Menschen.',
+    e5: 'Ganze Berufe', e5_d: 'Viele wechselnde Aufgaben hintereinander, wie sie ein Beruf mit sich bringt.',
+    e6: 'Allgemeine Arbeit', e6_d: 'Alles, was ein Mensch körperlich lernen kann, an jedem Ort.',
+    von: 'von {n}', anteil: '{p} % der Nischen',
+    zahlen_h: 'Die Pyramide in Zahlen',
+    befund: 'Unten ist die Pyramide fast fertig: {a} von {b} Nischen der Ebene 1 laufen im Regelbetrieb. Nach oben dünnt sie aus. Ab Ebene {c} läuft keine Nische mehr im Regelbetrieb, oberhalb von Ebene {d} kommt keine über die Forschung hinaus.',
+    diagramm_aria: 'Zahl der Nischen je Ebene und Reife',
+    diagramm_hinweis: 'Balkenbreite = Zahl der Nischen. Klick auf eine Zeile zeigt die Ebene in der Pyramide.',
+    als_tabelle: 'Als Tabelle', summe: 'Summe', nischen_n: '{n} Nischen', nische_1: '1 Nische',
+    bedeutung_h: 'Was Höhe und Farbe bedeuten',
+    hoehe_h: 'Höhe: wie offen die Arbeit ist',
+    farbe_h: 'Farbe: wie weit Roboter heute sind',
+    humanoide: 'Humanoide Roboter zielen auf Ebene 5 und 6. Im bezahlten Einsatz stehen sie heute mit Aufgaben der Ebene 2, etwa Behälter umsetzen; viele Geräte gehen an Forschung und Lehre.',
+    liste_h: 'Alle Nischen',
+    liste_hinweis: 'Von der Spitze nach unten. Klick auf eine Nische zeigt sie in der Pyramide.',
+    filter_an: 'Gefiltert: nur {s}.', filter_weg: 'Alle zeigen',
+    beispiele: 'Beispiele', keine_bsp: 'Kein Beispiel bekannt.',
+    vorige: '‹ Vorige', naechste: 'Nächste ›', schliessen: 'Schließen',
+    methode_h: 'Methode und Quellen',
+    methode_1: 'Die Einstufung ist eine eigene Einschätzung aus Herstellerangaben, Kundenberichten und Fachpresse. Der Wissensstand reicht bis Mitte 2026, neuere Einsätze können fehlen. Sie fragt, ob eine Fähigkeit irgendwo bezahlt im Alltag läuft, nicht wie verbreitet sie ist. Regelbetrieb heißt also nicht, dass die Arbeit überwiegend von Robotern gemacht wird.',
+    methode_2: 'Die Auswahl ist nicht vollständig. Die Zahl 91 folgt aus der Form der Pyramide: 36, 25, 16, 9, 4 und 1 Block. Die Beispiele nennen Firmen und Produkte, keine Empfehlung.',
+    methode_3: 'Zur Größenordnung: 2024 wurden weltweit 542.000 Industrieroboter neu installiert, 54 % davon in China (<a href="https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years" target="_blank" rel="noopener">IFR, World Robotics 2025</a>, Verbandsstatistik, 25.9.2025).',
+    daten: 'Daten: <a href="https://github.com/mendeltem/AI_Companys/blob/main/speicher_analysen/daten/roboter_nischen.csv" target="_blank" rel="noopener">roboter_nischen.csv</a>, Seite gebaut mit <span class="mono">werkzeuge/roboter_seite.py</span>.',
+    weiter: 'Weitere Seiten: <a href="ausbau.html#de">KI-Ausbau nach Sektoren</a> · <a href="nvidia-oekosystem.html">Firmen der KI-Kette</a>',
+    ersatz: 'Die 3D-Ansicht konnte nicht laden (kein WebGL oder Bibliothek nicht erreichbar). Alle Nischen stehen in der Liste.',
+    monate: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+  },
+  en: {
+    titel: 'What robots can do',
+    eyebrow: 'Robotics · 91 work niches',
+    startseite: '← Home',
+    h1: 'What robots can do today',
+    lead: 'Each block is a niche of work. At the bottom are narrow tasks in fixed settings, above them tasks with changing objects and open places, near the top whole jobs, and at the apex general work. The colour shows how far robots have come there today.',
+    stand: 'As of {d} · own assessment, method below',
+    buehne_aria: '3D stepped pyramid of work niches',
+    ganz: 'Whole pyramid', ebene: 'Level',
+    bedien_maus: 'Drag to rotate, scroll to zoom, click a block for details.',
+    bedien_touch: 'One finger rotates, two fingers zoom, tap for details.',
+    z_rein: 'Zoom in', z_raus: 'Zoom out', z_ganz: 'Show whole pyramid',
+    reife: 'Maturity',
+    s4: 'Routine use', s3: 'Pilot', s2: 'Research', s1: 'Not yet',
+    s4_d: 'Paid and in everyday use, not just in trials.',
+    s3_d: 'Paid deployments at a few sites or in small numbers.',
+    s2_d: 'Demos and labs, no paid deployments.',
+    s1_d: 'No convincing demonstration.',
+    e1: 'One fixed task, fixed setting', e1_d: 'One task in a cell, on a line or as an appliance. Parts and paths are known.',
+    e2: 'Changing objects, orderly setting', e2_d: 'Warehouse, hospital corridor, row crops: the place is orderly, the objects change.',
+    e3: 'Open setting, clear task', e3_d: 'Road, building site, store: people and weather are unpredictable, the task is narrow.',
+    e4: 'Dexterity and people', e4_d: 'Soft or flexible things, fine touch, direct contact with people.',
+    e5: 'Whole jobs', e5_d: 'Many changing tasks in a row, as a job brings with it.',
+    e6: 'General work', e6_d: 'Anything a person can learn to do physically, in any place.',
+    von: 'of {n}', anteil: '{p} % of niches',
+    zahlen_h: 'The pyramid in numbers',
+    befund: 'The bottom is nearly complete: {a} of {b} level 1 niches are in routine use. Further up it thins out. From level {c} on no niche is in routine use, and above level {d} none gets beyond research.',
+    diagramm_aria: 'Number of niches by level and maturity',
+    diagramm_hinweis: 'Bar width = number of niches. Click a row to show that level in the pyramid.',
+    als_tabelle: 'As a table', summe: 'Total', nischen_n: '{n} niches', nische_1: '1 niche',
+    bedeutung_h: 'What height and colour mean',
+    hoehe_h: 'Height: how open the work is',
+    farbe_h: 'Colour: how far robots have come',
+    humanoide: 'Humanoid robots aim at levels 5 and 6. In paid use today they do level 2 tasks such as moving totes, and many units go to research and teaching.',
+    liste_h: 'All niches',
+    liste_hinweis: 'From the apex down. Click a niche to show it in the pyramid.',
+    filter_an: 'Filtered: {s} only.', filter_weg: 'Show all',
+    beispiele: 'Examples', keine_bsp: 'No example known.',
+    vorige: '‹ Previous', naechste: 'Next ›', schliessen: 'Close',
+    methode_h: 'Method and sources',
+    methode_1: 'The rating is my own assessment from vendor statements, customer reports and trade press. Knowledge runs to mid 2026, so newer deployments may be missing. It asks whether a capability runs somewhere in paid everyday use, not how widespread it is. Routine use therefore does not mean that robots do most of that work.',
+    methode_2: 'The selection is not complete. The number 91 follows from the shape of the pyramid: 36, 25, 16, 9, 4 and 1 blocks. Examples name companies and products, not recommendations.',
+    methode_3: 'For scale: 542,000 industrial robots were installed worldwide in 2024, 54 % of them in China (<a href="https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years" target="_blank" rel="noopener">IFR, World Robotics 2025</a>, industry association statistics, 25 Sep 2025).',
+    daten: 'Data: <a href="https://github.com/mendeltem/AI_Companys/blob/main/speicher_analysen/daten/roboter_nischen.csv" target="_blank" rel="noopener">roboter_nischen.csv</a>, page built with <span class="mono">werkzeuge/roboter_seite.py</span>.',
+    weiter: 'More pages: <a href="ausbau.html#en">AI buildout by sector</a> · <a href="nvidia-oekosystem.html">Companies in the AI chain</a>',
+    ersatz: 'The 3D view could not load (no WebGL or library unreachable). All niches are in the list.',
+    monate: ['January','February','March','April','May','June','July','August','September','October','November','December']
+  }
+};
+
+function startSprache(){
+  const h = location.hash.replace('#', '');
+  if (h === 'de' || h === 'en') return h;
+  try { const s = localStorage.getItem('roboter-sprache'); if (s === 'de' || s === 'en') return s; } catch (e) {}
+  return 'de';
+}
+let L = startSprache();
+const T = (k, w) => {
+  let s = (TX[L] && TX[L][k] != null) ? TX[L][k] : (TX.de[k] != null ? TX.de[k] : k);
+  if (w) for (const [a, b] of Object.entries(w)) s = s.split('{' + a + '}').join(b);
+  return s;
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const nm = n => L === 'en' ? n.en : n.de;
+const tx = n => L === 'en' ? n.ten : n.tde;
+const zahl = x => x.toLocaleString(L === 'en' ? 'en-US' : 'de-DE');
+const pips = s => '<span class="pips" aria-hidden="true">' + [1, 2, 3, 4].map(i => '<i' + (i <= s ? ' class="an"' : '') + '></i>').join('') + '</span>';
+const touch = matchMedia('(hover: none)').matches;
+const eng = matchMedia('(max-width: 999px)');
+
+// Zustand: welche Ebene im Fokus (0 = ganze Pyramide), welche Nische gewaehlt, welche Reifestufe allein gezeigt.
+const Z = {fokus: 0, wahl: null, solo: null};
+const R = {};   // Schnittstelle zur 3D-Szene, gefuellt sobald three.js geladen ist
+const aktiv = s => Z.solo == null || Z.solo === s;
+
+function datum(){
+  const [j, m, t] = (D.stand || '').split('-').map(Number);
+  if (!j) return '';
+  return L === 'en' ? `${t} ${T('monate')[m - 1]} ${j}` : `${t}. ${T('monate')[m - 1]} ${j}`;
+}
+
+/* ---------- Seite ---------- */
+function texte(){
+  document.documentElement.lang = L;
+  document.title = T('titel');
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t); });
+  document.querySelectorAll('[data-t-html]').forEach(el => { el.innerHTML = T(el.dataset.tHtml); });
+  document.querySelectorAll('.sprachen button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
+  document.getElementById('buehne').setAttribute('aria-label', T('buehne_aria'));
+  document.getElementById('stand').textContent = T('stand', {d: datum()});
+  document.getElementById('bedien').textContent = T(touch ? 'bedien_touch' : 'bedien_maus');
+  document.getElementById('ersatz').textContent = T('ersatz');
+  for (const [id, k] of [['z-rein', 'z_rein'], ['z-raus', 'z_raus'], ['z-ganz', 'z_ganz']]) {
+    const b = document.getElementById(id); b.title = T(k); b.setAttribute('aria-label', T(k));
+  }
+}
+
+function chips(){
+  let h = `<button type="button" class="chip glas" data-f="0" aria-pressed="${Z.fokus === 0}">&#8962; ${esc(T('ganz'))}</button><span class="chip-l">${esc(T('ebene'))}</span>`;
+  for (let e = 6; e >= 1; e--) h += `<button type="button" class="chip glas" data-f="${e}" aria-pressed="${Z.fokus === e}" title="${esc(T('e' + e))}">${e}</button>`;
+  const o = document.getElementById('oben');
+  o.innerHTML = h;
+  o.querySelectorAll('button').forEach(b => b.onclick = () => fokus(Number(b.dataset.f)));
+}
+
+function legende(){
+  let h = `<div class="legende-t">${esc(T('reife'))}</div>`;
+  for (const s of STUFEN) h += `<button type="button" data-s="${s}" class="${aktiv(s) ? '' : 'aus'}" aria-pressed="${Z.solo === s}"><span class="sw s${s}"></span>${pips(s)}${esc(T('s' + s))}</button>`;
+  const l = document.getElementById('legende');
+  l.innerHTML = h;
+  l.querySelectorAll('button').forEach(b => b.onclick = () => solo(Number(b.dataset.s)));
+  document.getElementById('leg2').innerHTML = STUFEN.map(s => `<span><i class="sw s${s}"></i>${pips(s)}${esc(T('s' + s))}</span>`).join('');
+}
+
+function kacheln(){
+  const ges = N.length;
+  let h = '';
+  for (const s of STUFEN) {
+    const n = N.filter(x => x.s === s).length;
+    h += `<button type="button" class="kachel" data-s="${s}" aria-pressed="${Z.solo === s}">
+      <span class="kachel-t"><span class="sw s${s}"></span>${esc(T('s' + s))}</span>
+      <span class="kachel-w">${n} <small>${esc(T('von', {n: ges}))}</small></span>
+      <span class="kachel-l">${esc(T('s' + s + '_d'))}</span></button>`;
+  }
+  const k = document.getElementById('kacheln');
+  k.innerHTML = h;
+  k.querySelectorAll('button').forEach(b => b.onclick = () => solo(Number(b.dataset.s)));
+}
+
+function befund(){
+  const e1 = N.filter(n => n.e === 1), a = e1.filter(n => n.s === 4).length;
+  const hoechste4 = Math.max(0, ...N.filter(n => n.s === 4).map(n => n.e));
+  const hoechste3 = Math.max(0, ...N.filter(n => n.s >= 3).map(n => n.e));
+  document.getElementById('befund').textContent = T('befund', {a, b: e1.length, c: hoechste4 + 1, d: hoechste3});
+}
+
+function zaehle(e, s){ return N.filter(n => n.e === e && n.s === s).length; }
+
+function diagramm(){
+  const wrap = document.getElementById('pyr2d');
+  const W = Math.max(260, Math.round(wrap.clientWidth || 600));
+  const lab = W < 420 ? 62 : 76, num = 30, maxW = W - lab - num - 6;
+  const rh = 24, gap = 8, H = 6 * (rh + gap);
+  const breit = GROESSE[1] * GROESSE[1];
+  let h = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(T('diagramm_aria'))}">`;
+  for (let i = 0; i < 6; i++) {
+    const e = 6 - i, y = i * (rh + gap) + gap / 2;
+    const zs = STUFEN.map(s => zaehle(e, s)), tot = zs.reduce((p, q) => p + q, 0);
+    const bw = tot / breit * maxW, einheit = tot ? bw / tot : 0;
+    let x = lab + (maxW - bw) / 2;
+    h += `<g class="zeile" data-e="${e}"><rect x="0" y="${y - gap / 2}" width="${W}" height="${rh + gap}" fill="transparent"/>`;
+    h += `<text class="z-l" x="0" y="${y + rh / 2}">${esc(T('ebene'))} ${e}</text>`;
+    zs.forEach((z, j) => {
+      if (!z) return;
+      const s = STUFEN[j], w = z * einheit;
+      h += `<rect class="seg s${s}" data-e="${e}" data-s="${s}" data-n="${z}" x="${(x + 1).toFixed(1)}" y="${y}" width="${Math.max(1, w - 2).toFixed(1)}" height="${rh}" rx="3"/>`;
+      if (w >= 22) h += `<text class="z-in t${s}" x="${(x + w / 2).toFixed(1)}" y="${y + rh / 2}">${z}</text>`;
+      x += w;
+    });
+    h += `<text class="z-n" x="${W}" y="${y + rh / 2}" text-anchor="end">${tot}</text></g>`;
+  }
+  wrap.innerHTML = h + '</svg>';
+  const tip = document.getElementById('tipp2');
+  wrap.querySelectorAll('.zeile').forEach(g => {
+    g.onclick = () => { fokus(Number(g.dataset.e)); zurBuehne(); };
+  });
+  wrap.querySelectorAll('.seg').forEach(r => {
+    r.addEventListener('pointermove', ev => {
+      const n = Number(r.dataset.n);
+      tip.innerHTML = `${esc(T('ebene'))} ${r.dataset.e} · ${esc(T('s' + r.dataset.s))}: <b>${n === 1 ? esc(T('nische_1')) : esc(T('nischen_n', {n}))}</b>`;
+      tip.style.display = 'block';
+      const box = wrap.parentElement.getBoundingClientRect();
+      let lx = ev.clientX - box.left + 12, ly = ev.clientY - box.top - 34;
+      lx = Math.min(lx, box.width - tip.offsetWidth - 4);
+      tip.style.left = Math.max(0, lx) + 'px'; tip.style.top = ly + 'px';
+    });
+    r.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+function matrix(){
+  let h = `<table><thead><tr><th>${esc(T('ebene'))}</th>${STUFEN.map(s => `<th class="num">${esc(T('s' + s))}</th>`).join('')}<th class="num">${esc(T('summe'))}</th></tr></thead><tbody>`;
+  for (let e = 6; e >= 1; e--) {
+    const zs = STUFEN.map(s => zaehle(e, s));
+    h += `<tr><td>${e} · ${esc(T('e' + e))}</td>${zs.map(z => `<td class="num">${z}</td>`).join('')}<td class="num">${zs.reduce((p, q) => p + q, 0)}</td></tr>`;
+  }
+  const sum = STUFEN.map(s => N.filter(n => n.s === s).length);
+  h += `<tr><td><b>${esc(T('summe'))}</b></td>${sum.map(z => `<td class="num"><b>${z}</b></td>`).join('')}<td class="num"><b>${N.length}</b></td></tr></tbody></table>`;
+  document.getElementById('matrix').innerHTML = h;
+}
+
+function bedeutung(){
+  let h = '';
+  for (let e = 6; e >= 1; e--) h += `<li><span class="nr">${e}</span><div><b>${esc(T('e' + e))}</b><span>${esc(T('e' + e + '_d'))}</span></div></li>`;
+  document.getElementById('ebenen').innerHTML = h;
+  document.getElementById('stufen').innerHTML = STUFEN.map(s =>
+    `<div><b><span class="sw s${s}"></span>${pips(s)}${esc(T('s' + s))}</b><span>${esc(T('s' + s + '_d'))}</span></div>`).join('');
+}
+
+function liste(){
+  let h = '';
+  for (let e = 6; e >= 1; e--) {
+    const reihe = N.filter(n => n.e === e && aktiv(n.s));
+    if (!reihe.length) continue;
+    h += `<h3 class="gruppe">${esc(T('ebene'))} ${e} · ${esc(T('e' + e))} (${reihe.length})</h3><ul class="nischen">`;
+    for (const n of reihe) {
+      h += `<li><button type="button" class="nische${Z.wahl === n.id ? ' an' : ''}" data-id="${n.id}">
+        <span class="sw s${n.s}"></span><b>${esc(nm(n))}</b>
+        <span class="st">${pips(n.s)}${esc(T('s' + n.s))}</span>
+        <span class="txt">${esc(tx(n))}</span>
+        ${n.bsp ? `<span class="bsp">${esc(n.bsp)}</span>` : ''}</button></li>`;
+    }
+    h += '</ul>';
+  }
+  const l = document.getElementById('liste');
+  l.innerHTML = h;
+  l.querySelectorAll('.nische').forEach(b => b.onclick = () => { waehle(b.dataset.id); zurBuehne(); });
+  const f = document.getElementById('filterzeile');
+  if (Z.solo == null) f.innerHTML = '';
+  else {
+    f.innerHTML = `${esc(T('filter_an', {s: T('s' + Z.solo)}))}<button type="button">${esc(T('filter_weg'))}</button>`;
+    f.querySelector('button').onclick = () => solo(Z.solo);
+  }
+}
+
+function karte(){
+  const k = document.getElementById('karte');
+  const n = Z.wahl && NACH_ID.get(Z.wahl);
+  document.getElementById('buehne').classList.toggle('mit-karte', !!n);
+  if (!n) { k.hidden = true; k.innerHTML = ''; return; }
+  const reihe = N.filter(x => x.e === n.e), i = reihe.indexOf(n);
+  k.innerHTML = `<button type="button" class="zu" aria-label="${esc(T('schliessen'))}">&times;</button>
+    <div class="karte-e mono">${esc(T('ebene'))} ${n.e} · ${esc(T('e' + n.e))}</div>
+    <h3>${esc(nm(n))}</h3>
+    <div class="reife"><span class="sw s${n.s}"></span>${pips(n.s)}<div>${esc(T('s' + n.s))}<small>${esc(T('s' + n.s + '_d'))}</small></div></div>
+    <p>${esc(tx(n))}</p>
+    <div class="karte-b"><span class="bsp">${esc(T('beispiele'))}</span>${n.bsp ? esc(n.bsp) : esc(T('keine_bsp'))}</div>
+    ${reihe.length > 1 ? `<div class="karte-nav"><button type="button" data-d="-1">${esc(T('vorige'))}</button><span>${i + 1} / ${reihe.length}</span><button type="button" data-d="1">${esc(T('naechste'))}</button></div>` : ''}`;
+  k.hidden = false;
+  k.querySelector('.zu').onclick = () => schliessen();
+  k.querySelectorAll('.karte-nav button').forEach(b => b.onclick = () => blaettern(Number(b.dataset.d)));
+}
+
+function blaettern(d){
+  const n = NACH_ID.get(Z.wahl); if (!n) return;
+  const reihe = N.filter(x => x.e === n.e && aktiv(x.s));
+  if (!reihe.length) return;
+  const i = reihe.indexOf(n);
+  waehle(reihe[((i < 0 ? 0 : i) + d + reihe.length) % reihe.length].id);
+}
+
+function markiereListe(){
+  document.querySelectorAll('.nische').forEach(b => b.classList.toggle('an', b.dataset.id === Z.wahl));
+}
+
+function zurBuehne(){
+  if (!eng.matches) return;
+  const b = document.getElementById('buehne').getBoundingClientRect();
+  if (b.top < -40 || b.bottom > innerHeight + 40) window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+
+/* ---------- Aktionen ---------- */
+function waehle(id){
+  const n = NACH_ID.get(id); if (!n) return;
+  if (!aktiv(n.s)) Z.solo = null;
+  Z.wahl = id; Z.fokus = n.e;
+  chips(); legende(); kacheln(); karte(); markiereListe();
+  if (R.waehle) R.waehle(id);
+}
+function schliessen(){
+  Z.wahl = null; karte(); markiereListe();
+  if (R.waehle) R.waehle(null);
+}
+function fokus(e){
+  Z.fokus = e; Z.wahl = null;
+  chips(); karte(); markiereListe();
+  if (R.fokus) R.fokus(e);
+}
+function solo(s){
+  Z.solo = Z.solo === s ? null : s;
+  const n = Z.wahl && NACH_ID.get(Z.wahl);
+  if (n && !aktiv(n.s)) { Z.wahl = null; karte(); if (R.waehle) R.waehle(null); }
+  legende(); kacheln(); liste();
+  if (R.filter) R.filter();
+}
+function alles(){
+  texte(); chips(); legende(); kacheln(); befund(); diagramm(); matrix(); bedeutung(); liste(); karte();
+  if (R.beschriften) R.beschriften();
+}
+function sprache(sp){
+  L = sp;
+  try { localStorage.setItem('roboter-sprache', L); } catch (e) {}
+  if (location.hash !== '#' + L) history.replaceState(null, '', '#' + L);
+  alles();
+}
+document.querySelectorAll('.sprachen button').forEach(b => b.onclick = () => { if (b.dataset.l !== L) sprache(b.dataset.l); });
+window.addEventListener('hashchange', () => { const h = location.hash.replace('#', ''); if ((h === 'de' || h === 'en') && h !== L) sprache(h); });
+document.addEventListener('keydown', ev => {
+  if (ev.target.closest && ev.target.closest('input,textarea')) return;
+  if (ev.key === 'Escape' && Z.wahl) schliessen();
+  else if (Z.wahl && ev.key === 'ArrowRight') blaettern(1);
+  else if (Z.wahl && ev.key === 'ArrowLeft') blaettern(-1);
+});
+let breiteAlt = 0;
+new ResizeObserver(() => { const w = document.getElementById('pyr2d').clientWidth; if (Math.abs(w - breiteAlt) > 4) { breiteAlt = w; diagramm(); } }).observe(document.getElementById('pyr2d'));
+document.getElementById('z-rein').onclick = () => R.zoom && R.zoom(0.72);
+document.getElementById('z-raus').onclick = () => R.zoom && R.zoom(1.38);
+document.getElementById('z-ganz').onclick = () => fokus(0);
+
+alles();
+
+/* ---------- 3D ---------- */
+function ohne3D(){ document.getElementById('buehne').classList.add('ohne3d'); }
+
+async function starte3D(){
+  let THREE, OrbitControls;
+  try {
+    THREE = await import('three');
+    ({OrbitControls} = await import('three/addons/controls/OrbitControls.js'));
+  } catch (e) { ohne3D(); return; }
+  const buehne = document.getElementById('buehne');
+  const canvas = document.getElementById('szene');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias: true}); }
+  catch (e) { ohne3D(); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  const reduziert = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 1.6;
+  controls.maxDistance = 46;
+  controls.maxPolarAngle = 1.48;
+  controls.target.set(0, 2.3, 0);
+  controls.autoRotate = !reduziert;
+  controls.autoRotateSpeed = 0.55;
+
+  // Boden und Sockel
+  const boden = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshBasicMaterial());
+  boden.rotation.x = -Math.PI / 2; boden.position.y = -0.06;
+  scene.add(boden);
+  const sockel = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.08, 6.5), new THREE.MeshBasicMaterial());
+  sockel.position.y = -0.04;
+  scene.add(sockel);
+
+  // Ein Wuerfel je Nische. Schattierung je Seite ueber Vertexfarben: oben hell, vorn mittel, seitlich dunkler.
+  const KANTE = 0.94;
+  const geo = new THREE.BoxGeometry(KANTE, KANTE, KANTE);
+  const helligkeit = [0.74, 0.74, 1.0, 0.5, 0.86, 0.86];   // +x, -x, +y, -y, +z, -z
+  const farbenV = [];
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) farbenV.push(helligkeit[f], helligkeit[f], helligkeit[f]);
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(farbenV, 3));
+  const kantenGeo = new THREE.EdgesGeometry(geo);
+  const TEX = innerWidth < 700 ? 256 : 384;
+
+  const bloecke = [];
+  const zaehler = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0};
+  for (const n of N) {
+    const k = n.e - 1, g = GROESSE[n.e], i = zaehler[n.e]++;
+    const x = (i % g) - (g - 1) / 2, z = Math.floor(i / g) - (g - 1) / 2, y0 = k + 0.5;
+    const c = document.createElement('canvas'); c.width = c.height = TEX;
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const mat = new THREE.MeshBasicMaterial({map: tex, vertexColors: true, transparent: true});
+    const mesh = new THREE.Mesh(geo, mat);
+    const kmat = new THREE.LineBasicMaterial({transparent: true});
+    const kanten = new THREE.LineSegments(kantenGeo, kmat);
+    mesh.add(kanten);
+    mesh.position.set(x, y0, z);
+    mesh.userData.id = n.id;
+    scene.add(mesh);
+    const b = {n, mesh, mat, kmat, canvas: c, tex, x, z, y0, y: y0, yZ: y0, op: 1, opZ: 1, start: 0};
+    bloecke.push(b);
+  }
+  const NACH_BLOCK = new Map(bloecke.map(b => [b.n.id, b]));
+
+  // Rahmen fuer Zeigen und Auswahl: groessere Wuerfel, nur die Rueckseiten, ergeben einen Saum.
+  const rahmen = (groesse) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(groesse, groesse, groesse),
+      new THREE.MeshBasicMaterial({side: THREE.BackSide, transparent: true, opacity: 0.95, depthWrite: false}));
+    m.visible = false; scene.add(m); return m;
+  };
+  const zeigRahmen = rahmen(1.03), wahlRahmen = rahmen(1.05);
+
+  let pal = {};
+  function palette(){
+    pal = {bg: css('--buehne'), boden: css('--buehne-2'), kante: css('--kante'), wahl: css('--wahl'), ink: css('--ink'), muted: css('--muted')};
+    for (const s of STUFEN) { pal['r' + s] = css('--r' + s); pal['t' + s] = css('--rt' + s); }
+    renderer.setClearColor(pal.bg);
+    scene.fog = new THREE.Fog(pal.bg, 34, 80);
+    boden.material.color.set(pal.boden);
+    sockel.material.color.set(pal.kante);
+    sockel.material.transparent = true; sockel.material.opacity = 0.35;
+    zeigRahmen.material.color.set(pal.ink);
+    wahlRahmen.material.color.set(pal.wahl);
+  }
+
+  // Beschriftung: Name in der Mitte, darunter vier Striche fuer die Reife (gefuellt = erreicht).
+  function umbruch(ctx, text, max){
+    const teile = [];
+    text.split(' ').forEach((w, wi) => {
+      const st = w.split(/(?<=-)/);
+      st.forEach((t, ti) => teile.push({t, sep: (ti === 0 && wi > 0) ? ' ' : ''}));
+    });
+    const zeilen = []; let z = '';
+    for (const {t, sep} of teile) {
+      const kand = z ? z + sep + t : t;
+      if (!z || ctx.measureText(kand).width <= max) z = kand;
+      else { zeilen.push(z); z = t; }
+    }
+    if (z) zeilen.push(z);
+    return zeilen;
+  }
+  function zeichne(b){
+    const c = b.canvas, ctx = c.getContext('2d'), S = c.width, s = b.n.s;
+    ctx.clearRect(0, 0, S, S);
+    ctx.fillStyle = pal['r' + s]; ctx.fillRect(0, 0, S, S);
+    const tf = pal['t' + s], max = S * 0.84;
+    let fs = S * 0.16, zeilen;
+    for (;;) {
+      ctx.font = `600 ${fs}px Archivo, "Helvetica Neue", Arial, sans-serif`;
+      zeilen = umbruch(ctx, nm(b.n), max);
+      const passt = zeilen.length <= 4 && zeilen.every(z => ctx.measureText(z).width <= max);
+      if (passt || fs < S * 0.06) break;
+      fs *= 0.92;
+    }
+    const lh = fs * 1.1, mitte = S * 0.44;
+    ctx.fillStyle = tf; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    zeilen.forEach((z, i) => ctx.fillText(z, S / 2, mitte + (i - (zeilen.length - 1) / 2) * lh));
+    const p = S * 0.05, gp = S * 0.028, w = 4 * p + 3 * gp, x0 = (S - w) / 2, y0 = S * 0.82, ph = p * 1.7;
+    ctx.lineWidth = Math.max(1.5, S * 0.008); ctx.strokeStyle = tf;
+    for (let i = 0; i < 4; i++) {
+      const xx = x0 + i * (p + gp);
+      if (i < s) ctx.fillRect(xx, y0, p, ph); else ctx.strokeRect(xx + ctx.lineWidth / 2, y0 + ctx.lineWidth / 2, p - ctx.lineWidth, ph - ctx.lineWidth);
+    }
+    b.tex.needsUpdate = true;
+  }
+  function beschriften(){ palette(); bloecke.forEach(b => { zeichne(b); b.kmat.color.set(b.n.s === 1 ? pal.muted : pal.kante); }); }
+  R.beschriften = beschriften;
+  palette();
+  try { await Promise.race([document.fonts.load('600 40px Archivo'), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+  beschriften();
+
+  // Ziele je Block aus dem Zustand: Ebenen ueber dem Fokus heben ab und verschwinden, gefilterte Stufen werden blass.
+  function ziele(){
+    for (const b of bloecke) {
+      const weg = Z.fokus > 0 && b.n.e > Z.fokus;
+      const gewaehlt = Z.wahl === b.n.id;
+      b.yZ = b.y0 + (weg ? 6 + (b.n.e - Z.fokus) : 0) + (gewaehlt ? 0.12 : 0);
+      b.opZ = weg ? 0 : (aktiv(b.n.s) ? 1 : 0.14);
+    }
+  }
+  function anwenden(b){
+    const basis = b.n.s === 1 ? 0.5 : 1;
+    const o = b.op * basis;
+    b.mesh.position.y = b.y;
+    b.mesh.visible = b.op > 0.01;
+    b.mat.opacity = o;
+    b.mat.depthWrite = o > 0.6;
+    b.kmat.opacity = (b.n.s === 1 ? 0.9 : 0.45) * b.op;
+  }
+
+  // Kamera
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function passAbstand(r){
+    const v = camera.fov * Math.PI / 180;
+    const h = 2 * Math.atan(Math.tan(v / 2) * camera.aspect);
+    return r / Math.sin(Math.min(v, h) / 2);
+  }
+  function azimut(){ const d = camera.position.clone().sub(controls.target); return Math.atan2(d.x, d.z); }
+  function kugel(ziel, abstand, polar, az){
+    return ziel.clone().add(V(abstand * Math.sin(polar) * Math.sin(az), abstand * Math.cos(polar), abstand * Math.sin(polar) * Math.cos(az)));
+  }
+  function ansicht(art, wert, az){
+    az = az == null ? azimut() : az;
+    if (art === 'ebene') {
+      const k = wert - 1, g = GROESSE[wert];
+      const ziel = V(0, k + 0.6, 0);
+      return {ziel, pos: kugel(ziel, passAbstand(g * 0.78 + 0.6), 0.86, az)};
+    }
+    if (art === 'block') {
+      const b = NACH_BLOCK.get(wert);
+      const ziel = V(b.x, b.y0 + 0.5, b.z);
+      return {ziel, pos: kugel(ziel, passAbstand(eng.matches ? 2.1 : 2.5), 0.86, az)};
+    }
+    const ziel = V(0, 2.4, 0);
+    return {ziel, pos: kugel(ziel, passAbstand(4.9), 1.1, az)};
+  }
+  let flug = null;
+  function fliege(a){
+    flug = {p0: camera.position.clone(), t0: controls.target.clone(), p1: a.pos, t1: a.ziel, s: performance.now(), d: reduziert ? 1 : 950};
+  }
+  controls.addEventListener('start', () => { flug = null; controls.autoRotate = false; buehne.classList.add('bewegt'); });
+
+  R.fokus = e => {
+    controls.autoRotate = false;
+    ziele();
+    fliege(e > 0 ? ansicht('ebene', e) : ansicht('ganz'));
+    wahlRahmen.visible = false;
+  };
+  R.waehle = id => {
+    ziele();
+    if (id) { controls.autoRotate = false; fliege(ansicht('block', id)); }
+  };
+  R.filter = () => ziele();
+  R.zoom = f => {
+    controls.autoRotate = false;
+    const d = camera.position.clone().sub(controls.target).multiplyScalar(f);
+    const l = Math.min(controls.maxDistance, Math.max(controls.minDistance, d.length()));
+    d.setLength(l);
+    fliege({ziel: controls.target.clone(), pos: controls.target.clone().add(d)});
+  };
+
+  // Groesse
+  // Ist eine Karte offen, rueckt das Bild zur Seite (Desktop) oder nach oben (Telefon), damit der Block frei liegt.
+  const versatz = {x: 0, y: 0};
+  function versatzZiel(){
+    const w = buehne.clientWidth, h = buehne.clientHeight;
+    if (!Z.wahl) return {x: 0, y: 0};
+    return eng.matches ? {x: 0, y: Math.round(h * 0.23)} : {x: w > 760 ? 176 : 0, y: 0};
+  }
+  function ausschnitt(){
+    const w = buehne.clientWidth, h = buehne.clientHeight;
+    camera.setViewOffset(w, h, versatz.x, versatz.y, w, h);
+  }
+  function groesse(){
+    const w = buehne.clientWidth, h = buehne.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    ausschnitt();
+  }
+  new ResizeObserver(groesse).observe(buehne);
+  groesse();
+
+  // Start: Bloecke fallen Ebene fuer Ebene ein, die Kamera kommt aus der Ferne.
+  ziele();
+  const t0 = performance.now();
+  const startAnsicht = ansicht('ganz', null, Math.PI / 4);
+  if (reduziert) {
+    camera.position.copy(startAnsicht.pos); controls.target.copy(startAnsicht.ziel);
+  } else {
+    for (const b of bloecke) { b.y = b.y0 + 9 + b.n.e * 1.2; b.op = 0; b.start = t0 + 120 + (b.n.e - 1) * 260 + Math.random() * 320; }
+    const fern = ansicht('ganz', null, Math.PI / 4 - 0.6);
+    camera.position.copy(fern.ziel.clone().add(fern.pos.clone().sub(fern.ziel).multiplyScalar(1.45)));
+    controls.target.copy(fern.ziel);
+    flug = {p0: camera.position.clone(), t0: controls.target.clone(), p1: startAnsicht.pos, t1: startAnsicht.ziel, s: t0 + 200, d: 2200};
+  }
+  bloecke.forEach(anwenden);
+  controls.update();
+
+  // Zeigen und Klicken
+  const ray = new THREE.Raycaster(), maus = new THREE.Vector2();
+  const tipp = document.getElementById('tipp');
+  function treffer(ev){
+    const r = canvas.getBoundingClientRect();
+    maus.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(maus, camera);
+    const kandidaten = bloecke.filter(b => b.mesh.visible && b.op > 0.5 && aktiv(b.n.s)).map(b => b.mesh);
+    const h = ray.intersectObjects(kandidaten, false)[0];
+    return h ? NACH_BLOCK.get(h.object.userData.id) : null;
+  }
+  let gezeigt = null;
+  canvas.addEventListener('pointermove', ev => {
+    if (ev.pointerType !== 'mouse' || ev.buttons) { tipp.style.display = 'none'; gezeigt = null; return; }
+    const b = treffer(ev);
+    gezeigt = b;
+    canvas.classList.toggle('zeigt', !!b);
+    if (!b) { tipp.style.display = 'none'; return; }
+    tipp.innerHTML = `<b>${esc(nm(b.n))}</b><span class="tipp-k"><span class="sw s${b.n.s}"></span>${pips(b.n.s)}${esc(T('s' + b.n.s))} · ${esc(T('ebene'))} ${b.n.e}</span>`;
+    tipp.style.display = 'block';
+    const r = buehne.getBoundingClientRect();
+    let lx = ev.clientX - r.left + 14, ly = ev.clientY - r.top + 14;
+    if (lx + tipp.offsetWidth > r.width - 8) lx = ev.clientX - r.left - tipp.offsetWidth - 14;
+    if (ly + tipp.offsetHeight > r.height - 8) ly = ev.clientY - r.top - tipp.offsetHeight - 14;
+    tipp.style.left = lx + 'px'; tipp.style.top = ly + 'px';
+  });
+  canvas.addEventListener('pointerleave', () => { tipp.style.display = 'none'; gezeigt = null; canvas.classList.remove('zeigt'); });
+  let unten = null, finger = 0;
+  canvas.addEventListener('pointerdown', ev => { finger++; unten = finger === 1 ? {x: ev.clientX, y: ev.clientY, t: performance.now()} : null; });
+  const hoch = ev => {
+    finger = Math.max(0, finger - 1);
+    if (!unten) return;
+    const weit = Math.hypot(ev.clientX - unten.x, ev.clientY - unten.y), lang = performance.now() - unten.t;
+    unten = null;
+    if (weit > 7 || lang > 700) return;
+    const b = treffer(ev);
+    if (b) waehle(b.n.id);
+  };
+  canvas.addEventListener('pointerup', hoch);
+  canvas.addEventListener('pointercancel', () => { finger = Math.max(0, finger - 1); unten = null; });
+
+  // Thema wechselt mit dem System
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { beschriften(); diagramm(); });
+
+  // Schleife
+  const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  let zuletzt = performance.now();
+  function bild(jetzt){
+    const dt = Math.min(0.05, (jetzt - zuletzt) / 1000); zuletzt = jetzt;
+    const rate = reduziert ? 1 : 1 - Math.exp(-dt * 7);
+    for (const b of bloecke) {
+      if (jetzt < b.start) continue;
+      if (Math.abs(b.y - b.yZ) > 0.0005 || Math.abs(b.op - b.opZ) > 0.002) {
+        b.y += (b.yZ - b.y) * rate; b.op += (b.opZ - b.op) * rate;
+        if (Math.abs(b.y - b.yZ) < 0.0005) b.y = b.yZ;
+        if (Math.abs(b.op - b.opZ) < 0.002) b.op = b.opZ;
+        anwenden(b);
+      }
+    }
+    if (flug && jetzt >= flug.s) {
+      const u = Math.min(1, (jetzt - flug.s) / flug.d), e = ease(u);
+      camera.position.lerpVectors(flug.p0, flug.p1, e);
+      controls.target.lerpVectors(flug.t0, flug.t1, e);
+      if (u >= 1) flug = null;
+    }
+    const vz = versatzZiel();
+    if (Math.abs(vz.x - versatz.x) > 0.5 || Math.abs(vz.y - versatz.y) > 0.5) {
+      versatz.x += (vz.x - versatz.x) * rate; versatz.y += (vz.y - versatz.y) * rate;
+      if (Math.abs(vz.x - versatz.x) <= 0.5 && Math.abs(vz.y - versatz.y) <= 0.5) { versatz.x = vz.x; versatz.y = vz.y; }
+      ausschnitt();
+    }
+    controls.update();
+    const g = gezeigt && gezeigt.mesh.visible ? gezeigt : null;
+    zeigRahmen.visible = !!g && (!Z.wahl || g.n.id !== Z.wahl);
+    if (g) zeigRahmen.position.copy(g.mesh.position);
+    const w = Z.wahl && NACH_BLOCK.get(Z.wahl);
+    wahlRahmen.visible = !!w && w.mesh.visible;
+    if (w) wahlRahmen.position.copy(w.mesh.position);
+    renderer.render(scene, camera);
+    requestAnimationFrame(bild);
+  }
+  requestAnimationFrame(bild);
+  window.__roboter3d = {bloecke: bloecke.length, kamera: camera, steuerung: controls};
+}
+starte3D();
+</script>
+</body>
+</html>
