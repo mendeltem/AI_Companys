@@ -186,6 +186,25 @@ Quartalszahlen von der Hauptseite. Daten in `speicher_analysen/daten/`
 
 ---
 
+## Vierte Seite: Was Roboter können
+
+`roboter.html` zeigt 91 Arbeitsnischen als 3D-Stufenpyramide (36, 25, 16, 9, 4
+und 1 Block). Unten liegen enge Aufgaben in festen Umgebungen, darüber
+wechselnde Objekte, offene Orte, Feinmotorik, ganze Berufe und an der Spitze
+allgemeine Arbeit. Die Farbe zeigt die Reife: Regelbetrieb, Pilot, Forschung,
+noch nicht. Drehen, zoomen, eine Ebene anheben oder einen Block anklicken; die
+Liste darunter enthält alle Nischen mit Beispielen. Zweisprachig
+(`roboter.html#en`). Die Einstufung ist eine eigene Einschätzung, Stand
+Dezember 2026.
+
+**➜ [Zur Roboter-Seite](https://mendeltem.github.io/AI_Companys/roboter.html)**
+
+Daten in `speicher_analysen/daten/roboter_nischen.csv`, neu bauen mit
+
+    python werkzeuge/roboter_seite.py
+
+---
+
 ## Zweiter Bericht: KI-Chips 2026
 
 `ki-chips-2026.html` — Lagebericht zu KI-Beschleunigern, Technik und
