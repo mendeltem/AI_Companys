@@ -3,8 +3,8 @@
 This file is the update log for the automated nightly maintenance of this site. It is not linked from the page and,
 because it sits in a folder that starts with an underscore, GitHub Pages (Jekyll) does not publish it.
 
-- Last nightly check: 2026-12-06
-- Last change to the page: 2026-12-06
+- Last nightly check: 2026-12-08
+- Last change to the page: 2026-12-08
 - Sections checked in the last run: NVDA assessment: Meldungen
 
 ## What this page covers
@@ -38,13 +38,13 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 | CRDO | updated (figures only) | 2026-12-06 | 2026-10-31 | 2027-03-03 | new quarter 2026-10-31; assessment held: numbers not in data ['63,9'] |
 | CRM | updated (figures only) | 2026-12-06 | 2026-10-31 | 2027-03-04 | new quarter 2026-10-31; assessment draft waits for review: Neues Quartal (Umsatzwachstum 13 statt 11 Prozent, operative  |
 | CRWV | already current | 2026-12-06 | 2026-09-30 | 2027-02-11 | no new quarter in the primary sources yet |
-| DELL | already current | 2026-12-06 | 2026-07-31 | 2026-12-08 | no new quarter in the primary sources yet |
+| DELL | already current | 2026-12-08 | 2026-07-31 | 2026-12-08 | no new quarter in the primary sources yet |
 | DUOL | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | GEV | already current | 2026-12-06 | 2026-09-30 | 2027-01-27 | no new quarter in the primary sources yet |
 | GFS | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | GOOGL | already current | 2026-12-06 | 2026-09-30 | 2027-01-28 | no new quarter in the primary sources yet |
 | HONHAI | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
-| HPE | already current | 2026-12-06 | 2026-07-31 | 2026-12-03 | no new quarter in the primary sources yet |
+| HPE | already current | 2026-12-08 | 2026-07-31 | 2026-12-03 | no new quarter in the primary sources yet |
 | HSAI | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
 | INTC | already current | 2026-12-06 | 2026-09-26 | 2027-01-29 | no new quarter in the primary sources yet |
 | INTU | updated (figures only) | 2026-12-06 | 2026-10-31 | 2027-02-18 | new quarter 2026-10-31; assessment draft waits for review: Neuer Kurs 276,65 vom 2026-12-04; KGV 15,8 (Vierquartale) und |
@@ -69,12 +69,12 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 | OUST | already current | 2026-12-06 | 2026-09-30 | 2027-02-02 | no new quarter in the primary sources yet |
 | PLTR | already current | 2026-12-06 | 2026-09-30 | 2027-02-02 | no new quarter in the primary sources yet |
 | QCOM | already current | 2026-12-06 | 2026-09-27 | 2027-02-03 | no new quarter in the primary sources yet |
-| ROBOSENSE | already current | 2026-12-06 | 2026-06-30 | 2026-11-13 | no new quarter in the primary sources yet |
+| ROBOSENSE | already current | 2026-12-08 | 2026-06-30 | 2026-11-13 | no new quarter in the primary sources yet |
 | RXRX | already current | 2026-12-06 | 2026-09-30 | 2027-02-01 | no new quarter in the primary sources yet |
 | SAMSUNG | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
 | SDGR | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | SKHYNIX | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
-| SLP | already current | 2026-12-06 | 2026-05-31 | 2026-10-08 | no new quarter in the primary sources yet |
+| SLP | already current | 2026-12-08 | 2026-05-31 | 2026-10-08 | no new quarter in the primary sources yet |
 | SMCI | already current | 2026-12-06 | 2026-09-30 | 2027-02-05 | no new quarter in the primary sources yet |
 | SNDK | already current | 2026-12-06 | 2026-10-02 | 2027-01-29 | no new quarter in the primary sources yet |
 | SONY | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
@@ -91,6 +91,8 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 - 2026-12-06 [AMBA: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/AMBA) ()
 - 2026-12-06 [CRM: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/CRM) ()
 - 2026-12-06 [INTU: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/INTU) ()
+- 2026-12-07 [American Manufacturing Needs You, NVIDIA’s Suppliers Say](https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/) (Nvidia-Blog)
+- 2026-12-07 [NVIDIA Open Models Invite Researchers to Break Ground Across Fields](https://blogs.nvidia.com/blog/neurips-open-models-research/) (Nvidia-Blog)
 
 ## Open items: candidate news not yet added
 
@@ -123,8 +125,8 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 
 <!-- state-json
 {
- "last_run": "2026-12-06",
- "last_update": "2026-12-06",
+ "last_run": "2026-12-08",
+ "last_update": "2026-12-08",
  "sections_checked": [
   "NVDA assessment: Meldungen"
  ],
@@ -158,6 +160,18 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "title": "INTU: updated (figures only)",
    "url": "https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/INTU",
    "feed": ""
+  },
+  {
+   "date": "2026-12-07",
+   "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+   "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+   "feed": "Nvidia-Blog"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+   "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+   "feed": "Nvidia-Blog"
   }
  ],
  "candidates": [],
@@ -331,7 +345,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "updated (figures only)"
   },
   "DELL": {
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "latest_quarter": "2026-07-31",
    "next_report": "2026-12-08",
    "note": "no new quarter in the primary sources yet",
@@ -464,7 +478,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "ROBOSENSE": {
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "latest_quarter": "2026-06-30",
    "next_report": "2026-11-13",
    "note": "no new quarter in the primary sources yet",
@@ -548,7 +562,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "SLP": {
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "latest_quarter": "2026-05-31",
    "next_report": "2026-10-08",
    "note": "no new quarter in the primary sources yet",
@@ -618,7 +632,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "HPE": {
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "latest_quarter": "2026-07-31",
    "next_report": "2026-12-03",
    "note": "no new quarter in the primary sources yet",
