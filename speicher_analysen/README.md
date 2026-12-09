@@ -81,6 +81,7 @@ Kurz:
 | 16_ergebnis_modelle | Rückwärtsrechnung des OP-Zuwachses (USD-Umsatz, Wechselkurs, Kosten); drei Modelle für das operative Ergebnis (Micron-Brücke, Samsung-Vorabzahl, gleicher Zuwachs) gegen Konsens und naive Vorhersage; Nettoergebnis mit Kioxia-, Währungs- und Restbaustein; FCF über Forderungen, Steuerkalender und Investitionen; Vorhersage Q4 2026. Nach neuen Zahlen 15 und 16 neu laufen lassen |
 | 17_cloud_vergleich | Cloud-Umsatz, Wachstum, Segmentergebnis je Quartal; Konzern-Capex gegen operativen Cashflow; Summe der Investitionen je Quartal. Alibaba mit 6,66 CNY je USD |
 | 18_cloud_seite | schreibt `cloud.json` im Repository für den Reiter „Cloud“ (Wachstum, Umsatz, Investitionen, Gewinntabellen); `werkzeuge/cloud.py` trägt ihn auf die Seite |
+| 19_austausch_hbm | Ergänzung zu 13 und T4: HBM je kW von A100 bis Rubin; Neukauf je getauschtem MW; Nachfrage je Jahr als Bestand · (g + 1/L) für Nutzungsdauern 4 bis 6 Jahre |
 
 ## Rechnen
 
