@@ -47,3 +47,41 @@ print()
 print("Lesart: Fuer die Bits reicht schon eine kleine Zahl, die Wafer brauchen zweistellig.")
 print("Die Waferzufuhr waechst nicht beliebig (ASML sieht 2027/28 eine Bestueckungsluecke);")
 print("wo sie liegt, ist offen (Wiki dram-wafer-capacity-by-fab).")
+print()
+print()
+# HBM4-Aufschlag in drei Varianten (2026-12-09). r = Wafer je Bit gegen Standard-DRAM.
+#   A TrendForce: r wie in den gemeldeten Anteilen (implizit, siehe 03)
+#   B relativ:    TrendForce-r 2026, fuer 2027 mit Microns Mixverhaeltnis w27 / w26 hochskaliert (s27_mix oben)
+#   C absolut:    Microns 3:1 (HBM3E) und 4:1 (HBM4) in beiden Jahren beim Wort genommen
+# Dichte und Waferkapazitaet sind die Setzungen aus T2 (Nachfrage gegen Dichte), nicht geprueft.
+dichte = 0.15
+kap = 0.08
+r27 = s27 * (1 - b27) / (b27 * (1 - s27))
+s26_abs = b26 * w26 / (b26 * w26 + (1 - b26))
+s27_abs = b27 * w27 / (b27 * w27 + (1 - b27))
+varianten = [
+    ("A TrendForce", r26, r27, s26, s27),
+    ("B relativ", r26, r27_mix, s26, s27_mix),
+    ("C absolut", w26, w27, s26_abs, s27_abs),
+]
+print("HBM4-AUFSCHLAG: WAFER")
+print("Variante      | r 2026 | r 2027 | HBM-Wafer 2026 -> 2027 | Schwelle konv. Wafer | konv. Wafer bei +8 % | bei +11,4 %")
+for name, ra, rb, sa, sb in varianten:
+    schwelle = (1 - sa) / (1 - sb) - 1
+    k8 = (1 + kap) * (1 - sb) / (1 - sa) - 1
+    k11 = (1 + g_stern) * (1 - sb) / (1 - sa) - 1
+    print(f"  {name:<12}| {ra:5.2f}  | {rb:5.2f}  | {sa:5.1%} -> {sb:5.1%}         | {schwelle:6.1%}               | {k8:+6.1%}               | {k11:+6.1%}")
+print()
+print("HBM4-AUFSCHLAG: BITNACHFRAGE GEGEN DICHTE (Dichte +15 % je Jahr)")
+print("  DRAM bleibt knapp, solange die Bitnachfrage schneller waechst als die Grenze.")
+print("Variante      | Mischfaktor 2026 -> 2027 | Waferbedarf durch HBM | Grenze bei Kapazitaet +8 % | bei +11,4 %")
+for name, ra, rb, sa, sb in varianten:
+    m26 = b26 * ra + (1 - b26)
+    m27 = b27 * rb + (1 - b27)
+    zuwachs = m27 / m26
+    G8 = (1 + kap) * (1 + dichte) / zuwachs - 1
+    G11 = (1 + g_stern) * (1 + dichte) / zuwachs - 1
+    print(f"  {name:<12}| {m26:5.3f} -> {m27:5.3f}            | {zuwachs - 1:+6.1%}                | {G8:6.1%}                     | {G11:6.1%}")
+print()
+print(f"Setzung Bitnachfrage: {par['bitwachstum_dram_setzung']:.0%} je Jahr, also in allen drei Varianten ueber der Grenze.")
+print("Was traegt: tausch_hbm4 (Micron, obere Marke, 1b ueber 2) und hbm4_mix_2027 (Herkunft offen).")

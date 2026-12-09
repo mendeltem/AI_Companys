@@ -20,3 +20,20 @@ Bitwachstum G | konv. Bits 2027 | HBM-Bits 2027
 Lesart: Fuer die Bits reicht schon eine kleine Zahl, die Wafer brauchen zweistellig.
 Die Waferzufuhr waechst nicht beliebig (ASML sieht 2027/28 eine Bestueckungsluecke);
 wo sie liegt, ist offen (Wiki dram-wafer-capacity-by-fab).
+
+
+HBM4-AUFSCHLAG: WAFER
+Variante      | r 2026 | r 2027 | HBM-Wafer 2026 -> 2027 | Schwelle konv. Wafer | konv. Wafer bei +8 % | bei +11,4 %
+  A TrendForce|  2.85  |  2.87  | 22.0% -> 30.0%         |  11.4%               |  -3.1%               |  +0.0%
+  B relativ   |  2.85  |  3.08  | 22.0% -> 31.5%         |  13.9%               |  -5.2%               |  -2.2%
+  C absolut   |  3.33  |  3.60  | 24.8% -> 35.0%         |  15.7%               |  -6.6%               |  -3.7%
+
+HBM4-AUFSCHLAG: BITNACHFRAGE GEGEN DICHTE (Dichte +15 % je Jahr)
+  DRAM bleibt knapp, solange die Bitnachfrage schneller waechst als die Grenze.
+Variante      | Mischfaktor 2026 -> 2027 | Waferbedarf durch HBM | Grenze bei Kapazitaet +8 % | bei +11,4 %
+  A TrendForce| 1.167 -> 1.243            |  +6.5%                |  16.6%                     |  20.3%
+  B relativ   | 1.167 -> 1.271            |  +8.9%                |  14.0%                     |  17.6%
+  C absolut   | 1.210 -> 1.338            | +10.6%                |  12.3%                     |  15.9%
+
+Setzung Bitnachfrage: 20% je Jahr, also in allen drei Varianten ueber der Grenze.
+Was traegt: tausch_hbm4 (Micron, obere Marke, 1b ueber 2) und hbm4_mix_2027 (Herkunft offen).

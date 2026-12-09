@@ -1,6 +1,6 @@
 # T2 Der Engpass liegt beim Angebot, nicht bei der Nachfrage
 
-Stand 2026-11-21, ergänzt 2026-12-02 · These Mendel · Status: **vorschlag** · Wiki: [no-standard-cycle-without-absorption-check](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/memory_supply/rules/no-standard-cycle-without-absorption-check.md), [demand-is-not-earnings](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/ai_demand_drivers/rules/demand-is-not-earnings.md)
+Stand 2026-11-21, ergänzt 2026-12-02 und 2026-12-09 · These Mendel · Status: **vorschlag** · Wiki: [no-standard-cycle-without-absorption-check](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/memory_supply/rules/no-standard-cycle-without-absorption-check.md), [demand-is-not-earnings](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/ai_demand_drivers/rules/demand-is-not-earnings.md)
 
 ## Aussage
 
@@ -30,6 +30,28 @@ These Mendel: Die Nachfrage wächst schneller als die Dichte.
     Mischfaktor = b · r + (1 − b)   (b HBM-Bitanteil, r Wafer je Bit gegen Standard-DRAM)
 
 Mischfaktor nach TrendForce: 0,09 × 2,85 + 0,91 = 1,167 (2026), 0,13 × 2,87 + 0,87 = 1,243 (2027), also +6,6 % Wafer allein durch HBM. Mit den Setzungen Dichte +15 % und Waferkapazität +8 % im Jahr bleibt DRAM knapp, solange die Bitnachfrage um mehr als **16,5 %** im Jahr wächst ((1 + g) / 1,15 × 1,066 = 1,08). Wächst die Waferkapazität um 11,4 % (Schwelle aus Rechnung 02), liegt die Grenze bei etwa **20 %**. Dichte und Waferwachstum sind Setzungen, nicht geprüft.
+
+## HBM4-Aufschlag (Stand 2026-12-09)
+
+Frage Mendel: HBM4 frisst deutlich mehr Wafer. Hält dadurch der Engpass bei Standard-DRAM (DDR5, LPDDR) länger?
+
+Der Engpass bei Standard-DRAM besteht schon (DDR5 steigt seit Okt 2025, siehe T1; Vertragspreise Q4 2026 +10 bis 15 %, oben). Die Frage ist, wie stark HBM4 ihn verlängert. Das hängt am Tauschverhältnis r (Wafer je Bit gegen Standard-DRAM). Rechnung [ergebnisse/02](../ergebnisse/02_schwelle_standard_dram.txt), drei Varianten:
+
+- **A TrendForce:** r wie in den gemeldeten Anteilen, 2,85 (2026) und 2,87 (2027).
+- **B relativ:** TrendForce 2026, für 2027 mit Microns Mixverhältnis hochskaliert (HBM4-Mix 33 % auf 60 %).
+- **C absolut:** Microns 3:1 (HBM3E) und 4:1 (HBM4) in beiden Jahren beim Wort genommen.
+
+| Variante | r 2026 → 2027 | HBM-Wafer 2026 → 2027 | Schwelle, ab der konv. DRAM seine Wafer behält | konv. Wafer bei +8 % Kapazität | Bitnachfrage-Grenze bei +8 % / +11,4 % |
+|---|---|---|---|---|---|
+| A TrendForce | 2,85 → 2,87 | 22,0 → 30,0 % | 11,4 % | −3,1 % | 16,6 / 20,3 % |
+| B relativ | 2,85 → 3,08 | 22,0 → 31,5 % | 13,9 % | −5,2 % | 14,0 / 17,6 % |
+| C absolut | 3,33 → 3,60 | 24,8 → 35,0 % | 15,7 % | −6,6 % | 12,3 / 15,9 % |
+
+Bitnachfrage-Grenze: DRAM bleibt knapp, solange die Bitnachfrage schneller wächst (Dichte +15 % je Jahr, Setzung).
+
+Lesart: Je teurer HBM4 an Wafern, desto weniger bleibt für Standard-DRAM, und desto niedriger liegt die Nachfrage, die für Knappheit reicht. HBM wird zuerst beliefert, weil die Mengen vorab vertraglich gebunden sind. Mit der Setzung von 20 % Bitwachstum bleibt DRAM in allen drei Varianten knapp. Kippt, wenn die Bitnachfrage unter die Grenze fällt oder die Waferkapazität deutlich schneller wächst als 11,4 %.
+
+Was trägt: `tausch_hbm4` (Micron, obere Marke, 1b über 2) und `hbm4_mix_2027` (Herkunft offen, siehe pruefungen/p2). Stimmen beide nicht, gilt Variante A.
 
 ## Wer im Gefangenendilemma gewinnt (Stand 2026-12-02)
 
