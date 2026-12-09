@@ -617,16 +617,16 @@
    "rhythmus": "unregelmäßig",
    "naechster_termin": "",
    "termin_art": "unregelmäßig",
-   "quelle": "Modellkarten; Papers",
+   "quelle": "Konfigurationen der Hersteller (GitHub) und der transformers-Bibliothek",
    "tier": "1a / 2",
-   "link": "https://huggingface.co/models",
+   "link": "https://github.com/huggingface/transformers/tree/main/src/transformers/models",
    "zeigt": "Inferenz-Speicher = Kopien × Gewichte + Sitzungen × Kontext × KV je Token; sinkt der KV-Cache je Token schneller als Sitzungen × Kontext wachsen, fällt der Speicher je Nutzung",
    "schwelle": "Kontext × KV je Token sinkt bei den führenden offenen Modellen gegen das Vorjahr",
    "schwelle_art": "setzung",
    "bezug": "T5",
-   "letzter_wert": "Bauart Llama 70B 320 KB je Token (40 GB bei 128k Kontext, Gewichte 140 GB); DeepSeek-V3 mit MLA etwa 69 KB je Token",
+   "letzter_wert": "KV je Token (bf16): Llama 3.1 70B 320 KiB; DeepSeek-V3 69 KiB; GLM-5 98 KiB; DeepSeek-V4-Flash 6.4 KiB. Je Sitzung bei vollem Kontext: DeepSeek V3 auf V4 von 8.6 auf 6.4 GiB bei 128k auf 1M Kontext (gefallen); GLM-5 18.9 GiB bei 200k, bei 1M etwa 90 bis 98 GiB (Annahme gleiche Bauart); MiniMax-M2 46.5 GiB bei 196k. Gemischt: bei DeepSeek gekippt, bei GLM nicht; geschlossene Modelle nicht messbar",
    "stand_wert": "2026-12-09",
-   "status": "offen"
+   "status": "achtung"
   },
   {
    "nr": "34",

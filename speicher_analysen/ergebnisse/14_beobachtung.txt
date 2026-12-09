@@ -16,9 +16,9 @@ TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
 
 STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
-  achtung   1  31
+  achtung   2  31 33
   ok        8  1 5 13 17 18 20 28 30
-  offen    36  2 3 4 6 7 8 9 10 11 12 14 15 16 19 21 22 23 24 25 26 27 29 32 33 34 35 36 37 38 39 40 41 42 43 44 45
+  offen    35  2 3 4 6 7 8 9 10 11 12 14 15 16 19 21 22 23 24 25 26 27 29 32 34 35 36 37 38 39 40 41 42 43 44 45
 
 ZUERST ANSEHEN (prio 1)
   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)  (ok)
@@ -121,9 +121,9 @@ SPEICHER_JE_RECHENLEISTUNG
        zuletzt: Rubin 288 GB; Rubin Ultra 1 TB HBM4E angekündigt, gemeldet 192 bis 256 GB (SemiAnalysis; KeyBanc; von Nvidia nicht bestätigt) (2026-12-08)
   [32] CPU-DRAM je GPU im Rack (SOCAMM bei Vera)  (je Generation; Nvidia; Tier 1a)
        kippt: Kippwerte aus T5 [these]  bezug: T5
-  [33] Speicher je Sitzung: Kontextlänge × KV-Cache je Token der führenden Modelle (GQA; MLA; KV in FP8/FP4)  (unregelmäßig; Modellkarten; Papers; Tier 1a / 2)
+  [33] Speicher je Sitzung: Kontextlänge × KV-Cache je Token der führenden Modelle (GQA; MLA; KV in FP8/FP4)  (unregelmäßig; Konfigurationen der Hersteller (GitHub) und der transformers-Bibliothek; Tier 1a / 2)
        kippt: Kontext × KV je Token sinkt bei den führenden offenen Modellen gegen das Vorjahr [setzung]  bezug: T5
-       zuletzt: Bauart Llama 70B 320 KB je Token (40 GB bei 128k Kontext, Gewichte 140 GB); DeepSeek-V3 mit MLA etwa 69 KB je Token (2026-12-09)
+       zuletzt: KV je Token (bf16): Llama 3.1 70B 320 KiB; DeepSeek-V3 69 KiB; GLM-5 98 KiB; DeepSeek-V4-Flash 6.4 KiB. Je Sitzung bei vollem Kontext: DeepSeek V3 auf V4 von 8.6 auf 6.4 GiB bei 128k auf 1M Kontext (gefallen); GLM-5 18.9 GiB bei 200k, bei 1M etwa 90 bis 98 GiB (Annahme gleiche Bauart); MiniMax-M2 46.5 GiB bei 196k. Gemischt: bei DeepSeek gekippt, bei GLM nicht; geschlossene Modelle nicht messbar (2026-12-09)
   [34] Anteil der Inferenz auf SRAM-Chips und GDDR7 (Rubin CPX; Cerebras; Groq)  (unregelmäßig; Meldungen; Tier 2)
        kippt: HBM je GW Rechenzentrum sinkt (Rechnung 13 mit neuen Werten) [setzung]  bezug: T4
   [43] Größe der größten Trainingscluster (GPUs je Cluster)  (unregelmäßig; Firmenmeldungen; Epoch AI; Tier 1a / 2)
