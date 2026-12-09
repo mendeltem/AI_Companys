@@ -1,4 +1,4 @@
-Stand 2026-12-09, 52 Zahlen
+Stand 2026-12-09, 51 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
   2026-12-10 nach Regel  [15] TSMC Monatsumsatz
@@ -18,7 +18,7 @@ STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
   achtung   3  31 33 48
   ok        8  1 5 13 17 18 20 28 30
-  offen    41  2 3 4 6 7 8 9 10 11 12 14 15 16 19 21 22 23 24 25 26 27 29 32 34 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
+  offen    40  2 3 4 6 7 8 9 10 11 12 14 15 16 19 21 22 23 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
 
 ZUERST ANSEHEN (prio 1)
   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)  (ok)
@@ -124,9 +124,6 @@ SPEICHER_JE_RECHENLEISTUNG
   [33] Speicher je Sitzung: Kontextlänge × KV-Cache je Token der führenden Modelle (GQA; MLA; KV in FP8/FP4)  (unregelmäßig; Konfigurationen der Hersteller (GitHub) und der transformers-Bibliothek; Tier 1a / 2)
        kippt: Kontext × KV je Token sinkt bei den führenden offenen Modellen gegen das Vorjahr [setzung]  bezug: T5
        zuletzt: KV je Token (bf16): Llama 3.1 70B 320 KiB; DeepSeek-V3 69 KiB; GLM-5 98 KiB; DeepSeek-V4-Flash 6.4 KiB. Je Sitzung bei vollem Kontext: DeepSeek V3 auf V4 von 8.6 auf 6.4 GiB bei 128k auf 1M Kontext (gefallen); GLM-5 18.9 GiB bei 200k, bei 1M etwa 90 bis 98 GiB (Annahme gleiche Bauart); MiniMax-M2 46.5 GiB bei 196k. Gemischt: bei DeepSeek gekippt, bei GLM nicht; geschlossene Modelle nicht messbar (2026-12-09)
-  [34] Anteil der Inferenz auf SRAM-Chips (Groq 3 LPX bei Nvidia; Cerebras) und wie viel DRAM sie daneben brauchen  (unregelmäßig; Nvidia LPX-Seite; Meldungen; Tier 1b / 2)
-       kippt: DRAM-Wafer je GW Rechenzentrum sinken (HBM-Bits × 2,85 plus DDR-Bits; Rechnung 13 mit neuen Werten) [setzung]  bezug: T4
-       zuletzt: Groq 3 LPX laut Nvidia in Produktion: 128 GB SRAM und 12 TB DDR5 je Rack (rund 1 zu 94); Decode-Co-Prozessor neben Vera Rubin mit HBM; die Rubin-GPUs bauen den KV-Cache. Rubin CPX mit GDDR7 laut Tom's Hardware von der Roadmap genommen (nicht offiziell bestätigt); Neuauflage mit HBM4 nur Gerücht. Anteil an der Inferenz nicht veröffentlicht. (2026-12-09)
   [43] Größe der größten Trainingscluster (GPUs je Cluster)  (unregelmäßig; Firmenmeldungen; Epoch AI; Tier 1a / 2)
        kippt: der größte neu angekündigte Cluster wächst zwölf Monate lang nicht [setzung]  bezug: Nachfrage
   [44] Agenten: gleichzeitige Sitzungen und Laufzeit je Aufgabe  (unregelmäßig; Firmenangaben; OpenRouter (Anteil der Agenten-Apps an den Token); Tier 2)
@@ -176,7 +173,7 @@ GRADUELL
 
 SCHWELLEN NACH HERKUNFT
   these     10
-  setzung   31
+  setzung   30
   hinweis    6
   ereignis   5
 
