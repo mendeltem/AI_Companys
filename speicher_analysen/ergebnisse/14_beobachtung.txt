@@ -1,4 +1,4 @@
-Stand 2026-12-09, 45 Zahlen
+Stand 2026-12-09, 52 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
   2026-12-10 nach Regel  [15] TSMC Monatsumsatz
@@ -16,9 +16,9 @@ TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
 
 STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
-  achtung   2  31 33
+  achtung   3  31 33 48
   ok        8  1 5 13 17 18 20 28 30
-  offen    35  2 3 4 6 7 8 9 10 11 12 14 15 16 19 21 22 23 24 25 26 27 29 32 34 35 36 37 38 39 40 41 42 43 44 45
+  offen    41  2 3 4 6 7 8 9 10 11 12 14 15 16 19 21 22 23 24 25 26 27 29 32 34 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
 
 ZUERST ANSEHEN (prio 1)
   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)  (ok)
@@ -133,6 +133,27 @@ SPEICHER_JE_RECHENLEISTUNG
   [45] Anteil der Inferenz an der Rechenlast (Nvidia und Hyperscaler)  (quartalsweise; Nvidia-Call; Calls der Hyperscaler; Tier 1a)
        kippt: keine feste Schwelle; steigt der Anteil, zählen Zeile 33 und 44 mehr als Zeile 43 [hinweis]  bezug: T5 Nachfrage
 
+ANWENDUNGEN
+  [46] Molekül und Material: Fehler gelernter Kraftfelder gegen die quantenchemische Referenz (Stabilität, Energie, Dynamik)  (laufend (Rangliste); Matbench Discovery (Rangliste gelernter Kraftfelder); Tier 2)
+       kippt: der Fehler der besten Modelle sinkt zwölf Monate lang nicht [setzung]  bezug: Nachfrage
+  [47] Wirkstoff am Protein: Vorhersage der Bindungsstärke, KI gegen physikbasierte Rechnung (FEP)  (alle zwei Jahre (CASP), sonst unregelmäßig; CASP (Ligandenkategorie); Vergleichsstudien; Tier 2)
+       kippt: der Abstand der KI-Modelle zu FEP schrumpft zwölf Monate lang nicht [setzung]  bezug: Nachfrage
+  [48] Zelle: Vorhersage, wie eine Zelle auf eine genetische Störung reagiert (virtuelle Zelle)  (unregelmäßig (Wettbewerb und Studien); Virtual Cell Challenge (Arc Institute); Nature Methods; Tier 2)
+       kippt: Deep-Learning-Modelle schlagen einfache lineare Baselines bis Ende 2027 nicht [setzung]  bezug: Nachfrage
+       zuletzt: Ahlmann-Eltze, Huber, Anders (Nature Methods, doi 10.1038/s41592-025-02772-6): keines von fünf Foundation-Modellen und zwei weiteren Deep-Learning-Modellen schlägt die einfachen Baselines (2025-08-04)
+  [49] Organ und Patient: Behörden akzeptieren Computermodelle und Organmodelle statt Tierversuch  (unregelmäßig; FDA; Tier 1a)
+       kippt: das Programm endet bei monoklonalen Antikörpern, ohne auf weitere Wirkstoffklassen ausgeweitet zu werden [setzung]  bezug: Nachfrage
+       zuletzt: FDA-Fahrplan: Tierversuchspflicht soll zuerst bei monoklonalen Antikörpern sinken, ersetzt durch Computermodelle, Organoide und Organ-Chips; Umsetzung seither nicht geprüft (2025-04-10)
+  [50] Klinik: Erfolgsquote KI-gefundener Wirkstoffe in Phase II gegen den historischen Schnitt  (unregelmäßig (Auswertungen); BCG (Jayatunga et al., Drug Discovery Today 2024); Tier 1a / 2)
+       kippt: die Phase-II-Quote bleibt beim historischen Schnitt von 30 bis 40 %, sobald mehr als 20 Fälle vorliegen [setzung]  bezug: Nachfrage
+       zuletzt: Phase I 21 von 24 (80 bis 90 %); Phase II 4 von 10 (etwa 40 %, wie historisch); bei 10 Fällen noch nicht entscheidbar (2023-12)
+  [51] Materialien und Produkte: Anteil vorhergesagter Materialien, die im Labor entstehen und die vorhergesagte Eigenschaft zeigen  (unregelmäßig; Nature; Chemistry of Materials; Tier 2)
+       kippt: keine feste Schwelle; zählt die Quote mit Eigenschaftsprüfung, nicht die Zahl vorhergesagter Strukturen [hinweis]  bezug: Nachfrage
+       zuletzt: GNoME (Nature 2023): 2,2 Mio. Strukturen unter der bekannten Stabilitätsgrenze, 736 unabhängig hergestellt; Cheetham und Seshadri (Chem. Mater. 2024): kaum Belege für Verbindungen, die zugleich neu, glaubwürdig und nützlich sind (2024)
+  [52] Geschlossene Schleife: autonome Labore (simulieren, herstellen, messen, nachtrainieren), Ziele je Woche und Trefferquote  (unregelmäßig; Nature; PRX Energy; Preprints; Tier 2 / 3)
+       kippt: keine feste Schwelle; zählt, ob Ziele je Woche und bestätigte Treffer gemeinsam steigen [hinweis]  bezug: Nachfrage
+       zuletzt: A-Lab (Nature 2023): 41 von 58 Zielen in 17 Tagen (71 %); Leeman et al. (PRX Energy 2024): etwa zwei Drittel wohl bekannte ungeordnete Varianten, also keine neuen Materialien; Prein et al. (Preprint 2025): 7 von 16 Zielen in drei Tagen (44 %) (2025)
+
 BINAER
   [35] Taiwan: Blockade oder Konflikt  (laufend; Nachrichten; Tier -)
        kippt: Ereignis [ereignis]  bezug: alle
@@ -154,12 +175,12 @@ GRADUELL
 
 SCHWELLEN NACH HERKUNFT
   these     10
-  setzung   26
-  hinweis    4
+  setzung   31
+  hinweis    6
   ereignis   5
 
 BEZUG
-  Nachfrage  17 Zahlen
+  Nachfrage  24 Zahlen
   T2-kurz    10 Zahlen
   T2-B1       4 Zahlen
   T2-B2       3 Zahlen
