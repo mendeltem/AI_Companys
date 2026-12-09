@@ -51,7 +51,7 @@ for z in [z for z in zeilen if z["prio"] == "1"]:
         print(f"       zuletzt: {z['letzter_wert']} ({z['stand_wert'] or 'ohne Datum'})")
 print()
 
-for bereich in ["vorlauf", "gleichlauf", "quartal", "speicher_je_rechenleistung", "binaer", "graduell"]:
+for bereich in ["vorlauf", "gleichlauf", "quartal", "speicher_je_rechenleistung", "anwendungen", "binaer", "graduell"]:
     print(bereich.upper())
     for z in [z for z in zeilen if z["bereich"] == bereich]:
         print(f"  [{z['nr']:>2}] {z['kennzahl']}  ({z['rhythmus']}; {z['quelle']}; Tier {z['tier'] or '-'})")

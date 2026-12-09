@@ -50,7 +50,7 @@ const beobachtungSeite = ()=>{
       <div class="bo-quelle">${boEsc(r.rhythmus)}${r.naechster_termin?` &middot; ${T('bo_naechst')} ${boDatum(r.naechster_termin)} (${boEsc(r.termin_art)})`:''}
         &middot; ${boQuelle(r)} &middot; Tier ${boEsc(r.tier||'-')} &middot; ${T('bo_bezug')} ${boEsc(r.bezug)}</div>
     </li>`;
-  const gruppen = ['vorlauf','gleichlauf','quartal','speicher_je_rechenleistung','binaer','graduell'].map(g=>{
+  const gruppen = ['vorlauf','gleichlauf','quartal','speicher_je_rechenleistung','anwendungen','binaer','graduell'].map(g=>{
     const rs = z.filter(r=>r.bereich===g);
     if(!rs.length) return '';
     return `<details class="bo-gruppe"><summary><b>${T('bo_g_'+g)}</b><span>${rs.length} ${T('bo_zahlen')}</span>
@@ -182,6 +182,7 @@ TEXTE = {
     "bo_g_gleichlauf": {"de": "Gleichlauf, monatlich oder schneller", "en": "Coincident, monthly or faster"},
     "bo_g_quartal": {"de": "In den Quartalsberichten", "en": "In the quarterly reports"},
     "bo_g_speicher_je_rechenleistung": {"de": "Speicher je Rechenleistung", "en": "Memory per unit of compute"},
+    "bo_g_anwendungen": {"de": "Anwendungen: Zwischenziele zum Simulator", "en": "Applications: milestones toward a simulator"},
     "bo_g_binaer": {"de": "Binäre Risiken", "en": "Binary risks"},
     "bo_g_graduell": {"de": "Graduelle Risiken", "en": "Gradual risks"},
     "bo_gh_vorlauf": {"de": "Zeigen Monate vor den Quartalszahlen, wohin es geht.",
@@ -192,6 +193,8 @@ TEXTE = {
                       "en": "What counts in the reports beyond revenue."},
     "bo_gh_speicher_je_rechenleistung": {"de": "Ob jede Einheit Rechenleistung mehr oder weniger Speicher braucht.",
                                          "en": "Whether each unit of compute needs more or less memory."},
+    "bo_gh_anwendungen": {"de": "Stufen vom Molekül über Wirkstoff und Zelle bis zum Patienten, dazu Klinik, Labor und geschlossene Schleife. Zeigen, ob Simulation in Chemie, Biologie und Medizin Experimente ersetzt; jede erreichte Stufe ist ein neuer Abnehmer von Rechenleistung und Speicher. Bewegen sich in Jahren, nicht in Quartalen.",
+                          "en": "Steps from molecule via drug and cell to patient, plus clinic, lab and closed loop. Show whether simulation replaces experiments in chemistry, biology and medicine; each step reached is a new buyer of compute and memory. They move in years, not quarters."},
     "bo_gh_binaer": {"de": "Ereignisse, die die These auf einen Schlag ändern. Getrennt von den graduellen Risiken.",
                      "en": "Events that change the thesis at a stroke. Kept apart from the gradual risks."},
     "bo_gh_graduell": {"de": "Wirken langsam, vor allem auf die Dividende in Euro.",
