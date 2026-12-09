@@ -602,6 +602,7 @@ SCHWESTER_ANKER = """      <span class="g">${T('br_g')}</span>
 """
 SCHWESTER_AUF, SCHWESTER_ZU = "    <!-- schwester -->\n", "    <!-- ende schwester -->\n"
 SCHWESTER = """    <p class="vb-schwester">
+      <a href="https://mendeltem.github.io/nvidia-roadmap/ki-ziele.html" target="_blank" rel="noopener">&#127919; ${T('vb_s_ziele')}</a>
       <a href="ausbau.html#${L==='de'?'de':'en'}">&#127959; ${T('vb_s_ausbau')}</a>
       <a href="roboter.html#${L==='de'?'de':'en'}">&#129302; ${T('vb_s_roboter')}</a>
       <a href="https://mendeltem.github.io/Supply_Atlas3D/" target="_blank" rel="noopener">&#127757; ${T('vb_s_atlas')}</a>
@@ -623,6 +624,7 @@ VB_TEXTE = {
     "vb_s_wiki": {"de": "Hintergrund-Wiki (Mechanismen, Befunde)", "en": "Background wiki (mechanisms, findings)", "mn": "Суурь вики"},
     "vb_s_ausbau": {"de": "KI-Ausbau nach Sektoren (mit Weltkugel)", "en": "AI buildout by sector (with globe)", "mn": "AI бүтээн байгуулалт салбараар"},
     "vb_s_roboter": {"de": "Was Roboter können (3D-Pyramide)", "en": "What robots can do (3D pyramid)", "mn": "Роботууд юу хийж чадах вэ (3D пирамид)"},
+    "vb_s_ziele": {"de": "KI-Ziele: Technologiebaum", "en": "AI goals: tech tree (in German)", "mn": "AI-ийн зорилтууд: технологийн мод (герман хэлээр)"},
 }
 
 
