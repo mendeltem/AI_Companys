@@ -1,5 +1,5 @@
 {
- "_stand": "2026-12-09",
+ "_stand": "2026-12-10",
  "zeilen": [
   {
    "nr": "1",
@@ -567,8 +567,8 @@
    "schwelle": "Programm endet ohne Anschluss bis zur Q4-Bilanz",
    "schwelle_art": "hinweis",
    "bezug": "A2",
-   "letzter_wert": "etwa 7.7 Mio Aktien für etwa 9.3 Bio KRW",
-   "stand_wert": "2026-11-30",
+   "letzter_wert": "etwa 12.65 Mio Aktien für etwa 15.65 Bio KRW (Post über KRX/Kiwoom; Naver-Rest seit 29.10.: 12.52 Mio)",
+   "stand_wert": "2026-12-09",
    "status": "ok"
   },
   {
@@ -969,6 +969,25 @@
    "letzter_wert": "A-Lab (Nature 2023): 41 von 58 Zielen in 17 Tagen (71 %); Leeman et al. (PRX Energy 2024): etwa zwei Drittel wohl bekannte ungeordnete Varianten, also keine neuen Materialien; Prein et al. (Preprint 2025): 7 von 16 Zielen in drei Tagen (44 %)",
    "stand_wert": "2025",
    "status": "offen"
+  },
+  {
+   "nr": "53",
+   "prio": "3",
+   "bereich": "quartal",
+   "kennzahl": "SK hynix Aktien im Umlauf bis Ende 2028 (Rückkaufpfad)",
+   "rhythmus": "quartalsweise",
+   "naechster_termin": "2027-01-28",
+   "termin_art": "geschätzt",
+   "quelle": "DART (Quartalsbericht: ausgegebene und eigene Aktien)",
+   "tier": "1a",
+   "link": "https://dart.fss.or.kr",
+   "zeigt": "wie schnell der Anteil je Aktie steigt; Pfad A (50 % des freien Cashflows, 46.7 Mio im Jahr) endet 2028 bei etwa 597 Mio, Pfad B (Tempo Q4 2026, 96 Mio im Jahr) bei etwa 498 Mio; beide beim Kurs von 1.23 Mio KRW",
+   "schwelle": "Umlauf sinkt in vier Quartalen um weniger als 23 Mio (halbes Tempo von Pfad A)",
+   "schwelle_art": "setzung",
+   "bezug": "A2 T2",
+   "letzter_wert": "692.5 Mio im Umlauf (706.8 Mio gelistet minus 14.3 Mio eigene)",
+   "stand_wert": "2026-12-09",
+   "status": "ok"
   }
  ]
 }
