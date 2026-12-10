@@ -1,6 +1,6 @@
 # T2 Der Engpass liegt beim Angebot, nicht bei der Nachfrage
 
-Stand 2026-11-21, ergänzt 2026-12-02 und 2026-12-09 · These Mendel · Status: **vorschlag** · Wiki: [no-standard-cycle-without-absorption-check](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/memory_supply/rules/no-standard-cycle-without-absorption-check.md), [demand-is-not-earnings](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/ai_demand_drivers/rules/demand-is-not-earnings.md)
+Stand 2026-11-21, ergänzt 2026-12-02, 2026-12-09 und 2026-12-10 · These Mendel · Status: **vorschlag** · Wiki: [no-standard-cycle-without-absorption-check](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/memory_supply/rules/no-standard-cycle-without-absorption-check.md), [demand-is-not-earnings](https://github.com/mendeltem/blackbeard_wikki/blob/main/knowledge/ai_demand_drivers/rules/demand-is-not-earnings.md)
 
 ## Aussage
 
@@ -52,6 +52,36 @@ Bitnachfrage-Grenze: DRAM bleibt knapp, solange die Bitnachfrage schneller wäch
 Lesart: Je teurer HBM4 an Wafern, desto weniger bleibt für Standard-DRAM, und desto niedriger liegt die Nachfrage, die für Knappheit reicht. HBM wird zuerst beliefert, weil die Mengen vorab vertraglich gebunden sind. Mit der Setzung von 20 % Bitwachstum bleibt DRAM in allen drei Varianten knapp. Kippt, wenn die Bitnachfrage unter die Grenze fällt oder die Waferkapazität deutlich schneller wächst als 11,4 %.
 
 Was trägt: `tausch_hbm4` (Micron, obere Marke, 1b über 2) und `hbm4_mix_2027` (Herkunft offen, siehe pruefungen/p2). Stimmen beide nicht, gilt Variante A.
+
+## 2028: Gehen fast alle Wafer in HBM? (Stand 2026-12-10)
+
+These Mendel: Wegen der Kannibalisierung gehen 2028 wieder fast alle Wafer in HBM. Gelesen wird die schwerer zu widerlegende Fassung: fast alle **neuen** Wafer. Die strenge Fassung (fast alle Wafer überhaupt) ist eigene Konstruktion und unten nur zum Vergleich gerechnet.
+
+    s28 = s27 · (1 + h) · q / ((1 + d) · (1 + g))
+    Anteil der neuen Wafer, der an HBM geht = (s28 · (1 + g) − s27) / g
+    (h HBM-Bitwachstum 2028, q Wafer je HBM-Bit 2028 gegen 2027, d Dichte +15 %, g Waferkapazität)
+
+Rechnung [ergebnisse/02](../ergebnisse/02_schwelle_standard_dram.txt), Grundfall Variante A (HBM-Wafer 2027 30 %), Kapazität +8 %, HBM4/HBM4E-Mix 60 → 90 % (`hbm4_mix_2028`, Setzung), also q = 1,083:
+
+| HBM-Bits 2028 | HBM-Anteil an allen Wafern | neue Wafer an HBM | konv. Wafer | konv. Bits |
+|---|---|---|---|---|
+| +30 % | 34 % | 84 % | +1,8 % | +17,1 % |
+| +50 % | 39 % | 155 % | −6,3 % | +7,8 % |
+| +70 % | 45 % | 226 % | −14,3 % | −1,5 % |
+| +100 % | 52 % | 332 % | −26,5 % | −15,4 % |
+
+Über 100 % heißt: HBM nimmt alle neuen Wafer und dazu welche vom konventionellen DRAM.
+
+- **Alle neuen Wafer an HBM** ab einem HBM-Bitwachstum von +34 % im Grundfall, über alle Varianten (A bis C, Kapazität +8 oder +12 %, mit oder ohne Mix-Aufschlag) **+30 bis +61 %**. Rechnung 02 ergibt für 2027 +52 bis +81 % HBM-Bits. Rutscht Rubin Ultra (576 bis 1.024 GB je Paket, Berichte uneinig) auf 2028, fällt die große Stufe beim HBM je GPU in genau dieses Jahr. Wahrscheinlichkeit, dass HBM 2028 alle neuen Wafer nimmt: etwa **55 %**.
+- **Fast alle Wafer (80 %) an HBM** erst bei +162 bis +243 % HBM-Bits in einem Jahr, also etwa einer Verdreifachung. Wahrscheinlichkeit: **unter 5 %**. Realistisch liegt der HBM-Anteil 2028 bei 30 bis 60 %.
+
+Lesart: Auch wenn HBM alle neuen Wafer nimmt, wachsen die konventionellen Bits auf gleich vielen Wafern durch die Dichte um etwa 15 %. Ob Standard-DRAM 2028 knapp bleibt, entscheidet deshalb die Nachfrage nach konventionellem DRAM: Wächst sie schneller als etwa 15 %, bleibt es knapp. So passen eine weiter steigende Kannibalisierung und die Prognose von TrendForce (Preise fallen ab Anfang 2028) zusammen.
+
+China verstärkt die Kannibalisierung, beim Weltmarkt aber nur wenig: CXMT soll etwa 20 % seiner 320.000 bis 350.000 Wafer im Monat für HBM3 nutzen ([TechPowerUp](https://www.techpowerup.com/346207/cxmt-reportedly-plans-to-dedicate-20-of-mass-production-capacity-to-hbm3-line-in-2026), Tier 3). Das sind 64.000 bis 70.000 Wafer, 3,1 bis 3,4 % der rund 2,04 Mio. Wafer im Monat der vier großen Hersteller (Modell von Citrini Research über [Tom's Hardware](https://www.tomshardware.com/pc-components/dram/cxmt-close-to-matching-microns-memory-capacity-in-2026-research-claims-would-put-china-on-track-to-become-worlds-second-largest-dram-producer), Tier 2 über 3). Für CXMT selbst sind es 20 % weniger konventionelles DRAM, also weniger Druck vom stärksten Preisdrücker. Der Antrieb ist politisch (Huawei bekommt seit Dez 2024 kein koreanisches HBM), nicht der Preis.
+
+Zusammenhang mit den Rückkäufen: Die Knappheit bringt hohen freien Cashflow, und die Zusage (50 % davon an die Aktionäre) macht daraus Rückkäufe, fast mechanisch. Ein eigenes Signal ist die Wahl von Rückkauf mit Einziehung statt Dividende am Allzeithoch.
+
+Kippt, wenn die HBM-Bits 2028 um weniger als etwa 30 % wachsen (dann behält konventionelles DRAM Wafer) oder die Waferkapazität 2028 deutlich schneller als 12 % wächst.
 
 ## Wer im Gefangenendilemma gewinnt (Stand 2026-12-02)
 

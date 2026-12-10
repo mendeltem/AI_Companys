@@ -85,3 +85,40 @@ for name, ra, rb, sa, sb in varianten:
 print()
 print(f"Setzung Bitnachfrage: {par['bitwachstum_dram_setzung']:.0%} je Jahr, also in allen drei Varianten ueber der Grenze.")
 print("Was traegt: tausch_hbm4 (Micron, obere Marke, 1b ueber 2) und hbm4_mix_2027 (Herkunft offen).")
+print()
+print()
+# 2028: Gehen fast alle Wafer in HBM? (2026-12-10)
+#   s28 = s27 * (1 + h) * q / ((1 + d) * (1 + g))
+#   h Wachstum der HBM-Bits 2028, q Waferbedarf je HBM-Bit 2028 gegen 2027 (Mix HBM4/HBM4E),
+#   d Dichte, g Wachstum der gesamten Waferkapazitaet
+#   Anteil der neuen Wafer, der an HBM geht = (s28 * (1 + g) - s27) / g
+#   alle neuen Wafer an HBM ab   h = (1 + d) * (1 + g / s27) / q - 1
+#   80 % aller Wafer an HBM ab   h = 0,8 * (1 + d) * (1 + g) / (s27 * q) - 1
+w28 = (1 - par["hbm4_mix_2028"]) * par["tausch_hbm3e"] + par["hbm4_mix_2028"] * par["tausch_hbm4"]
+q_mix = w28 / w27
+print("2028: GEHEN FAST ALLE WAFER IN HBM?")
+print(f"  Setzungen: Dichte +{dichte:.0%}, Waferkapazitaet +8 % oder +12 %, Mix HBM4/HBM4E {par['hbm4_mix_2027']:.0%} -> "
+      f"{par['hbm4_mix_2028']:.0%}, also Wafer je HBM-Bit x {q_mix:.3f} (oder x 1,000 ohne weiteren Mix-Aufschlag)")
+print()
+print("Grundfall: Variante A (HBM-Wafer 2027 30,0 %), Kapazitaet +8 %, Mix-Aufschlag")
+print("HBM-Bits 2028 | HBM-Anteil Wafer | neue Wafer an HBM | konv. Wafer | konv. Bits")
+for h in [0.30, 0.50, 0.70, 1.00]:
+    s28 = s27 * (1 + h) * q_mix / ((1 + dichte) * (1 + kap))
+    neu = (s28 * (1 + kap) - s27) / kap
+    konv_w = (1 - s28) * (1 + kap) / (1 - s27) - 1
+    konv_b = (1 + konv_w) * (1 + dichte) - 1
+    print(f"  {h:+5.0%}       | {s28:5.1%}            | {neu:5.0%}             | {konv_w:+6.1%}     | {konv_b:+6.1%}")
+print("  Ueber 100 % neue Wafer heisst: HBM nimmt alle neuen Wafer und dazu welche vom konventionellen DRAM.")
+print()
+print("Schwellen fuer das HBM-Bitwachstum 2028")
+print("Variante      | HBM-Wafer 2027 | Kapazitaet | Mix-Aufschlag | alle neuen Wafer ab | 80 % aller Wafer ab")
+for name, ra, rb, sa, sb in varianten:
+    for g in [0.08, 0.12]:
+        for q in [q_mix, 1.0]:
+            alle = (1 + dichte) * (1 + g / sb) / q - 1
+            achtzig = 0.8 * (1 + dichte) * (1 + g) / (sb * q) - 1
+            print(f"  {name:<12}| {sb:5.1%}          | {"+" + format(g, ".0%"):<10} | x {q:.3f}       | {alle:+5.0%}               | {achtzig:+5.0%}")
+print()
+print("Lesart: Alle neuen Wafer gehen 2028 an HBM, wenn die HBM-Bits um mehr als etwa 30 bis 61 % wachsen.")
+print("Fast alle Wafer (80 %) erst, wenn sich die HBM-Bits in einem Jahr ungefaehr verdreifachen.")
+print("Bleiben die konventionellen Wafer gleich, wachsen die konventionellen Bits durch die Dichte trotzdem um etwa 15 %.")
