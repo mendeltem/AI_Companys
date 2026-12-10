@@ -83,6 +83,41 @@ Zusammenhang mit den Rückkäufen: Die Knappheit bringt hohen freien Cashflow, u
 
 Kippt, wenn die HBM-Bits 2028 um weniger als etwa 30 % wachsen (dann behält konventionelles DRAM Wafer) oder die Waferkapazität 2028 deutlich schneller als 12 % wächst.
 
+## Nach CoWoS: wird HBM der Engpass? (Stand 2026-12-10)
+
+These Mendel: Wenn CoWoS nicht mehr der Engpass ist, wird HBM höchstwahrscheinlich der neue Engpass beim Chip. Und: Der Ausbau von Rubin Ultra hängt am Engpass; gibt es genug CoWoS und HBM, wird er größer.
+
+CoWoS heute: Lücke zwischen Angebot und Nachfrage von etwa 20 % auf etwa 10 % bis Ende 2026 ([TrendForce](https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands)), Kapazität 130.000 Wafer im Monat Ende 2026, 260.000 Ende 2028 ([TrendForce](https://www.trendforce.com/news/2026/09/14/news-tsmc-reportedly-targets-22-2nm-16-3nm-capacity-boost-by-mid-2027-cowos-to-double-by-2028)), also +41 % im Jahr.
+
+Rechnung [ergebnisse/02](../ergebnisse/02_schwelle_standard_dram.txt):
+
+- **2027 kein HBM-Engpass:** HBM-Angebot (1 + 22 %) × 13 % / 9 % − 1 = **+76 %** (DRAM-Bits laut Micron gut 20 %, HBM-Bitanteil laut TrendForce). CoWoS wächst um +54 % (Ziel 2027) oder +41 %, HBM je Paket bleibt fast gleich (Rubin 288 GB wie B300).
+- **2028 hängt an Rubin Ultra.** Rubin Ultra hat 4 Rechen-Dies statt 2, braucht also doppelt so viel CoWoS-Fläche. Es zählt deshalb HBM je Die (Rubin 144 GB):
+
+| Rubin Ultra | HBM je Die | gegen Rubin | HBM-Bedarf 2028 bei CoWoS +41 % | HBM je Paket bei 32 $/GB | je Kyber-Rack (144 Pakete) |
+|---|---|---|---|---|---|
+| 576 GB | 144 GB | ±0 % | +41 % | 18.400 $ | 2,65 Mio $ |
+| 768 GB | 192 GB | +33 % | +89 % | 24.600 $ | 3,54 Mio $ |
+| 1.024 GB | 256 GB | +78 % | +151 % | 32.800 $ | 4,72 Mio $ |
+
+Nimmt HBM 2028 alle neuen Wafer und einen Teil vom konventionellen DRAM, sind etwa +50 bis +70 % HBM-Bits möglich (Grundfall oben: konventionelle Wafer −6 bis −14 %). HBM bindet also nur bei 768 GB oder mehr und vollem Hochlauf. Rubin Ultra ist 2028 nur ein Teil der Stückzahl, und Kyber rutscht laut SemiAnalysis auf 2028 ([Tom's Hardware](https://www.tomshardware.com/pc-components/gpus/nvidias-kyber-rack-for-rubin-ultra-slips-to-2028)).
+
+**Der Ausbau folgt dem Angebot.** Die Kürzung von 1 TB auf 768 GB wird als „direkte Antwort auf erwartete Lieferengpässe“ gemeldet ([Crypto Briefing](https://cryptobriefing.com/nvidia-rubin-ultra-hbm4e-kyber-2027/), Tier 3, von Nvidia nicht bestätigt). Zwei Engpässe stecken darin:
+
+- Menge: genug HBM-Bits und CoWoS-Fläche.
+- Technik: 1 TB braucht 16 Stapel zu 64 GB (16 Lagen), 768 GB kommen mit 16 Stapeln zu 48 GB aus (12 Lagen). 16 Lagen sind wegen Bauhöhe und Ausbeute deutlich schwerer.
+
+      Ausbau = f(HBM-Angebot, Ausbeute bei 16 Lagen)
+
+Lesart: HBM wird kein harter Engpass mit liegen gebliebenen Bestellungen. Nvidia plant um ihn herum. Knappheit zeigt sich als kleinerer Ausbau (weniger GB je Die als gewollt) und als höherer Preis: 1.024 statt 768 GB kosten bei 32 $/GB (Samsung-Forderung 2027, `preis_hbm4_ask_2027`) etwa 8.200 $ mehr je Paket, 1,18 Mio $ je Kyber-Rack. Die Treppe beim HBM je Die (144 → 192 → 256 GB) misst dann, was das Angebot zulässt; die eigentliche Nachfrage liegt darüber. Für SK hynix ist beides gut: bei 768 GB ausverkauft zu höheren Preisen, bei 1 TB mehr Menge. Binär ist, wer 16 Lagen zuerst in Menge liefert (Beobachtungsliste Punkt 31).
+
+Andere Kandidaten beim Chip:
+
+- Logik-Wafer: TSMC baut 2 nm bis Mitte 2027 um etwa 22 % und 3 nm um etwa 16 % aus (Titel des TrendForce-Berichts oben), viel langsamer als CoWoS. Rubin läuft auf 3 nm.
+- Konventionelles DRAM (stärkstes Gegenargument, ≈ 30 %): HBM bekommt die Wafer zuerst, weil die Mengen gebunden und teurer sind. Die Knappheit zeigt sich zuerst beim konventionellen DRAM, im Rack vor allem bei LPDDR5X für Vera (bis 1,5 TB je CPU). Dann ist der Engpass Speicher, aber nicht HBM.
+
+Wahrscheinlichkeit, dass HBM nach CoWoS der bindende Engpass beim Chip wird: etwa **50 %**, eher 2028 als 2027. Kippt nach oben, wenn Rubin Ultra mit 1 TB und 16 Lagen bestätigt wird; nach unten, wenn es bei 576 GB oder einem 2-Die-Paket bleibt.
+
 ## Wer im Gefangenendilemma gewinnt (Stand 2026-12-02)
 
 These Mendel: In den meisten Branchen herrscht beim KI-Einsatz ein Gefangenendilemma, und SK hynix gewinnt es.

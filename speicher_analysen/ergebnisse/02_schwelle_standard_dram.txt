@@ -68,3 +68,17 @@ Variante      | HBM-Wafer 2027 | Kapazitaet | Mix-Aufschlag | alle neuen Wafer a
 Lesart: Alle neuen Wafer gehen 2028 an HBM, wenn die HBM-Bits um mehr als etwa 30 bis 61 % wachsen.
 Fast alle Wafer (80 %) erst, wenn sich die HBM-Bits in einem Jahr ungefaehr verdreifachen.
 Bleiben die konventionellen Wafer gleich, wachsen die konventionellen Bits durch die Dichte trotzdem um etwa 15 %.
+
+
+NACH COWOS: WIRD HBM DER ENGPASS?
+2027: HBM-Angebot +76% ((1 + 22%) x 13% / 9% - 1) gegen CoWoS +54% (Ziel 2027) oder +41% im Jahr (Verdopplung bis Ende 2028)
+  HBM je Paket 2027 fast gleich (Rubin 288 GB wie B300), also kein HBM-Engpass 2027.
+
+2028: Rubin Ultra mit 4 Rechen-Dies, Rubin 144 GB HBM je Die, CoWoS +41%
+Ausbau   | HBM je Die | gegen Rubin | HBM-Bedarf 2028 | HBM je Paket bei 32 $/GB | je Kyber-Rack (144 Pakete)
+    576 GB |   144 GB   |   +0%       |  +41%            |   18,432 $                  |  2.65 Mio $
+    768 GB |   192 GB   |  +33%       |  +89%            |   24,576 $                  |  3.54 Mio $
+   1024 GB |   256 GB   |  +78%       | +151%            |   32,768 $                  |  4.72 Mio $
+  Rubin Ultra ist 2028 nur ein Teil der Stueckzahl; der Bedarf gilt fuer den Teil, der auf Rubin Ultra laeuft.
+Lesart: HBM bindet 2028 nur bei 768 GB oder mehr und vollem Hochlauf. Der Ausbau selbst folgt dem Angebot
+(Menge und Ausbeute bei 16 Lagen); Knappheit zeigt sich als kleinerer Ausbau und hoeherer Preis.
