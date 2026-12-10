@@ -1,15 +1,14 @@
 Stand 2026-12-10, 52 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
-  2026-12-10 nach Regel  [15] TSMC Monatsumsatz
-  2026-12-10 nach Regel  [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn
-  2026-12-10 geschätzt   [23] Broadcom KI-Umsatz (Google TPU und weitere ASICs)
   2026-12-11 nach Regel  [13] Koreas Halbleiterexporte gegen Vorjahr
+  2026-12-11 nach Regel  [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn
   2026-12-15 geschätzt   [14] Koreas Speicherexporte nach Taiwan (HS 854232; Näherung für HBM)
   2026-12-16 geschätzt   [12] Micron-Kundenanzahlungen
   2026-12-16 geschätzt   [21] Micron Quartalszahlen (erster Bericht zum Quartal)
   2026-12-31 geschätzt   [18] DRAM-Vertragspreis Server zum Vorquartal
   2027-01-07 geschätzt   [22] Samsung Vorabzahlen
+  2027-01-10 nach Regel  [15] TSMC Monatsumsatz
 
 TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
   keine
@@ -17,8 +16,8 @@ TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
 STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
   achtung   3  31 33 48
-  ok        9  1 5 13 17 18 20 28 30 53
-  offen    40  2 3 4 6 7 8 9 10 11 12 14 15 16 19 21 22 23 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
+  ok       12  1 5 13 15 16 17 18 20 23 28 30 53
+  offen    37  2 3 4 6 7 8 9 10 11 12 14 19 21 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
 
 ZUERST ANSEHEN (prio 1)
   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)  (ok)
@@ -76,8 +75,10 @@ GLEICHLAUF
        kippt: gegen Vorjahr zwei Monate in Folge negativ [setzung]  bezug: T2-kurz T2-B2
   [15] TSMC Monatsumsatz  (monatlich (bis zum 10.); TSMC; Tier 1a)
        kippt: Dreimonatsschnitt gegen Vorjahr unter +15 % [setzung]  bezug: T2-kurz
+       zuletzt: Nov 2026: 561.9 Mrd NTD (+63.5 % gegen Vorjahr, -4.3 % gegen Okt); Dreimonatsschnitt Sep bis Nov +59.3 % (SEC 6-K). Kippt erst, wenn Dez unter 54 Mrd NTD fällt (2026-12-10)
   [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn  (monatlich (bis zum 10.); MOPS der TWSE; Tier 1a)
        kippt: Summe gegen Vorjahr zwei Monate in Folge negativ [setzung]  bezug: Nachfrage
+       zuletzt: Nov 2026: Foxconn 1260.8 Mrd NTD (+49 %; Stockanalysis, FourWeekMBA); Quanta, Wistron, Wiwynn Nov noch offen (Okt: +104 %, +117.6 %, +80.9 %). Summe kippt im Nov erst, wenn die drei zusammen 73 % unter Vorjahr fallen (2026-12-10)
   [17] Mietpreis je GPU-Stunde (neueste Generation B200; dazu H100)  (wöchentlich; Silicon Data; Ornn; Tier 2)
        kippt: B200-Miete fällt in einem Quartal um mehr als 15 % [setzung]  bezug: Nachfrage
        zuletzt: B200 6.94 USD/h (+23.5 % seit Anfang Sep; Silicon Data); H100 2.97 USD/h (5.11.) (2026-11-19)
@@ -98,6 +99,7 @@ QUARTAL
        kippt: operatives Ergebnis gesamt sinkt zum Vorquartal [setzung]  bezug: T2-kurz
   [23] Broadcom KI-Umsatz (Google TPU und weitere ASICs)  (quartalsweise; Broadcom; Tier 1a)
        kippt: sinkt zum Vorquartal [setzung]  bezug: Nachfrage
+       zuletzt: Q4 FY2026 (bis 1.11.): 22.3 Mrd USD (+33.5 % zum Vorquartal mit 16.7; +245 % zum Vorjahr; Ausblick war 21.7); Ausblick Q1 FY2027 26.0 Mrd USD; FY2027 etwa 115 Mrd USD (8-K) (2026-12-10)
   [24] Nvidia Liefer- und Kapazitätsverpflichtungen und Vorauszahlungen  (quartalsweise; Nvidia 10-Q; Tier 1a)
        kippt: fallen zum Vorquartal [setzung]  bezug: T2-kurz
   [25] Nvidia Lagerbestand in Tagen  (quartalsweise; Nvidia 10-Q; Tier 1a)
