@@ -122,3 +122,29 @@ print()
 print("Lesart: Alle neuen Wafer gehen 2028 an HBM, wenn die HBM-Bits um mehr als etwa 30 bis 61 % wachsen.")
 print("Fast alle Wafer (80 %) erst, wenn sich die HBM-Bits in einem Jahr ungefaehr verdreifachen.")
 print("Bleiben die konventionellen Wafer gleich, wachsen die konventionellen Bits durch die Dichte trotzdem um etwa 15 %.")
+print()
+print()
+# Nach CoWoS: wird HBM der Engpass? (2026-12-10)
+#   HBM-Angebot 2027 = (1 + DRAM-Bitangebot) * b27 / b26 - 1
+#   HBM-Bedarf ueber CoWoS = CoWoS-Wachstum * HBM je Rechen-Die (Rubin Ultra braucht doppelt so viel Flaeche)
+hbm_angebot_27 = (1 + par["dram_bitangebot_2027"]) * b27 / b26 - 1
+cowos_27 = par["cowos_kap_2027"] / par["cowos_kap_ende_2026"] - 1
+cowos_jahr = (par["cowos_kap_ende_2028"] / par["cowos_kap_ende_2026"]) ** 0.5 - 1
+je_die_rubin = par["hbm_gb_rubin"] / par["dies_rubin"]
+print("NACH COWOS: WIRD HBM DER ENGPASS?")
+print(f"2027: HBM-Angebot +{hbm_angebot_27:.0%} ((1 + {par['dram_bitangebot_2027']:.0%}) x {b27:.0%} / {b26:.0%} - 1) "
+      f"gegen CoWoS +{cowos_27:.0%} (Ziel 2027) oder +{cowos_jahr:.0%} im Jahr (Verdopplung bis Ende 2028)")
+print(f"  HBM je Paket 2027 fast gleich (Rubin {par['hbm_gb_rubin']:.0f} GB wie B300), also kein HBM-Engpass 2027.")
+print()
+print(f"2028: Rubin Ultra mit {par['dies_rubin_ultra']:.0f} Rechen-Dies, Rubin {je_die_rubin:.0f} GB HBM je Die, CoWoS +{cowos_jahr:.0%}")
+preis_gb = par["preis_hbm4_ask_2027"] * 8
+print(f"Ausbau   | HBM je Die | gegen Rubin | HBM-Bedarf 2028 | HBM je Paket bei {preis_gb:.0f} $/GB | je Kyber-Rack ({par['pakete_kyber']:.0f} Pakete)")
+for gb in [576, 768, 1024]:
+    je_die = gb / par["dies_rubin_ultra"]
+    faktor = je_die / je_die_rubin
+    bedarf = (1 + cowos_jahr) * faktor - 1
+    paket = gb * preis_gb
+    print(f"  {gb:>5} GB | {je_die:5.0f} GB   | {faktor - 1:+5.0%}       | {bedarf:+5.0%}            | {paket:8,.0f} $                  | {paket * par['pakete_kyber'] / 1e6:5.2f} Mio $")
+print("  Rubin Ultra ist 2028 nur ein Teil der Stueckzahl; der Bedarf gilt fuer den Teil, der auf Rubin Ultra laeuft.")
+print("Lesart: HBM bindet 2028 nur bei 768 GB oder mehr und vollem Hochlauf. Der Ausbau selbst folgt dem Angebot")
+print("(Menge und Ausbeute bei 16 Lagen); Knappheit zeigt sich als kleinerer Ausbau und hoeherer Preis.")
