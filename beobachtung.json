@@ -273,7 +273,7 @@
    "bereich": "gleichlauf",
    "kennzahl": "TSMC Monatsumsatz",
    "rhythmus": "monatlich (bis zum 10.)",
-   "naechster_termin": "2026-12-10",
+   "naechster_termin": "2027-01-10",
    "termin_art": "nach Regel",
    "quelle": "TSMC",
    "tier": "1a",
@@ -282,9 +282,9 @@
    "schwelle": "Dreimonatsschnitt gegen Vorjahr unter +15 %",
    "schwelle_art": "setzung",
    "bezug": "T2-kurz",
-   "letzter_wert": "",
-   "stand_wert": "",
-   "status": "offen"
+   "letzter_wert": "Nov 2026: 561.9 Mrd NTD (+63.5 % gegen Vorjahr, -4.3 % gegen Okt); Dreimonatsschnitt Sep bis Nov +59.3 % (SEC 6-K). Kippt erst, wenn Dez unter 54 Mrd NTD fällt",
+   "stand_wert": "2026-12-10",
+   "status": "ok"
   },
   {
    "nr": "16",
@@ -292,7 +292,7 @@
    "bereich": "gleichlauf",
    "kennzahl": "Monatsumsatz Foxconn Quanta Wistron Wiwynn",
    "rhythmus": "monatlich (bis zum 10.)",
-   "naechster_termin": "2026-12-10",
+   "naechster_termin": "2026-12-11",
    "termin_art": "nach Regel",
    "quelle": "MOPS der TWSE",
    "tier": "1a",
@@ -301,9 +301,9 @@
    "schwelle": "Summe gegen Vorjahr zwei Monate in Folge negativ",
    "schwelle_art": "setzung",
    "bezug": "Nachfrage",
-   "letzter_wert": "",
-   "stand_wert": "",
-   "status": "offen"
+   "letzter_wert": "Nov 2026: Foxconn 1260.8 Mrd NTD (+49 %; Stockanalysis, FourWeekMBA); Quanta, Wistron, Wiwynn Nov noch offen (Okt: +104 %, +117.6 %, +80.9 %). Summe kippt im Nov erst, wenn die drei zusammen 73 % unter Vorjahr fallen",
+   "stand_wert": "2026-12-10",
+   "status": "ok"
   },
   {
    "nr": "17",
@@ -425,7 +425,7 @@
    "bereich": "quartal",
    "kennzahl": "Broadcom KI-Umsatz (Google TPU und weitere ASICs)",
    "rhythmus": "quartalsweise",
-   "naechster_termin": "2026-12-10",
+   "naechster_termin": "2027-03-04",
    "termin_art": "geschätzt",
    "quelle": "Broadcom",
    "tier": "1a",
@@ -434,9 +434,9 @@
    "schwelle": "sinkt zum Vorquartal",
    "schwelle_art": "setzung",
    "bezug": "Nachfrage",
-   "letzter_wert": "",
-   "stand_wert": "",
-   "status": "offen"
+   "letzter_wert": "Q4 FY2026 (bis 1.11.): 22.3 Mrd USD (+33.5 % zum Vorquartal mit 16.7; +245 % zum Vorjahr; Ausblick war 21.7); Ausblick Q1 FY2027 26.0 Mrd USD; FY2027 etwa 115 Mrd USD (8-K)",
+   "stand_wert": "2026-12-10",
+   "status": "ok"
   },
   {
    "nr": "24",
