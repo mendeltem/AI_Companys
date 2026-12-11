@@ -1,14 +1,14 @@
-Stand 2026-12-10, 52 Zahlen
+Stand 2026-12-11, 52 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
-  2026-12-11 nach Regel  [13] Koreas Halbleiterexporte gegen Vorjahr
-  2026-12-11 nach Regel  [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn
   2026-12-15 geschätzt   [14] Koreas Speicherexporte nach Taiwan (HS 854232; Näherung für HBM)
-  2026-12-16 geschätzt   [12] Micron-Kundenanzahlungen
-  2026-12-16 geschätzt   [21] Micron Quartalszahlen (erster Bericht zum Quartal)
+  2026-12-17 bestätigt   [12] Micron-Kundenanzahlungen
+  2026-12-17 bestätigt   [21] Micron Quartalszahlen (erster Bericht zum Quartal)
+  2026-12-21 nach Regel  [13] Koreas Halbleiterexporte gegen Vorjahr
   2026-12-31 geschätzt   [18] DRAM-Vertragspreis Server zum Vorquartal
   2027-01-07 geschätzt   [22] Samsung Vorabzahlen
   2027-01-10 nach Regel  [15] TSMC Monatsumsatz
+  2027-01-10 nach Regel  [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn
 
 TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
   keine
@@ -70,7 +70,7 @@ VORLAUF
 GLEICHLAUF
   [13] Koreas Halbleiterexporte gegen Vorjahr  (alle 10 Tage (Zoll am 11. und 21.; MOTIE am 1. für den Monat); Korea Customs Service; MOTIE; Tier 1a)
        kippt: Monatswert gegen Vorjahr zwei Monate in Folge negativ [setzung]  bezug: T2-kurz
-       zuletzt: 1. bis 10. Nov: 16.6 Mrd USD (+331 %; Korea Times) (2026-11-11)
+       zuletzt: 1. bis 10. Dez: 18.1 Mrd USD (+243 % gegen 5.27; je 8 Arbeitstage; 48 % aller Exporte; Newsis). Dez kippt erst, wenn der Rest des Monats unter etwa 2.7 Mrd USD bleibt (2026-12-11)
   [14] Koreas Speicherexporte nach Taiwan (HS 854232; Näherung für HBM)  (monatlich (um den 15.); KITA K-stat; Korea Customs Service; Tier 1a)
        kippt: gegen Vorjahr zwei Monate in Folge negativ [setzung]  bezug: T2-kurz T2-B2
   [15] TSMC Monatsumsatz  (monatlich (bis zum 10.); TSMC; Tier 1a)
@@ -78,7 +78,7 @@ GLEICHLAUF
        zuletzt: Nov 2026: 561.9 Mrd NTD (+63.5 % gegen Vorjahr, -4.3 % gegen Okt); Dreimonatsschnitt Sep bis Nov +59.3 % (SEC 6-K). Kippt erst, wenn Dez unter 54 Mrd NTD fällt (2026-12-10)
   [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn  (monatlich (bis zum 10.); MOPS der TWSE; Tier 1a)
        kippt: Summe gegen Vorjahr zwei Monate in Folge negativ [setzung]  bezug: Nachfrage
-       zuletzt: Nov 2026: Foxconn 1260.8 Mrd NTD (+49 %; Stockanalysis, FourWeekMBA); Quanta, Wistron, Wiwynn Nov noch offen (Okt: +104 %, +117.6 %, +80.9 %). Summe kippt im Nov erst, wenn die drei zusammen 73 % unter Vorjahr fallen (2026-12-10)
+       zuletzt: Nov 2026 Summe 2363.5 Mrd NTD (+67.1 %): Foxconn 1260.8 (+49.3 %), Wistron 560.9 (+99.9 %), Quanta 370.2 (+91.9 %), Wiwynn 171.6 (+77.1 %) (Taiwan News, Stockanalysis) (2026-12-11)
   [17] Mietpreis je GPU-Stunde (neueste Generation B200; dazu H100)  (wöchentlich; Silicon Data; Ornn; Tier 2)
        kippt: B200-Miete fällt in einem Quartal um mehr als 15 % [setzung]  bezug: Nachfrage
        zuletzt: B200 6.94 USD/h (+23.5 % seit Anfang Sep; Silicon Data); H100 2.97 USD/h (5.11.) (2026-11-19)
