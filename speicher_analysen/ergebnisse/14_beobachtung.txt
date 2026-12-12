@@ -1,4 +1,4 @@
-Stand 2026-12-11, 52 Zahlen
+Stand 2026-12-12, 53 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
   2026-12-15 geschätzt   [14] Koreas Speicherexporte nach Taiwan (HS 854232; Näherung für HBM)
@@ -15,7 +15,7 @@ TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
 
 STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
-  achtung   3  31 33 48
+  achtung   4  31 33 48 54
   ok       12  1 5 13 15 16 17 18 20 23 28 30 53
   offen    37  2 3 4 6 7 8 9 10 11 12 14 19 21 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
 
@@ -168,6 +168,9 @@ BINAER
        kippt: Gesetz beschlossen oder gekippt [ereignis]  bezug: A2
   [39] MSCI-Einstufung Korea  (jährlich (Juni); MSCI; Tier 1a)
        kippt: Korea kommt auf die Beobachtungsliste für Industrieländer oder wird hochgestuft [ereignis]  bezug: Kurs
+  [54] Nscale: Finanzierung für den Monarch-Campus (West Virginia, Kunde Anthropic) gesichert oder nicht  (unregelmäßig (Meldungen; Börsenprospekt bei der SEC); SEC (Nscale S-1/A vom 12.11.2026); Meldungen (CNBC, Yahoo Finance, Bloomberg); Tier 1a / 3)
+       kippt: bis Ende Februar 2027 keine Finanzierung für Monarch, oder Anthropic kündigt eine Tranche, oder Nscale storniert GPU-Bestellungen [ereignis]  bezug: Nachfrage
+       zuletzt: Bau in Monarch heruntergefahren, Neustart laut Nscale voraussichtlich in Q1 2027, sobald das Geld da ist (Meldungen 11.12.2026). Laut S-1/A, Schätzung zum 30.9.2026: Kasse 3.58 Mrd USD, Schulden 5.52 Mrd USD (Ende 2025: 1.50 und 0.08); neun Monate Umsatz 307.5 Mio USD, Nettoverlust 1.69 Mrd USD. Börsengang auf März 2027 verschoben, Anyscale-Kauf abgesagt, Überbrückungskredit mit Nvidia-Bürgschaft in Verhandlung (Bloomberg). Die Februar-Frist nennt nur ein Bericht (2026-12-11)
 
 GRADUELL
   [40] Wechselkurs KRW je EUR  (täglich; EZB-Referenzkurs; Tier 1a)
@@ -180,10 +183,10 @@ SCHWELLEN NACH HERKUNFT
   these     10
   setzung   31
   hinweis    6
-  ereignis   5
+  ereignis   6
 
 BEZUG
-  Nachfrage  24 Zahlen
+  Nachfrage  25 Zahlen
   T2-kurz    10 Zahlen
   T2-B1       4 Zahlen
   T2-B2       3 Zahlen

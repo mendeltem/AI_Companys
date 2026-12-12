@@ -1,5 +1,5 @@
 {
- "_stand": "2026-12-11",
+ "_stand": "2026-12-12",
  "zeilen": [
   {
    "nr": "1",
@@ -988,6 +988,25 @@
    "letzter_wert": "692.5 Mio im Umlauf (706.8 Mio gelistet minus 14.3 Mio eigene)",
    "stand_wert": "2026-12-09",
    "status": "ok"
+  },
+  {
+   "nr": "54",
+   "prio": "2",
+   "bereich": "binaer",
+   "kennzahl": "Nscale: Finanzierung für den Monarch-Campus (West Virginia, Kunde Anthropic) gesichert oder nicht",
+   "rhythmus": "unregelmäßig (Meldungen; Börsenprospekt bei der SEC)",
+   "naechster_termin": "2027-02-26",
+   "termin_art": "geschätzt",
+   "quelle": "SEC (Nscale S-1/A vom 12.11.2026); Meldungen (CNBC, Yahoo Finance, Bloomberg)",
+   "tier": "1a / 3",
+   "link": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+   "zeigt": "ob Neoclouds ihre Bauten noch finanziert bekommen. Monarch Gebäude 1 kostet laut Prospekt 10 bis 10.5 Mrd USD für Gebäude und Strom plus 21 bis 22 Mrd USD für GPUs. Nscale muss für die Pflichten 2027 zusätzliches Geld aufnehmen, ein Teil der Bestellungen lässt sich nicht stornieren, und Anthropic darf verspätete Tranchen ohne Kosten kündigen. Fällt die Finanzierung aus, verschieben sich GPU- und HBM-Käufe, und Kredite gegen GPUs werden für alle Neoclouds teurer (Zeile 37)",
+   "schwelle": "bis Ende Februar 2027 keine Finanzierung für Monarch, oder Anthropic kündigt eine Tranche, oder Nscale storniert GPU-Bestellungen",
+   "schwelle_art": "ereignis",
+   "bezug": "Nachfrage",
+   "letzter_wert": "Bau in Monarch heruntergefahren, Neustart laut Nscale voraussichtlich in Q1 2027, sobald das Geld da ist (Meldungen 11.12.2026). Laut S-1/A, Schätzung zum 30.9.2026: Kasse 3.58 Mrd USD, Schulden 5.52 Mrd USD (Ende 2025: 1.50 und 0.08); neun Monate Umsatz 307.5 Mio USD, Nettoverlust 1.69 Mrd USD. Börsengang auf März 2027 verschoben, Anyscale-Kauf abgesagt, Überbrückungskredit mit Nvidia-Bürgschaft in Verhandlung (Bloomberg). Die Februar-Frist nennt nur ein Bericht",
+   "stand_wert": "2026-12-11",
+   "status": "achtung"
   }
  ]
 }
