@@ -1,5 +1,5 @@
 {
- "_stand": "2026-12-12",
+ "_stand": "2026-12-13",
  "zeilen": [
   {
    "nr": "1",
@@ -1006,6 +1006,25 @@
    "bezug": "Nachfrage",
    "letzter_wert": "Bau in Monarch heruntergefahren, Neustart laut Nscale voraussichtlich in Q1 2027, sobald das Geld da ist (Meldungen 11.12.2026). Laut S-1/A, Schätzung zum 30.9.2026: Kasse 3.58 Mrd USD, Schulden 5.52 Mrd USD (Ende 2025: 1.50 und 0.08); neun Monate Umsatz 307.5 Mio USD, Nettoverlust 1.69 Mrd USD. Börsengang auf März 2027 verschoben, Anyscale-Kauf abgesagt, Überbrückungskredit mit Nvidia-Bürgschaft in Verhandlung (Bloomberg). Die Februar-Frist nennt nur ein Bericht",
    "stand_wert": "2026-12-11",
+   "status": "achtung"
+  },
+  {
+   "nr": "55",
+   "prio": "3",
+   "bereich": "speicher_je_rechenleistung",
+   "kennzahl": "KV-Cache auf SSD statt HBM und CPU-DRAM (MFlashKV von MiniMax und ähnliche): Verbreitung über MiniMax hinaus",
+   "rhythmus": "unregelmäßig (Paper, Repos, Modellveröffentlichungen)",
+   "naechster_termin": "",
+   "termin_art": "unregelmäßig",
+   "quelle": "MiniMax (Paper und Repo MFlashKV, Stand 13.12.2026); Repos von vLLM und SGLang",
+   "tier": "1a",
+   "link": "https://github.com/MiniMax-AI/mflashkv",
+   "zeigt": "ob das Gedächtnis der Sitzungen vom HBM und vom CPU-DRAM auf NVMe-SSDs wandert. MFlashKV hält nur die gerade gebrauchten Blöcke im HBM und liest den Rest beim Decodieren von SSDs; das Modell muss dafür trainiert sein (Auswahl zwei Schichten vorher). Folgen: HBM je ausgeliefertem Token sinkt (Kapazität, nicht Bandbreite), die DRAM-Stufe für den KV-Cache fällt weg (gegen T5), NAND je GPU steigt. HBM gesamt steigt trotzdem, wenn die Token stärker wachsen als der Effizienzfaktor (Jevons: Preiselastizität über 1). Mit Zeile 31, 33 und 44 lesen",
+   "schwelle": "ein zweiter führender Modellbauer oder ein großer Inferenz-Stack (vLLM, SGLang, Nvidia Dynamo) liest den KV-Cache beim Decodieren standardmäßig von SSDs (nicht nur als Präfix-Cache), oder ein neuer Inferenzchip bekommt wegen einer Flash-Stufe weniger HBM je Paket als sein Vorgänger",
+   "schwelle_art": "setzung",
+   "bezug": "T5 Nachfrage",
+   "letzter_wert": "Bisher nur MiniMax (MiniMax-M4, laut Paper in Produktion). Test laut Paper (Firmenangabe, nicht begutachtet): bei 25 ms je Token 53.8 Tsd. Token/s gegen 38.8 nur mit HBM (1.39-fach) und 42.9 mit DRAM-Stufe (1.25-fach); 78.8 statt etwa 48 Anfragen je Decode-Rang; 32 SSDs für 16 Ränge. Preisetiketten 220 USD/GB HBM, 10 bis 34 DRAM, 1.25 SSD ohne Herleitung; daraus die gemeldeten 99.4 % (1 − 1.25/220). Verschleiß im Paper nicht behandelt, eigene Rechnung etwa 4.5 TB Schreiblast je SSD und Tag. Das Repo enthält nur die Transportschicht (CUDA ab Hopper, Ascend 950)",
+   "stand_wert": "2026-12-13",
    "status": "achtung"
   }
  ]
