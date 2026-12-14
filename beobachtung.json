@@ -1,5 +1,5 @@
 {
- "_stand": "2026-12-13",
+ "_stand": "2026-12-14",
  "zeilen": [
   {
    "nr": "1",
@@ -16,8 +16,8 @@
    "schwelle": "Summe des Ausblicks wird zum Vorquartal gesenkt",
    "schwelle_art": "setzung",
    "bezug": "Nachfrage",
-   "letzter_wert": "785 Mrd USD für 2026 und 1000 Mrd USD Prognose für 2027 (Moody's; siehe rechenzentren_ausbau.csv)",
-   "stand_wert": "",
+   "letzter_wert": "785 Mrd USD für 2026 und 1000 Mrd USD Prognose für 2027 (Moody's; siehe rechenzentren_ausbau.csv). Zwischenstand Oracle (Q2 FY27, 8-K vom 14.12.2026): Capex-Ausblick für das Geschäftsjahr bis Mai 2027 bestätigt bei 90 bis 95 Mrd USD (netto etwa 70 Mrd USD); im ersten Halbjahr schon 59,3 Mrd USD ausgegeben, davon 30,8 Mrd USD im Quartal; für das zweite Halbjahr bleiben 30,7 bis 35,7 Mrd USD, also vorgezogen, nicht gesenkt. Microsoft, Alphabet, Amazon und Meta folgen Ende Januar",
+   "stand_wert": "2026-12-14 (Oracle)",
    "status": "ok"
   },
   {
@@ -73,9 +73,9 @@
    "schwelle": "RPO fällt zum Vorquartal",
    "schwelle_art": "setzung",
    "bezug": "Nachfrage",
-   "letzter_wert": "",
-   "stand_wert": "",
-   "status": "offen"
+   "letzter_wert": "Zwischenstand nur Oracle (Q2 FY27, 8-K vom 14.12.2026): 638 Mrd USD nach 664 Mrd USD Ende August 2026, also 26 Mrd USD weniger (3,9 %) trotz 42 Mrd USD neuer Verträge mit Google, Meta und anderen; 664 + 42 - 638 = 68 Mrd USD abgeflossen, davon höchstens 22,1 Mrd USD Quartalsumsatz, der Rest ohne Erklärung in der Mitteilung (Oracle nennt diesmal nur plus 115 Mrd USD zum Vorjahr). Vermutung, unbelegt: von Kunden gestellte GPUs (45 Mrd USD laut Oracle) senken den Vertragswert. Summe mit Microsoft, Alphabet und Amazon noch nicht geprüft",
+   "stand_wert": "2026-12-14 (Oracle)",
+   "status": "achtung"
   },
   {
    "nr": "5",

@@ -1,6 +1,6 @@
 # Speicher-Analysen
 
-Arbeitsordner zu Mendels fünf Thesen über HBM, DRAM und die Treppe der Waferkannibalisierung. Stand 2026-12-13.
+Arbeitsordner zu Mendels fünf Thesen über HBM, DRAM und die Treppe der Waferkannibalisierung. Stand 2026-12-14.
 
 Übergabe aus dem claude.ai-Projekt DATACENTER RESEARCH. Grundlage im Wiki ([blackbeard_wikki](https://github.com/mendeltem/blackbeard_wikki), Commit c563194): `knowledge/memory_supply`, `knowledge/ai_demand_drivers`, `knowledge/memory_earnings`.
 
