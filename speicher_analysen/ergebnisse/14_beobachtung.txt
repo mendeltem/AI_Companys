@@ -1,4 +1,4 @@
-Stand 2026-12-13, 54 Zahlen
+Stand 2026-12-14, 54 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
   2026-12-15 geschätzt   [14] Koreas Speicherexporte nach Taiwan (HS 854232; Näherung für HBM)
@@ -14,21 +14,27 @@ TERMINE IN DEN NAECHSTEN 45 TAGEN
   2027-01-27 geschätzt   [ 3] Cloud-Wachstum Azure Google Cloud AWS gegen Vorjahr
   2027-01-27 geschätzt   [ 4] Auftragsbestand (RPO) Microsoft Alphabet Amazon Oracle
   2027-01-27 geschätzt   [ 7] ASML Auftragseingang und Speicheranteil
+  2027-01-28 geschätzt   [ 9] Capex-Pläne und DRAM-Waferkapazität SK hynix Samsung Micron
+  2027-01-28 geschätzt   [26] SK hynix HBM-Anteil am DRAM-Umsatz und operative Marge gegen Samsung Speicher
+  2027-01-28 geschätzt   [27] SK hynix Lagerwochen
+  2027-01-28 geschätzt   [28] SK hynix freier Cashflow und Rückgabe an Aktionäre
+  2027-01-28 geschätzt   [29] SK hynix Capex gegen 35 % des Dreijahresumsatzes
+  2027-01-28 geschätzt   [53] SK hynix Aktien im Umlauf bis Ende 2028 (Rückkaufpfad)
 
 TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
   keine
 
 STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
-  achtung   5  31 33 48 54 55
+  achtung   6  4 31 33 48 54 55
   ok       12  1 5 13 15 16 17 18 20 23 28 30 53
-  offen    37  2 3 4 6 7 8 9 10 11 12 14 19 21 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
+  offen    36  2 3 6 7 8 9 10 11 12 14 19 21 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
 
 ZUERST ANSEHEN (prio 1)
   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)  (ok)
        zeigt:   ob der Ausbau weitergeht
        kippt:   Summe des Ausblicks wird zum Vorquartal gesenkt [setzung]
-       zuletzt: 785 Mrd USD für 2026 und 1000 Mrd USD Prognose für 2027 (Moody's; siehe rechenzentren_ausbau.csv) (ohne Datum)
+       zuletzt: 785 Mrd USD für 2026 und 1000 Mrd USD Prognose für 2027 (Moody's; siehe rechenzentren_ausbau.csv). Zwischenstand Oracle (Q2 FY27, 8-K vom 14.12.2026): Capex-Ausblick für das Geschäftsjahr bis Mai 2027 bestätigt bei 90 bis 95 Mrd USD (netto etwa 70 Mrd USD); im ersten Halbjahr schon 59,3 Mrd USD ausgegeben, davon 30,8 Mrd USD im Quartal; für das zweite Halbjahr bleiben 30,7 bis 35,7 Mrd USD, also vorgezogen, nicht gesenkt. Microsoft, Alphabet, Amazon und Meta folgen Ende Januar (2026-12-14 (Oracle))
   [ 5] KI-Umsatz OpenAI und Anthropic gegen Capex der Hyperscaler  (ok)
        zeigt:   ob die Kunden der Kunden zahlen; hier kann die Kette von der Nachfrage her brechen
        kippt:   Umsatz der beiden wächst im Jahr langsamer als der Capex der fünf Hyperscaler (2026 auf 2027 +27 %) [setzung]
@@ -44,13 +50,14 @@ ZUERST ANSEHEN (prio 1)
 VORLAUF
   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)  (quartalsweise (Calls Ende Jan bis Anfang Feb); Calls und 10-Q; Tier 1a)
        kippt: Summe des Ausblicks wird zum Vorquartal gesenkt [setzung]  bezug: Nachfrage
-       zuletzt: 785 Mrd USD für 2026 und 1000 Mrd USD Prognose für 2027 (Moody's; siehe rechenzentren_ausbau.csv) (ohne Datum)
+       zuletzt: 785 Mrd USD für 2026 und 1000 Mrd USD Prognose für 2027 (Moody's; siehe rechenzentren_ausbau.csv). Zwischenstand Oracle (Q2 FY27, 8-K vom 14.12.2026): Capex-Ausblick für das Geschäftsjahr bis Mai 2027 bestätigt bei 90 bis 95 Mrd USD (netto etwa 70 Mrd USD); im ersten Halbjahr schon 59,3 Mrd USD ausgegeben, davon 30,8 Mrd USD im Quartal; für das zweite Halbjahr bleiben 30,7 bis 35,7 Mrd USD, also vorgezogen, nicht gesenkt. Microsoft, Alphabet, Amazon und Meta folgen Ende Januar (2026-12-14 (Oracle))
   [ 2] Capex gegen operativen Cashflow der fünf Hyperscaler  (quartalsweise; 10-Q; Tier 1a)
        kippt: Capex über dem operativen Cashflow bei mindestens drei der fünf [setzung]  bezug: Nachfrage
   [ 3] Cloud-Wachstum Azure Google Cloud AWS gegen Vorjahr  (quartalsweise; Calls; Tier 1a)
        kippt: Wachstum sinkt bei allen drei zwei Quartale in Folge [setzung]  bezug: Nachfrage
   [ 4] Auftragsbestand (RPO) Microsoft Alphabet Amazon Oracle  (quartalsweise; 10-Q; Tier 1a)
        kippt: RPO fällt zum Vorquartal [setzung]  bezug: Nachfrage
+       zuletzt: Zwischenstand nur Oracle (Q2 FY27, 8-K vom 14.12.2026): 638 Mrd USD nach 664 Mrd USD Ende August 2026, also 26 Mrd USD weniger (3,9 %) trotz 42 Mrd USD neuer Verträge mit Google, Meta und anderen; 664 + 42 - 638 = 68 Mrd USD abgeflossen, davon höchstens 22,1 Mrd USD Quartalsumsatz, der Rest ohne Erklärung in der Mitteilung (Oracle nennt diesmal nur plus 115 Mrd USD zum Vorjahr). Vermutung, unbelegt: von Kunden gestellte GPUs (45 Mrd USD laut Oracle) senken den Vertragswert. Summe mit Microsoft, Alphabet und Amazon noch nicht geprüft (2026-12-14 (Oracle))
   [ 5] KI-Umsatz OpenAI und Anthropic gegen Capex der Hyperscaler  (unregelmäßig (Meldungen; Anthropic S-1); Axios; Anthropic S-1/A bei der SEC; Tier 2 / 1a)
        kippt: Umsatz der beiden wächst im Jahr langsamer als der Capex der fünf Hyperscaler (2026 auf 2027 +27 %) [setzung]  bezug: Nachfrage
        zuletzt: OpenAI knapp 70 Mrd USD Laufrate (Ende Sep; Axios); Anthropic Q3 Umsatz 16.96 Mrd USD (S-1/A) (2026-09)
