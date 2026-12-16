@@ -3,8 +3,8 @@
 This file is the update log for the automated nightly maintenance of this site. It is not linked from the page and,
 because it sits in a folder that starts with an underscore, GitHub Pages (Jekyll) does not publish it.
 
-- Last nightly check: 2026-12-15
-- Last change to the page: 2026-12-15
+- Last nightly check: 2026-12-16
+- Last change to the page: 2026-12-16
 - Sections checked in the last run: NVDA assessment: Meldungen
 
 ## What this page covers
@@ -32,7 +32,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 | ARM | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | ASE | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
 | ASML | already current | 2026-12-06 | 2026-09-27 | 2027-01-13 | no new quarter in the primary sources yet |
-| AVGO | already current | 2026-12-15 | 2026-08-02 | 2026-12-10 | no new quarter in the primary sources yet |
+| AVGO | already current | 2026-12-16 | 2026-08-02 | 2026-12-10 | no new quarter in the primary sources yet |
 | CERT | already current | 2026-12-06 | 2026-09-30 | 2027-02-04 | no new quarter in the primary sources yet |
 | COHR | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | CRDO | updated (figures only) | 2026-12-06 | 2026-10-31 | 2027-03-03 | new quarter 2026-10-31; assessment held: numbers not in data ['63,9'] |
@@ -65,16 +65,16 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 | NOW | already current | 2026-12-06 | 2026-09-30 | 2027-01-27 | no new quarter in the primary sources yet |
 | NVDA | already current | 2026-12-06 | 2026-10-25 | 2027-03-10 | no new quarter in the primary sources yet |
 | ON | already current | 2026-12-06 | 2026-10-02 | 2027-02-01 | no new quarter in the primary sources yet |
-| ORCL | already current | 2026-12-15 | 2026-08-31 | 2026-12-11 | no new quarter in the primary sources yet |
+| ORCL | updated (figures only) | 2026-12-16 | 2026-11-30 | 2027-03-16 | new quarter 2026-11-30; assessment draft waits for review: Neuestes Quartal (38 Prozent Wachstum nach 30, 34 Prozent Mar |
 | OUST | already current | 2026-12-06 | 2026-09-30 | 2027-02-02 | no new quarter in the primary sources yet |
 | PLTR | already current | 2026-12-06 | 2026-09-30 | 2027-02-02 | no new quarter in the primary sources yet |
 | QCOM | already current | 2026-12-06 | 2026-09-27 | 2027-02-03 | no new quarter in the primary sources yet |
-| ROBOSENSE | already current | 2026-12-15 | 2026-06-30 | 2026-11-13 | no new quarter in the primary sources yet |
+| ROBOSENSE | already current | 2026-12-16 | 2026-06-30 | 2026-11-13 | no new quarter in the primary sources yet |
 | RXRX | already current | 2026-12-06 | 2026-09-30 | 2027-02-01 | no new quarter in the primary sources yet |
 | SAMSUNG | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
 | SDGR | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | SKHYNIX | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
-| SLP | already current | 2026-12-15 | 2026-05-31 | 2026-10-08 | no new quarter in the primary sources yet |
+| SLP | already current | 2026-12-16 | 2026-05-31 | 2026-10-08 | no new quarter in the primary sources yet |
 | SMCI | already current | 2026-12-06 | 2026-09-30 | 2027-02-05 | no new quarter in the primary sources yet |
 | SNDK | already current | 2026-12-06 | 2026-10-02 | 2027-01-29 | no new quarter in the primary sources yet |
 | SONY | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
@@ -96,6 +96,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 - 2026-12-08 [Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA](https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/) (Nvidia-Blog)
 - 2026-12-09 [DELL: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/DELL) ()
 - 2026-12-15 [HPE: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/HPE) ()
+- 2026-12-16 [ORCL: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/ORCL) ()
 
 ## Open items: candidate news not yet added
 
@@ -128,8 +129,8 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 
 <!-- state-json
 {
- "last_run": "2026-12-15",
- "last_update": "2026-12-15",
+ "last_run": "2026-12-16",
+ "last_update": "2026-12-16",
  "sections_checked": [
   "NVDA assessment: Meldungen"
  ],
@@ -193,6 +194,12 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "title": "HPE: updated (figures only)",
    "url": "https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/HPE",
    "feed": ""
+  },
+  {
+   "date": "2026-12-16",
+   "title": "ORCL: updated (figures only)",
+   "url": "https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/ORCL",
+   "feed": ""
   }
  ],
  "candidates": [],
@@ -205,7 +212,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "AVGO": {
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "latest_quarter": "2026-08-02",
    "next_report": "2026-12-10",
    "note": "no new quarter in the primary sources yet",
@@ -436,11 +443,11 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "ORCL": {
-   "checked": "2026-12-15",
-   "latest_quarter": "2026-08-31",
-   "next_report": "2026-12-11",
-   "note": "no new quarter in the primary sources yet",
-   "status": "already current"
+   "checked": "2026-12-16",
+   "latest_quarter": "2026-11-30",
+   "next_report": "2027-03-16",
+   "note": "new quarter 2026-11-30; assessment draft waits for review: Neuestes Quartal (38 Prozent Wachstum nach 30, 34 Prozent Marge) und KGV 16,7 au",
+   "status": "updated (figures only)"
   },
   "CRWV": {
    "checked": "2026-12-06",
@@ -499,7 +506,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "ROBOSENSE": {
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "latest_quarter": "2026-06-30",
    "next_report": "2026-11-13",
    "note": "no new quarter in the primary sources yet",
@@ -583,7 +590,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "SLP": {
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "latest_quarter": "2026-05-31",
    "next_report": "2026-10-08",
    "note": "no new quarter in the primary sources yet",
