@@ -1,7 +1,6 @@
-Stand 2026-12-14, 54 Zahlen
+Stand 2026-12-16, 55 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
-  2026-12-15 geschätzt   [14] Koreas Speicherexporte nach Taiwan (HS 854232; Näherung für HBM)
   2026-12-17 bestätigt   [12] Micron-Kundenanzahlungen
   2026-12-17 bestätigt   [21] Micron Quartalszahlen (erster Bericht zum Quartal)
   2026-12-21 nach Regel  [13] Koreas Halbleiterexporte gegen Vorjahr
@@ -22,12 +21,12 @@ TERMINE IN DEN NAECHSTEN 45 TAGEN
   2027-01-28 geschätzt   [53] SK hynix Aktien im Umlauf bis Ende 2028 (Rückkaufpfad)
 
 TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
-  keine
+  2026-12-15 [14] Koreas Speicherexporte nach Taiwan (HS 854232; Näherung für HBM)
 
 STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
   achtung   6  4 31 33 48 54 55
-  ok       12  1 5 13 15 16 17 18 20 23 28 30 53
+  ok       13  1 5 13 15 16 17 18 20 23 28 30 53 56
   offen    36  2 3 6 7 8 9 10 11 12 14 19 21 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
 
 ZUERST ANSEHEN (prio 1)
@@ -131,6 +130,9 @@ QUARTAL
   [53] SK hynix Aktien im Umlauf bis Ende 2028 (Rückkaufpfad)  (quartalsweise; DART (Quartalsbericht: ausgegebene und eigene Aktien); Tier 1a)
        kippt: Umlauf sinkt in vier Quartalen um weniger als 23 Mio (halbes Tempo von Pfad A) [setzung]  bezug: A2 T2
        zuletzt: 692.5 Mio im Umlauf (706.8 Mio gelistet minus 14.3 Mio eigene) (2026-12-09)
+  [56] Nvidia Umsatzausblick Q1 FY28 je Woche gegen Q4 FY27 (Tempo des Rubin-Anlaufs)  (quartalsweise; Nvidia 8-K (Pressemitteilung und CFO-Kommentar); Tier 1a)
+       kippt: Ausblick Q1 FY28 unter etwa 121 Mrd USD (Q4-Tempo 130 Mrd USD / 14 Wochen × 13 = 120,7 Mrd USD); dann wächst der Umsatz je Woche nicht mehr [setzung]  bezug: Nachfrage
+       zuletzt: Ausblick Q4 FY27: 130 Mrd USD ±3 % bei 14 statt 13 Wochen, also 9,29 Mrd USD je Woche gegen 8,91 in Q3 (+4,2 %; Spanne +1,1 bis +7,4 %); Q3 wuchs noch +20 % zum Vorquartal; Bruttomarge Q4 71 bis 72 % wegen Rubin-Anlauf. Gegenrichtung: ab etwa 140 Mrd USD reichen 17 % Wachstum je Quartal für etwa 720 Mrd USD in FY28 (+70 %, vorläufige Aussage von Nvidia laut Finanzpresse, nicht im 8-K) (2026-11-17)
 
 SPEICHER_JE_RECHENLEISTUNG
   [31] HBM je Beschleuniger in GB  (je Generation; Nvidia AMD Google (GTC und andere); Tier 1a)
@@ -196,12 +198,12 @@ GRADUELL
 
 SCHWELLEN NACH HERKUNFT
   these     10
-  setzung   32
+  setzung   33
   hinweis    6
   ereignis   6
 
 BEZUG
-  Nachfrage  26 Zahlen
+  Nachfrage  27 Zahlen
   T2-kurz    10 Zahlen
   T2-B1       4 Zahlen
   T2-B2       3 Zahlen

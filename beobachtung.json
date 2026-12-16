@@ -1,5 +1,5 @@
 {
- "_stand": "2026-12-14",
+ "_stand": "2026-12-16",
  "zeilen": [
   {
    "nr": "1",
@@ -1026,6 +1026,25 @@
    "letzter_wert": "Bisher nur MiniMax (MiniMax-M4, laut Paper in Produktion). Test laut Paper (Firmenangabe, nicht begutachtet): bei 25 ms je Token 53.8 Tsd. Token/s gegen 38.8 nur mit HBM (1.39-fach) und 42.9 mit DRAM-Stufe (1.25-fach); 78.8 statt etwa 48 Anfragen je Decode-Rang; 32 SSDs für 16 Ränge. Preisetiketten 220 USD/GB HBM, 10 bis 34 DRAM, 1.25 SSD ohne Herleitung; daraus die gemeldeten 99.4 % (1 − 1.25/220). Verschleiß im Paper nicht behandelt, eigene Rechnung etwa 4.5 TB Schreiblast je SSD und Tag. Das Repo enthält nur die Transportschicht (CUDA ab Hopper, Ascend 950)",
    "stand_wert": "2026-12-13",
    "status": "achtung"
+  },
+  {
+   "nr": "56",
+   "prio": "2",
+   "bereich": "quartal",
+   "kennzahl": "Nvidia Umsatzausblick Q1 FY28 je Woche gegen Q4 FY27 (Tempo des Rubin-Anlaufs)",
+   "rhythmus": "quartalsweise",
+   "naechster_termin": "2027-02-24",
+   "termin_art": "geschätzt",
+   "quelle": "Nvidia 8-K (Pressemitteilung und CFO-Kommentar)",
+   "tier": "1a",
+   "link": "https://investor.nvidia.com",
+   "zeigt": "ob Rubin den Umsatz je Woche wieder beschleunigt oder der Anlauf an der Fertigung hängt (Wafer, Substrate, Packaging, HBM4)",
+   "schwelle": "Ausblick Q1 FY28 unter etwa 121 Mrd USD (Q4-Tempo 130 Mrd USD / 14 Wochen × 13 = 120,7 Mrd USD); dann wächst der Umsatz je Woche nicht mehr",
+   "schwelle_art": "setzung",
+   "bezug": "Nachfrage",
+   "letzter_wert": "Ausblick Q4 FY27: 130 Mrd USD ±3 % bei 14 statt 13 Wochen, also 9,29 Mrd USD je Woche gegen 8,91 in Q3 (+4,2 %; Spanne +1,1 bis +7,4 %); Q3 wuchs noch +20 % zum Vorquartal; Bruttomarge Q4 71 bis 72 % wegen Rubin-Anlauf. Gegenrichtung: ab etwa 140 Mrd USD reichen 17 % Wachstum je Quartal für etwa 720 Mrd USD in FY28 (+70 %, vorläufige Aussage von Nvidia laut Finanzpresse, nicht im 8-K)",
+   "stand_wert": "2026-11-17",
+   "status": "ok"
   }
  ]
 }
