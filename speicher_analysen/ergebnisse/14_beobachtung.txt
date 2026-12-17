@@ -1,8 +1,6 @@
-Stand 2026-12-16, 55 Zahlen
+Stand 2026-12-17, 55 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
-  2026-12-17 bestätigt   [12] Micron-Kundenanzahlungen
-  2026-12-17 bestätigt   [21] Micron Quartalszahlen (erster Bericht zum Quartal)
   2026-12-21 nach Regel  [13] Koreas Halbleiterexporte gegen Vorjahr
   2026-12-31 geschätzt   [18] DRAM-Vertragspreis Server zum Vorquartal
   2027-01-07 geschätzt   [22] Samsung Vorabzahlen
@@ -26,8 +24,8 @@ TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
 STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
   achtung   6  4 31 33 48 54 55
-  ok       13  1 5 13 15 16 17 18 20 23 28 30 53 56
-  offen    36  2 3 6 7 8 9 10 11 12 14 19 21 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
+  ok       15  1 5 12 13 15 16 17 18 20 21 23 28 30 53 56
+  offen    34  2 3 6 7 8 9 10 11 14 19 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
 
 ZUERST ANSEHEN (prio 1)
   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)  (ok)
@@ -74,7 +72,7 @@ VORLAUF
        kippt: Serienfertigung angekündigt während der HBM-Bitanteil nicht mehr wächst [these]  bezug: T2-B3
   [12] Micron-Kundenanzahlungen  (quartalsweise; Micron 10-Q; Tier 1a)
        kippt: fallen zum Vorquartal [these]  bezug: T2-kurz
-       zuletzt: 12.9 Mrd USD (laut T2) (ohne Datum)
+       zuletzt: 26,55 Mrd USD langfristige Kunden-Vertragsverbindlichkeiten zum 3.12.2026 nach 12,90 Mrd USD zum 3.9.2026, also +13,66 Mrd USD; im Quartal 13,66 Mrd USD neue Anzahlungen von Kunden (8-K vom 17.12.2026). Kunden zahlen weiter vorab, um Mengen zu sichern (2026-12-03)
   [42] Anteil der US-Firmen, die KI einsetzen (Census BTOS)  (alle zwei Wochen; US Census Bureau, Business Trends and Outlook Survey; Tier 1b)
        kippt: Anteil stagniert oder sinkt zwei Quartale in Folge [setzung]  bezug: Nachfrage
 
@@ -106,6 +104,7 @@ GLEICHLAUF
 QUARTAL
   [21] Micron Quartalszahlen (erster Bericht zum Quartal)  (quartalsweise; Micron; Tier 1a)
        kippt: Ausblick Bruttomarge sinkt zum Vorquartal [setzung]  bezug: T2-kurz
+       zuletzt: FQ1-27 (bis 3.12.2026): Umsatz 63,61 Mrd USD (Ausblick 61,5 ± 1,5, über der Spanne), Bruttomarge non-GAAP 87,0 % wie im Vorquartal (GAAP 86,7 %). Ausblick FQ2-27: Umsatz 68,0 ± 1,5 Mrd USD (+6,9 %), Bruttomarge etwa 87 %, also gleich dem FQ1-Ist und über dem alten FQ1-Ausblick von 86,25 %. Je Woche (FQ4-26 hatte 14 Wochen, FQ1-27 13): 3,87, dann 4,89 Mrd USD (+26 %), Ausblick FQ2 5,23 (+7 %); das Wachstum flacht ab, die Marge hält (8-K vom 17.12.2026) (2026-12-17)
   [22] Samsung Vorabzahlen  (quartalsweise; Samsung IR; Tier 1a)
        kippt: operatives Ergebnis gesamt sinkt zum Vorquartal [setzung]  bezug: T2-kurz
   [23] Broadcom KI-Umsatz (Google TPU und weitere ASICs)  (quartalsweise; Broadcom; Tier 1a)
