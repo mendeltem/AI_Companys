@@ -60,7 +60,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 | MPWR | already current | 2026-12-06 | 2026-09-30 | 2027-02-02 | no new quarter in the primary sources yet |
 | MRVL | updated (figures only) | 2026-12-06 | 2026-10-31 | 2027-03-02 | new quarter 2026-10-31; assessment draft waits for review: Neues Quartal (31.10.2026): KGV 51 statt 149, Netto 8 Prozent |
 | MSFT | already current | 2026-12-06 | 2026-09-30 | 2027-01-27 | no new quarter in the primary sources yet |
-| MU | already current | 2026-12-06 | 2026-09-03 | 2027-01-08 | no new quarter in the primary sources yet |
+| MU | updated (figures + assessment, by hand) | 2026-12-17 | 2026-12-03 | 2027-03-18 | Q1 FY27 from the press release of 17.12. (quartale_hand.json until the 10-Q is in XBRL); assessment re-written 17.12. |
 | NBIS | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
 | NOW | already current | 2026-12-06 | 2026-09-30 | 2027-01-27 | no new quarter in the primary sources yet |
 | NVDA | already current | 2026-12-06 | 2026-10-25 | 2027-03-10 | no new quarter in the primary sources yet |

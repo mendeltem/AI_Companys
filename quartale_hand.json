@@ -1,5 +1,5 @@
 {
- "_hinweis": "Quartale, die weder im SEC-XBRL noch in der Pipeline stehen, von Hand aus Pressemitteilungen nachgetragen. quartale.py traegt sie bei jedem Lauf wieder auf. Ein Quartal aus dem XBRL mit demselben Ende (+-20 Tage) hat Vorrang; der Handeintrag ist dann ueberfluessig und kann geloescht werden. Betraege in ganzen Einheiten der Berichtswaehrung. Stand der Recherche: 2026-11-18.",
+ "_hinweis": "Quartale, die weder im SEC-XBRL noch in der Pipeline stehen, von Hand aus Pressemitteilungen nachgetragen. quartale.py traegt sie bei jedem Lauf wieder auf. Ein Quartal aus dem XBRL mit demselben Ende (+-20 Tage) hat Vorrang; der Handeintrag ist dann ueberfluessig und kann geloescht werden. Betraege in ganzen Einheiten der Berichtswaehrung. Stand der Recherche: 2026-12-17.",
  "MU": {
   "quartale": [
    {
@@ -11,6 +11,17 @@
     "operativ": 43751000000.0,
     "netto": 37701000000.0,
     "eps": 32.87
+   },
+   {
+    "ende": "2026-12-03",
+    "quelle": "Micron Pressemitteilung",
+    "link": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+    "umsatz": 63613000000.0,
+    "brutto": 55165000000.0,
+    "operativ": 52763000000.0,
+    "netto": 47211000000.0,
+    "eps": 41.19,
+    "anmerkung": "Q1 GJ2027. Cloud Memory 20,9 Mrd, Core Data Center 20,9 Mrd, Mobile and Client 13,5 Mrd, Automotive and Embedded 8,3 Mrd. Investitionen netto 11,73 Mrd. Ausblick Q2: 68,0 Mrd +-1,5 Mrd, Bruttomarge rund 87 %."
    }
   ]
  },
