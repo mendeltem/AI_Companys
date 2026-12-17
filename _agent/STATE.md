@@ -3,8 +3,8 @@
 This file is the update log for the automated nightly maintenance of this site. It is not linked from the page and,
 because it sits in a folder that starts with an underscore, GitHub Pages (Jekyll) does not publish it.
 
-- Last nightly check: 2026-12-16
-- Last change to the page: 2026-12-16
+- Last nightly check: 2026-12-17
+- Last change to the page: 2026-12-17
 - Sections checked in the last run: NVDA assessment: Meldungen
 
 ## What this page covers
@@ -32,7 +32,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 | ARM | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | ASE | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
 | ASML | already current | 2026-12-06 | 2026-09-27 | 2027-01-13 | no new quarter in the primary sources yet |
-| AVGO | already current | 2026-12-16 | 2026-08-02 | 2026-12-10 | no new quarter in the primary sources yet |
+| AVGO | updated (figures only) | 2026-12-17 | 2026-11-01 | 2027-03-17 | new quarter 2026-11-01; assessment draft waits for review: Neues Quartal (35,4 Mrd, 97 Prozent Wachstum nach 86), Kurs 3 |
 | CERT | already current | 2026-12-06 | 2026-09-30 | 2027-02-04 | no new quarter in the primary sources yet |
 | COHR | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | CRDO | updated (figures only) | 2026-12-06 | 2026-10-31 | 2027-03-03 | new quarter 2026-10-31; assessment held: numbers not in data ['63,9'] |
@@ -69,12 +69,12 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 | OUST | already current | 2026-12-06 | 2026-09-30 | 2027-02-02 | no new quarter in the primary sources yet |
 | PLTR | already current | 2026-12-06 | 2026-09-30 | 2027-02-02 | no new quarter in the primary sources yet |
 | QCOM | already current | 2026-12-06 | 2026-09-27 | 2027-02-03 | no new quarter in the primary sources yet |
-| ROBOSENSE | already current | 2026-12-16 | 2026-06-30 | 2026-11-13 | no new quarter in the primary sources yet |
+| ROBOSENSE | already current | 2026-12-17 | 2026-06-30 | 2026-11-13 | no new quarter in the primary sources yet |
 | RXRX | already current | 2026-12-06 | 2026-09-30 | 2027-02-01 | no new quarter in the primary sources yet |
 | SAMSUNG | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
 | SDGR | already current | 2026-12-06 | 2026-09-30 | 2027-02-03 | no new quarter in the primary sources yet |
 | SKHYNIX | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
-| SLP | already current | 2026-12-16 | 2026-05-31 | 2026-10-08 | no new quarter in the primary sources yet |
+| SLP | already current | 2026-12-17 | 2026-05-31 | 2026-10-08 | no new quarter in the primary sources yet |
 | SMCI | already current | 2026-12-06 | 2026-09-30 | 2027-02-05 | no new quarter in the primary sources yet |
 | SNDK | already current | 2026-12-06 | 2026-10-02 | 2027-01-29 | no new quarter in the primary sources yet |
 | SONY | already current | 2026-12-06 | 2026-09-30 | 2027-02-13 | no new quarter in the primary sources yet |
@@ -97,6 +97,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 - 2026-12-09 [DELL: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/DELL) ()
 - 2026-12-15 [HPE: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/HPE) ()
 - 2026-12-16 [ORCL: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/ORCL) ()
+- 2026-12-17 [AVGO: updated (figures only)](https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/AVGO) ()
 
 ## Open items: candidate news not yet added
 
@@ -129,8 +130,8 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
 
 <!-- state-json
 {
- "last_run": "2026-12-16",
- "last_update": "2026-12-16",
+ "last_run": "2026-12-17",
+ "last_update": "2026-12-17",
  "sections_checked": [
   "NVDA assessment: Meldungen"
  ],
@@ -200,6 +201,12 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "title": "ORCL: updated (figures only)",
    "url": "https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/ORCL",
    "feed": ""
+  },
+  {
+   "date": "2026-12-17",
+   "title": "AVGO: updated (figures only)",
+   "url": "https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/AVGO",
+   "feed": ""
   }
  ],
  "candidates": [],
@@ -212,11 +219,11 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "AVGO": {
-   "checked": "2026-12-16",
-   "latest_quarter": "2026-08-02",
-   "next_report": "2026-12-10",
-   "note": "no new quarter in the primary sources yet",
-   "status": "already current"
+   "checked": "2026-12-17",
+   "latest_quarter": "2026-11-01",
+   "next_report": "2027-03-17",
+   "note": "new quarter 2026-11-01; assessment draft waits for review: Neues Quartal (35,4 Mrd, 97 Prozent Wachstum nach 86), Kurs 349,95, KGV 37,6/27,",
+   "status": "updated (figures only)"
   },
   "AMD": {
    "checked": "2026-12-06",
@@ -506,7 +513,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "ROBOSENSE": {
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "latest_quarter": "2026-06-30",
    "next_report": "2026-11-13",
    "note": "no new quarter in the primary sources yet",
@@ -590,7 +597,7 @@ One row per company tab (#/de/<KEY>). A company is checked again when its next e
    "status": "already current"
   },
   "SLP": {
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "latest_quarter": "2026-05-31",
    "next_report": "2026-10-08",
    "note": "no new quarter in the primary sources yet",
