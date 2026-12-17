@@ -1,5 +1,5 @@
 {
- "_stand": "2026-12-16",
+ "_stand": "2026-12-17",
  "zeilen": [
   {
    "nr": "1",
@@ -216,8 +216,8 @@
    "bereich": "vorlauf",
    "kennzahl": "Micron-Kundenanzahlungen",
    "rhythmus": "quartalsweise",
-   "naechster_termin": "2026-12-17",
-   "termin_art": "bestätigt",
+   "naechster_termin": "2027-03-18",
+   "termin_art": "geschätzt",
    "quelle": "Micron 10-Q",
    "tier": "1a",
    "link": "https://investors.micron.com",
@@ -225,9 +225,9 @@
    "schwelle": "fallen zum Vorquartal",
    "schwelle_art": "these",
    "bezug": "T2-kurz",
-   "letzter_wert": "12.9 Mrd USD (laut T2)",
-   "stand_wert": "",
-   "status": "offen"
+   "letzter_wert": "26,55 Mrd USD langfristige Kunden-Vertragsverbindlichkeiten zum 3.12.2026 nach 12,90 Mrd USD zum 3.9.2026, also +13,66 Mrd USD; im Quartal 13,66 Mrd USD neue Anzahlungen von Kunden (8-K vom 17.12.2026). Kunden zahlen weiter vorab, um Mengen zu sichern",
+   "stand_wert": "2026-12-03",
+   "status": "ok"
   },
   {
    "nr": "13",
@@ -387,8 +387,8 @@
    "bereich": "quartal",
    "kennzahl": "Micron Quartalszahlen (erster Bericht zum Quartal)",
    "rhythmus": "quartalsweise",
-   "naechster_termin": "2026-12-17",
-   "termin_art": "bestätigt",
+   "naechster_termin": "2027-03-18",
+   "termin_art": "geschätzt",
    "quelle": "Micron",
    "tier": "1a",
    "link": "https://investors.micron.com",
@@ -396,9 +396,9 @@
    "schwelle": "Ausblick Bruttomarge sinkt zum Vorquartal",
    "schwelle_art": "setzung",
    "bezug": "T2-kurz",
-   "letzter_wert": "",
-   "stand_wert": "",
-   "status": "offen"
+   "letzter_wert": "FQ1-27 (bis 3.12.2026): Umsatz 63,61 Mrd USD (Ausblick 61,5 ± 1,5, über der Spanne), Bruttomarge non-GAAP 87,0 % wie im Vorquartal (GAAP 86,7 %). Ausblick FQ2-27: Umsatz 68,0 ± 1,5 Mrd USD (+6,9 %), Bruttomarge etwa 87 %, also gleich dem FQ1-Ist und über dem alten FQ1-Ausblick von 86,25 %. Je Woche (FQ4-26 hatte 14 Wochen, FQ1-27 13): 3,87, dann 4,89 Mrd USD (+26 %), Ausblick FQ2 5,23 (+7 %); das Wachstum flacht ab, die Marge hält (8-K vom 17.12.2026)",
+   "stand_wert": "2026-12-17",
+   "status": "ok"
   },
   {
    "nr": "22",
