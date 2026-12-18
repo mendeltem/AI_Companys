@@ -1,5 +1,5 @@
 {
- "_stand": "2026-12-17",
+ "_stand": "2026-12-18",
  "zeilen": [
   {
    "nr": "1",
@@ -1045,6 +1045,25 @@
    "letzter_wert": "Ausblick Q4 FY27: 130 Mrd USD ±3 % bei 14 statt 13 Wochen, also 9,29 Mrd USD je Woche gegen 8,91 in Q3 (+4,2 %; Spanne +1,1 bis +7,4 %); Q3 wuchs noch +20 % zum Vorquartal; Bruttomarge Q4 71 bis 72 % wegen Rubin-Anlauf. Gegenrichtung: ab etwa 140 Mrd USD reichen 17 % Wachstum je Quartal für etwa 720 Mrd USD in FY28 (+70 %, vorläufige Aussage von Nvidia laut Finanzpresse, nicht im 8-K)",
    "stand_wert": "2026-11-17",
    "status": "ok"
+  },
+  {
+   "nr": "57",
+   "prio": "2",
+   "bereich": "quartal",
+   "kennzahl": "CoWoS-Kapazität bei TSMC gegen Nvidia-Umsatz: begrenzt das Angebot (Packaging) oder die Nachfrage?",
+   "rhythmus": "quartalsweise",
+   "naechster_termin": "2027-01-14",
+   "termin_art": "geschätzt",
+   "quelle": "TSMC Quartalsbericht (SEC 6-K) und Telefonkonferenz zum CoWoS-Ausbau; Nvidia 8-K (Umsatz Rechenzentrum)",
+   "tier": "1a",
+   "link": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001046179&type=6-K&dateb=&owner=include&count=40",
+   "zeigt": "ob Nvidias Rechenzentrumsumsatz mit dem CoWoS-Ausbau mitwächst: dann ist das Packaging der Engpass und nicht die Nachfrage",
+   "schwelle": "Nvidias Rechenzentrumsumsatz wächst zwei Quartale in Folge deutlich langsamer als die von TSMC genannte CoWoS-Kapazität; dann begrenzt die Nachfrage statt des Angebots",
+   "schwelle_art": "setzung",
+   "bezug": "Nachfrage",
+   "letzter_wert": "",
+   "stand_wert": "",
+   "status": "offen"
   }
  ]
 }
