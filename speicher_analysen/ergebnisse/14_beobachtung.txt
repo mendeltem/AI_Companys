@@ -1,4 +1,4 @@
-Stand 2026-12-17, 55 Zahlen
+Stand 2026-12-18, 56 Zahlen
 
 TERMINE IN DEN NAECHSTEN 45 TAGEN
   2026-12-21 nach Regel  [13] Koreas Halbleiterexporte gegen Vorjahr
@@ -6,6 +6,7 @@ TERMINE IN DEN NAECHSTEN 45 TAGEN
   2027-01-07 geschätzt   [22] Samsung Vorabzahlen
   2027-01-10 nach Regel  [15] TSMC Monatsumsatz
   2027-01-10 nach Regel  [16] Monatsumsatz Foxconn Quanta Wistron Wiwynn
+  2027-01-14 geschätzt   [57] CoWoS-Kapazität bei TSMC gegen Nvidia-Umsatz: begrenzt das Angebot (Packaging) oder die Nachfrage?
   2027-01-27 geschätzt   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)
   2027-01-27 geschätzt   [ 2] Capex gegen operativen Cashflow der fünf Hyperscaler
   2027-01-27 geschätzt   [ 3] Cloud-Wachstum Azure Google Cloud AWS gegen Vorjahr
@@ -23,19 +24,19 @@ TERMIN VORBEI (Wert eintragen, naechsten Termin nachziehen)
 
 STATUS (von Hand gesetzt: ok, achtung, gekippt, offen)
   gekippt   0  
-  achtung   6  4 31 33 48 54 55
-  ok       15  1 5 12 13 15 16 17 18 20 21 23 28 30 53 56
-  offen    34  2 3 6 7 8 9 10 11 14 19 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52
+  achtung   7  4 5 31 33 48 54 55
+  ok       14  1 12 13 15 16 17 18 20 21 23 28 30 53 56
+  offen    35  2 3 6 7 8 9 10 11 14 19 22 24 25 26 27 29 32 35 36 37 38 39 40 41 42 43 44 45 46 47 49 50 51 52 57
 
 ZUERST ANSEHEN (prio 1)
   [ 1] Capex-Ausblick Microsoft Alphabet Amazon Meta Oracle (Summe für das nächste Jahr)  (ok)
        zeigt:   ob der Ausbau weitergeht
        kippt:   Summe des Ausblicks wird zum Vorquartal gesenkt [setzung]
        zuletzt: 785 Mrd USD für 2026 und 1000 Mrd USD Prognose für 2027 (Moody's; siehe rechenzentren_ausbau.csv). Zwischenstand Oracle (Q2 FY27, 8-K vom 14.12.2026): Capex-Ausblick für das Geschäftsjahr bis Mai 2027 bestätigt bei 90 bis 95 Mrd USD (netto etwa 70 Mrd USD); im ersten Halbjahr schon 59,3 Mrd USD ausgegeben, davon 30,8 Mrd USD im Quartal; für das zweite Halbjahr bleiben 30,7 bis 35,7 Mrd USD, also vorgezogen, nicht gesenkt. Microsoft, Alphabet, Amazon und Meta folgen Ende Januar (2026-12-14 (Oracle))
-  [ 5] KI-Umsatz OpenAI und Anthropic gegen Capex der Hyperscaler  (ok)
+  [ 5] KI-Umsatz OpenAI und Anthropic gegen Capex der Hyperscaler  (achtung)
        zeigt:   ob die Kunden der Kunden zahlen; hier kann die Kette von der Nachfrage her brechen
        kippt:   Umsatz der beiden wächst im Jahr langsamer als der Capex der fünf Hyperscaler (2026 auf 2027 +27 %) [setzung]
-       zuletzt: OpenAI knapp 70 Mrd USD Laufrate (Ende Sep; Axios); Anthropic Q3 Umsatz 16.96 Mrd USD (S-1/A) (2026-09)
+       zuletzt: OpenAI Ende November 2026 etwa 50 Mrd USD Jahresrate, rund 20 % unter dem eigenen Ziel für Q4 und kaum mehr als zwei Monate zuvor (WSJ vom 3.12.2026; interne Rechnung aus laufenden Abos und hochgerechneter Nutzung, kein gebuchter Umsatz); als Ursache nennt das WSJ die schwache Aufnahme von GPT-6.2. Die frühere Axios-Zahl von knapp 70 Mrd USD Ende September passt nicht dazu, vermutlich andere Abgrenzung, ungeklärt. Anthropic Q3 Umsatz 16,96 Mrd USD (S-1/A). Im Jahresvergleich wächst OpenAI noch deutlich schneller als +27 % (Ende 2025 laut Altman gut 20 Mrd USD Laufrate), aber seit September kaum noch; bleibt die Rate bis Ende Februar 2027 bei etwa 50 Mrd USD, rückt die Schwelle nahe (2026-11-30 (OpenAI laut WSJ))
   [14] Koreas Speicherexporte nach Taiwan (HS 854232; Näherung für HBM)  (offen)
        zeigt:   HBM geht zum Packaging zu TSMC nach Taiwan; die Exporte dorthin zeigen den HBM-Fluss (enthält auch andere Speicher)
        kippt:   gegen Vorjahr zwei Monate in Folge negativ [setzung]
@@ -55,9 +56,9 @@ VORLAUF
   [ 4] Auftragsbestand (RPO) Microsoft Alphabet Amazon Oracle  (quartalsweise; 10-Q; Tier 1a)
        kippt: RPO fällt zum Vorquartal [setzung]  bezug: Nachfrage
        zuletzt: Zwischenstand nur Oracle (Q2 FY27, 8-K vom 14.12.2026): 638 Mrd USD nach 664 Mrd USD Ende August 2026, also 26 Mrd USD weniger (3,9 %) trotz 42 Mrd USD neuer Verträge mit Google, Meta und anderen; 664 + 42 - 638 = 68 Mrd USD abgeflossen, davon höchstens 22,1 Mrd USD Quartalsumsatz, der Rest ohne Erklärung in der Mitteilung (Oracle nennt diesmal nur plus 115 Mrd USD zum Vorjahr). Vermutung, unbelegt: von Kunden gestellte GPUs (45 Mrd USD laut Oracle) senken den Vertragswert. Summe mit Microsoft, Alphabet und Amazon noch nicht geprüft (2026-12-14 (Oracle))
-  [ 5] KI-Umsatz OpenAI und Anthropic gegen Capex der Hyperscaler  (unregelmäßig (Meldungen; Anthropic S-1); Axios; Anthropic S-1/A bei der SEC; Tier 2 / 1a)
+  [ 5] KI-Umsatz OpenAI und Anthropic gegen Capex der Hyperscaler  (unregelmäßig (Meldungen; Anthropic S-1); WSJ (über Yahoo Finance); Axios; Anthropic S-1/A bei der SEC; Tier 2 / 1a)
        kippt: Umsatz der beiden wächst im Jahr langsamer als der Capex der fünf Hyperscaler (2026 auf 2027 +27 %) [setzung]  bezug: Nachfrage
-       zuletzt: OpenAI knapp 70 Mrd USD Laufrate (Ende Sep; Axios); Anthropic Q3 Umsatz 16.96 Mrd USD (S-1/A) (2026-09)
+       zuletzt: OpenAI Ende November 2026 etwa 50 Mrd USD Jahresrate, rund 20 % unter dem eigenen Ziel für Q4 und kaum mehr als zwei Monate zuvor (WSJ vom 3.12.2026; interne Rechnung aus laufenden Abos und hochgerechneter Nutzung, kein gebuchter Umsatz); als Ursache nennt das WSJ die schwache Aufnahme von GPT-6.2. Die frühere Axios-Zahl von knapp 70 Mrd USD Ende September passt nicht dazu, vermutlich andere Abgrenzung, ungeklärt. Anthropic Q3 Umsatz 16,96 Mrd USD (S-1/A). Im Jahresvergleich wächst OpenAI noch deutlich schneller als +27 % (Ende 2025 laut Altman gut 20 Mrd USD Laufrate), aber seit September kaum noch; bleibt die Rate bis Ende Februar 2027 bei etwa 50 Mrd USD, rückt die Schwelle nahe (2026-11-30 (OpenAI laut WSJ))
   [ 6] Verarbeitete Token je Monat gegen Preis je Token  (unregelmäßig; Alphabet-Calls; OpenRouter; Tier 1b / 2)
        kippt: Ausgaben für Token (Menge mal Preis) sinken zum Vorquartal [setzung]  bezug: Nachfrage
   [ 7] ASML Auftragseingang und Speicheranteil  (quartalsweise; ASML-Bericht; Tier 1a)
@@ -132,6 +133,8 @@ QUARTAL
   [56] Nvidia Umsatzausblick Q1 FY28 je Woche gegen Q4 FY27 (Tempo des Rubin-Anlaufs)  (quartalsweise; Nvidia 8-K (Pressemitteilung und CFO-Kommentar); Tier 1a)
        kippt: Ausblick Q1 FY28 unter etwa 121 Mrd USD (Q4-Tempo 130 Mrd USD / 14 Wochen × 13 = 120,7 Mrd USD); dann wächst der Umsatz je Woche nicht mehr [setzung]  bezug: Nachfrage
        zuletzt: Ausblick Q4 FY27: 130 Mrd USD ±3 % bei 14 statt 13 Wochen, also 9,29 Mrd USD je Woche gegen 8,91 in Q3 (+4,2 %; Spanne +1,1 bis +7,4 %); Q3 wuchs noch +20 % zum Vorquartal; Bruttomarge Q4 71 bis 72 % wegen Rubin-Anlauf. Gegenrichtung: ab etwa 140 Mrd USD reichen 17 % Wachstum je Quartal für etwa 720 Mrd USD in FY28 (+70 %, vorläufige Aussage von Nvidia laut Finanzpresse, nicht im 8-K) (2026-11-17)
+  [57] CoWoS-Kapazität bei TSMC gegen Nvidia-Umsatz: begrenzt das Angebot (Packaging) oder die Nachfrage?  (quartalsweise; TSMC Quartalsbericht (SEC 6-K) und Telefonkonferenz zum CoWoS-Ausbau; Nvidia 8-K (Umsatz Rechenzentrum); Tier 1a)
+       kippt: Nvidias Rechenzentrumsumsatz wächst zwei Quartale in Folge deutlich langsamer als die von TSMC genannte CoWoS-Kapazität; dann begrenzt die Nachfrage statt des Angebots [setzung]  bezug: Nachfrage
 
 SPEICHER_JE_RECHENLEISTUNG
   [31] HBM je Beschleuniger in GB  (je Generation; Nvidia AMD Google (GTC und andere); Tier 1a)
@@ -197,12 +200,12 @@ GRADUELL
 
 SCHWELLEN NACH HERKUNFT
   these     10
-  setzung   33
+  setzung   34
   hinweis    6
   ereignis   6
 
 BEZUG
-  Nachfrage  27 Zahlen
+  Nachfrage  28 Zahlen
   T2-kurz    10 Zahlen
   T2-B1       4 Zahlen
   T2-B2       3 Zahlen
