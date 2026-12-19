@@ -11,9 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Companys">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Nvidia-Oekosystem &middot; Quartalszahlen und Bewertung</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="fonts/gf-c576fbbc.css" rel="stylesheet">
 <style>
 :root{
   --grund:#E4E7EB; --flaeche:#FBFCFD; --flaeche2:#F1F3F6;
@@ -2500,8 +2498,7 @@ function ladeSchrift(name){
   schriftGeladen.add(name);
   const l=document.createElement('link');
   l.rel='stylesheet';
-  l.href='https://fonts.googleapis.com/css2?family='+name.replace(/ /g,'+')
-        +':wght@400;500;600;700&display=swap';
+  l.href='fonts/theme-'+name.replace(/ /g,'-')+'.css';   // local copies, no request to another server
   document.head.appendChild(l);
 }
 function setzeThema(k){
