@@ -66,15 +66,15 @@
    "rhythmus": "quartalsweise",
    "naechster_termin": "2027-01-27",
    "termin_art": "geschätzt",
-   "quelle": "10-Q",
+   "quelle": "10-Q und 10-K (Microsoft, Alphabet, Amazon); 8-K (Oracle)",
    "tier": "1a",
    "link": "https://www.sec.gov/edgar/search/",
    "zeigt": "vertraglich gebundene Nachfrage der nächsten Jahre",
    "schwelle": "RPO fällt zum Vorquartal",
    "schwelle_art": "setzung",
    "bezug": "Nachfrage",
-   "letzter_wert": "Zwischenstand nur Oracle (Q2 FY27, 8-K vom 14.12.2026): 638 Mrd USD nach 664 Mrd USD Ende August 2026, also 26 Mrd USD weniger (3,9 %) trotz 42 Mrd USD neuer Verträge mit Google, Meta und anderen; 664 + 42 - 638 = 68 Mrd USD abgeflossen, davon höchstens 22,1 Mrd USD Quartalsumsatz, der Rest ohne Erklärung in der Mitteilung (Oracle nennt diesmal nur plus 115 Mrd USD zum Vorjahr). Vermutung, unbelegt: von Kunden gestellte GPUs (45 Mrd USD laut Oracle) senken den Vertragswert. Summe mit Microsoft, Alphabet und Amazon noch nicht geprüft",
-   "stand_wert": "2026-12-14 (Oracle)",
+   "letzter_wert": "Summe der vier 2.467 Mrd USD nach 2.364 Mrd USD im Vorquartal, also +103 Mrd USD (+4,4 %); Stichtage gemischt. Microsoft 683 Mrd USD zum 30.9.2026 nach 684 Mrd USD zum 30.6. (1 Mrd USD weniger, bei Angabe in ganzen Mrd USD praktisch gleich; kommerziell 677 Mrd USD, +73 % zum Vorjahr). Alphabet 567,7 nach 519,5 Mrd USD (+48,2 Mrd USD, +9,3 %; davon Google Cloud 560,8 Mrd USD). Amazon 578 nach 496 Mrd USD (+82 Mrd USD, +16,5 %; vor allem AWS, nur Verträge über ein Jahr, ohne bilanzierte Vorauszahlungen). Oracle 638 Mrd USD zum 30.11.2026 nach 664 Mrd USD zum 31.8. (26 Mrd USD weniger, 3,9 %) trotz 42 Mrd USD neuer Verträge; 664 + 42 - 638 = 68 Mrd USD abgeflossen, davon höchstens 22,1 Mrd USD Quartalsumsatz; Vermutung, unbelegt: von Kunden gestellte GPUs (45 Mrd USD laut Oracle) senken den Vertragswert. Die Summe wächst, zwei der vier fallen: Oracle deutlich, Microsoft nur um 1 Mrd USD",
+   "stand_wert": "2026-09-30 (Microsoft, Alphabet, Amazon); 2026-11-30 (Oracle)",
    "status": "achtung"
   },
   {
