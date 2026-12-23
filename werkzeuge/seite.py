@@ -21,6 +21,7 @@ import wert as W                                                # noqa: E402
 import aktionaere as A                                          # noqa: E402
 import beobachtung as BO                                        # noqa: E402
 import cloud as CL                                              # noqa: E402
+import mietpreise as MP                                         # noqa: E402
 
 MARKE = "/* wertung: eingetragen */"
 
@@ -880,6 +881,9 @@ def eintragen(pruefen=False):
     # Reiter Cloud (cloud.json), ebenfalls am Ende.
     s, schritte_cl = CL.eintragen_in(s)
     schritte += schritte_cl
+    # GPU-Mietpreise auf der NVDA-Seite (mietpreise.json), nutzt die Zeichenhilfen der Cloud.
+    s, schritte_mp = MP.eintragen_in(s)
+    schritte += schritte_mp
 
     print("Innerer Wert fuer %d von %d Firmen, %d ohne Zahl."
           % (mit, len(daten), len(daten) - mit))

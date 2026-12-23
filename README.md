@@ -42,6 +42,15 @@ Farbe ihre Bewertungsklasse und der Streifen darunter die
 Marktkapitalisierung. Dazu eine sortierbare Vergleichstabelle, ein Streudiagramm
 Bewertung gegen Wachstum und ein indexierter Kursvergleich.
 
+**GPU-Mietpreise** auf der NVDA-Seite: Dollar je GPU-Stunde für A100, H100, H200,
+B200, B300 und R100 (Vera Rubin). Marktreihe je Woche von
+[GetDeploying](https://getdeploying.com/dataset/gpu-prices) (CC BY 4.0), ältere
+Preise seit Juli 2022 aus archivierten Preisseiten von Lambda und RunPod, jeder mit
+Link. Auffrischen mit
+`python speicher_analysen/rechnungen/21_mietpreise_seite.py`, danach
+`python werkzeuge/mietpreise.py`. Die Quelle behält nur 53 Wochen; der Lauf sammelt
+ältere Wochen in `speicher_analysen/daten/mietpreise/marktpreise.csv`.
+
 **Je Firma eine Unterseite** mit Kurs über drei Jahre, dem Verlauf des
 Quartals-KGV, operativem Ergebnis je Quartal, der Differenz zwischen Netto- und
 Betriebsergebnis, Umsatz mit operativer Marge, Segmentaufteilung und einer
